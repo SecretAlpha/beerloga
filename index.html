@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src 'self' https: data: blob:;connect-src 'self' https://api.github.com https://api.themoviedb.org https://www.omdbapi.com https://openlibrary.org https://www.googleapis.com;manifest-src 'self';worker-src 'self';base-uri 'none';form-action 'none'">
+<meta name="theme-color" content="#fbf1d9"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>Beerloga</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--glass:#0e2c22;--card:#164033;--line:#2b5a49;--foam:#fbf1d9;--dim:#b3c9b7;--beer:#f2a81d;--ink:#2a1606;--cap:#d23b2c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--glass);color:var(--foam);font:16px/1.45 "Golos Text",system-ui,Roboto,sans-serif;padding-bottom:150px;overflow-x:clip}
+h1,h2,.big{font-family:"Dela Gothic One","Golos Text",system-ui,sans-serif;font-weight:400;line-height:1.08;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--beer);outline-offset:2px}
+[hidden]{display:none!important}
+a{color:var(--beer)}
+.wrap{max-width:1240px;margin:auto;padding-inline:16px}
+header{background:var(--foam);color:var(--ink)}
+header .wrap{padding-block:20px 8px}
+h1{font-size:clamp(27px,8vw,46px)}
+header p{margin:6px 0 0;font-size:15px;color:#6a4a26}
+.drip{display:block;width:100%;height:34px;background:var(--beer)}
+.drip path{fill:var(--foam)}
+.bar{position:sticky;top:-54px;z-index:5;background:var(--beer);color:var(--ink);padding-block:4px 6px}
+.tabs{display:flex;flex-wrap:wrap;gap:2px 4px;margin-top:6px}
+.tabs button{flex:1 0 auto;min-height:44px;border-radius:10px;font-weight:700;font-size:15px;padding:4px 8px;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--foam)}
+.tabs span{font-weight:500;opacity:.75;margin-left:4px;font-size:14px}
+@media(max-width:600px){.tabs button{padding:4px 5px;font-size:14.5px}.tabs span{margin-left:3px;font-size:13.5px}}
+#q{width:100%;min-height:46px;border:0;border-radius:10px;padding:0 14px;background:var(--foam);color:var(--ink);font-size:16px}
+#q::placeholder{color:#8a6c47}
+.filters{display:flex;gap:8px;padding-block:14px 4px;flex-wrap:wrap}
+.chip,.filters select{flex:none;min-height:44px;border-radius:22px;padding:0 13px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.filters select{max-width:200px;padding-right:8px}@media(max-width:600px){.filters select{flex:1 1 40%;max-width:none}.filters .chip{flex:1 0 auto;font-size:14px;padding:0 4px}.filters{gap:6px}}
+.chip[aria-pressed=true]{background:var(--foam);color:var(--ink);border-color:var(--foam);font-weight:700}
+.note{background:var(--card);border-radius:14px;padding:14px 16px;margin:10px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.note p{margin:0;flex:1 1 220px;font-size:15px}
+.prog{height:8px;border-radius:4px;background:var(--glass);width:100%;overflow:hidden}.prog i{display:block;height:100%;background:var(--beer);width:0}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:10px;padding-top:10px}
+.c{display:grid;grid-template-columns:92px 1fr 52px;gap:12px;text-align:left;background:var(--card);border-radius:14px;overflow:hidden;padding:0 10px 0 0;width:100%;min-height:138px;content-visibility:auto;contain-intrinsic-size:auto 138px}
+.c:active{background:#1d4d3e}
+.ph{position:relative;display:grid;place-items:center;overflow:hidden;color:var(--foam);background:hsl(var(--h) 45% 30%);font-family:"Dela Gothic One",system-ui,sans-serif;font-size:32px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tx{padding-block:10px;align-self:center;display:block}
+.tx b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:17px;line-height:1.2}
+.tx small{display:block;color:var(--dim);font-size:13.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx p{margin:5px 0 0;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tx em{font-style:normal;color:var(--beer);font-size:14px;font-weight:700}
+.sc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:13px;line-height:1.15;text-align:center;color:var(--dim)}
+.sc strong{display:block;color:var(--foam);font-size:16px}
+.cap{width:50px;height:50px;display:grid;place-items:center;background:var(--cap);color:#fff;clip-path:var(--crimp);font:400 18px/1 "Dela Gothic One",system-ui,sans-serif}
+.cap.hot{background:var(--beer);color:var(--ink)}.cap.low{background:#7c8f86;color:#10261e}
+.cap.none{background:var(--line);color:var(--dim)}
+.empty{padding:40px 0;text-align:center;color:var(--dim);grid-column:1/-1}
+nav{position:fixed;inset:auto 0 0;z-index:6;background:var(--ink);display:flex;justify-content:center;gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:170px;min-height:52px;border-radius:12px;font-size:14px;font-weight:500}
+nav .pri{background:var(--beer);color:var(--ink);font-weight:700}
+dialog{border:0;padding:0;background:var(--glass);color:var(--foam);width:min(620px,100%);max-width:100%;max-height:92dvh;margin:auto auto 0;border-radius:20px 20px 0 0;overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#0009}
+@media(min-width:700px){dialog{margin:auto;border-radius:20px}}
+.dh{position:sticky;top:0;z-index:2;background:var(--glass);display:flex;align-items:center;gap:12px;padding:12px 10px 10px 18px}
+.dh h2{flex:1;font-size:21px;overflow-wrap:anywhere}
+.x{width:44px;height:44px;font-size:26px;line-height:1;border-radius:50%;background:var(--card);flex:none}
+.db{padding:4px 18px 26px}
+.db h3{font-size:16px;margin:22px 0 8px}
+.top{display:grid;grid-template-columns:118px 1fr;gap:14px}
+.top .ph{height:176px;border-radius:12px;font-size:42px}
+.top p{margin:0 0 6px;font-size:15px}
+.dim{color:var(--dim);font-size:14.5px}
+.warn{background:#4a3410;border-radius:12px;padding:12px 14px;margin:14px 0;font-size:15px}.warn p{margin:0 0 10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{flex:1 0 auto}
+.btn,.seg button{min-height:46px;border-radius:12px;background:var(--card);border:1px solid var(--line);padding:6px 14px;font-weight:500}
+.seg button[aria-pressed=true],.btn.pri{background:var(--beer);color:var(--ink);border-color:var(--beer);font-weight:700}
+.btn.red{color:#ffb3a6}
+.rate .cap{width:100%;max-width:56px;height:auto;aspect-ratio:1}
+.rate{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;justify-items:center}
+.rate .cap,.rate .cap.hot{background:var(--line);color:var(--foam)}.rate .cap[aria-pressed=true]{background:var(--cap)}.rate .cap[aria-pressed=true].hot{background:var(--beer);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+label.f{display:block;font-size:14.5px;color:var(--dim);margin-top:12px}
+.f input,.f select,.f textarea{display:block;width:100%;min-height:46px;margin-top:4px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--foam);padding:10px 12px;font-size:16px}
+.f textarea{min-height:76px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res{display:grid;grid-template-columns:58px 1fr;gap:12px;background:var(--card);border-radius:12px;overflow:hidden;margin-top:10px;padding-right:12px}
+.res .ph{font-size:22px;min-height:96px}.res>div{padding-block:10px}.res b{display:block;line-height:1.2}
+.res .row{margin-top:8px}.res .btn{min-height:44px}.res .btn:not(.pri){background:var(--glass)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:14px;color:var(--dim)}
+.nums div{background:var(--card);border-radius:12px;padding:12px 4px}.nums .big{display:block;font-size:27px;color:var(--foam)}
+.st{display:grid;grid-template-columns:120px 1fr 46px;gap:10px;align-items:center;font-size:15px;margin-top:7px}
+.st i{height:16px;border-radius:4px;background:var(--beer);display:block;min-width:2px}.st span:last-child{text-align:right}
+.ln{display:flex;gap:10px;justify-content:space-between;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--line);min-height:44px;font-size:15px}.ln span:last-child{flex:none;color:var(--dim)}
+.dv{display:grid;grid-template-columns:128px 1fr 44px;gap:10px;align-items:center;font-size:15px;margin-top:7px}.dv span:last-child{text-align:right}
+.dv div{position:relative;height:16px;background:linear-gradient(var(--dim),var(--dim)) center/1px 100% no-repeat}.dv i{position:absolute;inset:0 auto 0 50%;border-radius:0 4px 4px 0;background:var(--beer)}.dv i.neg{inset:0 50% 0 auto;border-radius:4px 0 0 4px;background:var(--cap)}
+.mix{display:flex;gap:2px;height:22px;border-radius:6px;overflow:hidden}.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14.5px;margin-top:8px}.key span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--k);margin-right:6px}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:2147483647;margin:auto;max-width:460px;background:var(--foam);color:var(--ink);border:0;border-radius:12px;padding:10px 10px 10px 16px;inset-block-start:auto;width:auto}
+#toast:popover-open{display:flex;align-items:center;gap:10px}
+#toast span{flex:1}#toast button{min-height:44px;padding:0 12px;font-weight:700;color:#8a2417}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+nav button{display:grid;justify-items:center;align-content:center;gap:2px;font-size:12px;padding:4px 0;color:var(--dim)}nav svg{width:24px;height:24px}
+nav button[aria-current=page]{color:var(--ink);background:var(--beer);font-weight:700}
+svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fab{position:fixed;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:6;min-height:54px;padding:0 22px;border-radius:27px;background:var(--beer);color:var(--ink);font-weight:700;box-shadow:0 4px 16px #0008}
+#toast{bottom:calc(144px + env(safe-area-inset-bottom))}
+header .wrap{display:flex;align-items:center;gap:10px}header .wrap>div{flex:1}
+#gear{width:46px;height:46px;border-radius:50%;background:#efdcb4;color:var(--ink);display:grid;place-items:center;flex:none;position:relative}#gear svg{width:24px;height:24px}
+#gear.bad::after,#gear.ok::after,#gear.run::after{content:"";position:absolute;right:1px;top:1px;width:12px;height:12px;border-radius:50%;background:#3f8f5c;border:2px solid var(--foam)}#gear.bad::after{background:var(--cap)}#gear.run::after{background:var(--beer)}
+.drip.flat{margin-bottom:0}
+.sw{display:flex;gap:6px;padding-top:12px}.sw button{flex:1}
+.acts{display:flex;gap:8px;padding-top:12px}.acts .btn{flex:1}
+.p{background:var(--card);border-radius:14px;padding:16px;display:block;width:100%;text-align:left}
+.p h2{font-size:18px;margin-bottom:8px}.p p{margin:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:10px;padding-top:12px;align-items:start}
+.big2{font-family:"Dela Gothic One",system-ui,sans-serif;font-size:30px;line-height:1.1}
+.pb{height:10px;border-radius:5px;background:var(--glass);overflow:hidden;margin:10px 0 8px}.pb i{display:block;height:100%;background:var(--beer);border-radius:5px}.pb.late i{background:var(--cap)}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}.wk button{min-height:62px;border-radius:10px;background:var(--glass);font-size:13px;padding:4px 0;color:var(--dim)}.wk b{display:block;color:var(--foam);font-size:15px;margin-top:3px}.wk .now{outline:2px solid var(--beer);outline-offset:-2px}.wk .on{background:var(--beer);color:var(--ink)}.wk .on b{color:var(--ink)}
+.wn{display:flex;align-items:center;gap:8px}.wn span{flex:1;text-align:center;font-weight:700}
+.qt{background:var(--foam);color:var(--ink);border-radius:14px;padding:16px;width:100%;text-align:left;display:block}.qt q{display:block;font-size:17px;quotes:"«" "»";overflow-wrap:anywhere;white-space:pre-wrap}.qt small{display:block;margin-top:8px;color:#6a4a26;font-size:14px}
+.ch{width:100%;height:220px;display:block;touch-action:pan-y}.ch text{fill:var(--dim);font-size:12.5px}
+.lock{max-width:340px;margin:40px auto;text-align:center}.lock input{text-align:center;font-size:26px;letter-spacing:.3em}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px}.ck input{width:22px;height:22px;accent-color:var(--beer)}
+.sum{display:flex;justify-content:space-between;gap:10px}
+.ro .seg,.ro .rate,.ro .rate+*:not(.ln),.ro .warn,.ro #dbody .row [data-a],.ro #dbody label.f:not(:has(select)),.ro .acts [data-a=km]{display:none}
+.ro h3:has(+.rate){display:none}
+</style></head><body>
+<header><div class="wrap"><div><h1 id="h"></h1><p id="sub"></p></div><button id="gear" data-a="settings" aria-label="Настройки"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button></div>
+<svg class="drip" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V12C388 24 372 24 362 12C354 30 330 34 318 14C306 24 290 22 282 10C272 26 250 26 240 12C232 36 208 36 200 14C188 24 172 22 164 10C154 28 130 28 120 12C110 22 96 22 88 10C78 34 52 34 44 13C32 24 12 24 0 10Z"/></svg></header>
+<div class="bar" id="bar"><div class="wrap"><input id="q" type="search" aria-label="Поиск" autocomplete="off"><div class="tabs" id="tabs"></div></div></div>
+<main class="wrap"><div id="msg"></div><div id="view"></div></main>
+<button id="fab" data-a="fab">Добавить</button><nav id="nav"></nav>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt"></h2><button class="x" data-a="close" aria-label="Закрыть">×</button></div><div class="db" id="dbody"></div></dialog>
+<div id="toast" popover="manual"><span></span><button></button></div>
+<script>
+{
+const $=s=>document.querySelector(s), dlg=$('#dlg'), body=$('#dbody'), view=$('#view');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').toLowerCase().replace(/ё/g,'е').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const p2=n=>String(n).padStart(2,'0'), iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()), today=()=>iso(new Date());
+const D=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}, addD=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)}, days=(a,b)=>Math.round((D(b)-D(a))/864e5);
+const isD=s=>/^\d{4}-\d\d-\d\d$/.test(s||''), fd=s=>isD(s)?s.split('-').reverse().join('.'):'', num=s=>{const v=parseFloat(String(s??'').replace(/\s/g,'').replace(',','.'));return Number.isFinite(v)?v:null};
+const nf=n=>n==null?'—':n.toLocaleString('ru-RU'), f1=n=>n.toFixed(1).replace('.',',');
+const nid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const mean=a=>a.reduce((p,c)=>p+c,0)/a.length, uniq=a=>[...new Set(a)], ru=(a,b)=>a.localeCompare(b,'ru');
+const pl=(n,a,b,c)=>{const t=n%100,o=n%10;return n+' '+(t>10&&t<20?c:o===1?a:o>1&&o<5?b:c)};
+document.documentElement.style.setProperty('--crimp','polygon('+Array.from({length:42},(_,i)=>{const a=i*Math.PI/21,r=i%2?44:50;return (50+r*Math.cos(a)).toFixed(1)+'% '+(50+r*Math.sin(a)).toFixed(1)+'%'}).join()+')');
+
+/* ---------- хранение: каждая запись со своим временем правки u, удалённые остаются метками del ---------- */
+const INFO={films:['o','y','p','d','g','rt','sn','dir','cast','iid','full','im','imt','tm','alt','chk','note','k'],books:['p','d','y','g','pg','cv']};
+const COLS=['films','books','quotes','car','weight','gym','conf'], FILES=[...COLS,'films_info','books_info'];
+const VIEW=location.search==='?view', NS=VIEW?'beerloga.view.':'beerloga.';
+let storeOk=true;
+const ls={get(k){try{return localStorage.getItem(k)}catch{storeOk=false;return null}},set(k,v){try{localStorage.setItem(k,v);storeOk=true}catch{storeOk=false}},del(k){try{localStorage.removeItem(k)}catch{}}};
+const parse=s=>{try{return JSON.parse(s)}catch{return null}};
+const okId=i=>typeof i==='string'&&/^[\w-]{1,60}$/.test(i)&&i!=='__proto__';
+const canon=r=>JSON.stringify(Object.keys(r).filter(k=>k!=='u'&&r[k]!==undefined&&r[k]!==null).sort().map(k=>[k,r[k]]));
+const cleanDb=j=>{const o={};for(const f of FILES){o[f]={};const m=j?.[f];if(m&&typeof m==='object')for(const id in m){const r=m[id];if(okId(id)&&r&&typeof r==='object'&&!Array.isArray(r))o[f][id]={...r,id,u:+r.u||0}}}return o};
+let db=cleanDb(parse(ls.get(NS+'db')||'null'));
+const R={};for(const c of COLS)R[c]=[];
+const str=v=>v==null?undefined:String(v), nn=v=>v==null||v===''||!Number.isFinite(+v)?null:+v;
+function tidy(c,x){ // данные могли прийти откуда угодно, приводим типы
+  if(c==='films'||c==='books'){x.t=String(x.t||'Без названия');x.g=Array.isArray(x.g)?x.g.map(String):[];if(!['w','n','s','d'].includes(x.st))x.st='w';x.r=nn(x.r);if(x.re){x.re=1;x.st='s'}
+    for(const k of['y','rt','sn','se','ep','im','pg','cur','num','at'])if(x[k]!=null)x[k]=nn(x[k])??undefined;for(const k of['o','p','d','a','my','alt','note','iid','dir','cast','date','d0','ser','fmt','lk'])if(x[k]!=null)x[k]=str(x[k]);if(c==='films')x.k=x.k==='s'?'s':'m'}
+  else if(c==='weight'){x.w=nn(x.w);if(!isD(x.id)||!x.w)return false}
+  else if(c==='gym'){if(!isD(x.date))return false;x.ex=Array.isArray(x.ex)?x.ex.filter(e=>e&&e.n).map(e=>({n:String(e.n),s:Array.isArray(e.s)?e.s.map(z=>[+z?.[0]||0,+z?.[1]||0]):[]})):[];x.min=nn(x.min);x.km=nn(x.km);x.tp=String(x.tp||'Другое')}
+  else if(c==='car'){for(const k of['km','ik','im','c','ord'])if(x[k]!=null)x[k]=nn(x[k])??undefined;if(x.kind==='set')x.runs=(Array.isArray(x.runs)?x.runs:[]).map(r=>({a:+r.a||0,b:nn(r.b),da:str(r.da)}))}
+  else if(c==='quotes')x.q=String(x.q||'');
+  return true}
+function join(){for(const c of COLS){const old=new Map(R[c].map(x=>[x.id,x])),out=[];
+  for(const id in db[c]){const r=db[c][id];if(r.del)continue;const n={...r,...(INFO[c]?db[c+'_info'][id]:{}),id};delete n.u;delete n.del;if(!tidy(c,n))continue;
+    const x=old.get(id)||{};for(const k in x)delete x[k];out.push(Object.assign(x,n))}
+  R[c]=out.sort((a,b)=>(a.at||0)-(b.at||0)||(a.id<b.id?-1:1))}}
+function commit(){if(VIEW)return false;let dirty=false;const now=Date.now();
+  const put=(f,id,rec)=>{const o=db[f][id];if(!o||o.del||canon(o)!==canon(rec)){db[f][id]={...rec,u:Math.max(now,(o?.u||0)+1)};dirty=true}};
+  for(const c of COLS){const inf=INFO[c],seen=new Set();
+    for(const x of R[c]){seen.add(x.id);if(!inf){put(c,x.id,x);continue}const a={},b={id:x.id};for(const k in x)(inf.includes(k)?b:a)[k]=x[k];put(c,x.id,a);put(c+'_info',x.id,b)}
+    for(const f of inf?[c,c+'_info']:[c])for(const id in db[f])if(!seen.has(id)&&!db[f][id].del){db[f][id]={id,del:1,u:Math.max(now,(db[f][id].u||0)+1)};dirty=true}}
+  if(dirty){ls.set(NS+'db',JSON.stringify(db));later()}return dirty}
+let saveT;const save=now=>{clearTimeout(saveT);if(now)commit();else saveT=setTimeout(commit,400)};
+function merge(f,m){let ch=false;for(const id in m){const a=db[f][id],b=m[id];if(!a||b.u>a.u||(b.u===a.u&&canon(b)>canon(a))){db[f][id]=b;ch=true}}return ch}
+const conf=id=>{let r=R.conf.find(x=>x.id===id);if(!r){r={id};R.conf.push(r)}return r};
+const peek=id=>R.conf.find(x=>x.id===id)||{};
+const keys=()=>({t:'',o:'',...peek('keys')});
+const find=id=>R.films.find(x=>x.id===id)||R.books.find(x=>x.id===id);
+const secOf=x=>R.books.includes(x)?'book':'film';
+
+/* ---------- синхронизация через приватный репозиторий GitHub ---------- */
+// ro: ключ только на чтение; s: какие разделы показывать
+const VF={film:['films','films_info'],book:['books','books_info','quotes'],gym:['gym'],weight:['weight'],car:['car']};
+let gh=parse(ls.get(NS+'gh')||'null'), st=parse(ls.get(NS+'sync')||'null')||{sha:{},h:{}}, syncing=false, again=false, syncErr='', syncAt=st.at||0, pushT;
+const hash=s=>{let a=5381,b=52711;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=(a*33)^c;b=(b*33)^c}return (a>>>0)+'.'+(b>>>0)+'.'+s.length};
+const ser=m=>'{\n'+Object.keys(m).sort().map(id=>JSON.stringify(id)+':'+JSON.stringify(m[id],Object.keys(m[id]).sort().concat(['0','1','n','s','a','b','da']))).join(',\n')+'\n}';
+class Bad extends Error{}
+async function api(path,o={},conn=gh){let r;
+  try{r=await fetch('https://api.github.com'+path,{...o,cache:'no-store',headers:{Authorization:'Bearer '+conn.k,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...o.headers}})}catch{throw new Bad('Нет сети. Всё сохранено тут и отправится позже.')}
+  if(r.status===401)throw new Bad('GitHub не принял ключ. Возможно, истёк срок: создай новый и подключи снова.');
+  if((r.status===403||r.status===429)&&r.headers.get('x-ratelimit-remaining')==='0')throw new Bad('GitHub просит подождать. Отправлю позже.');
+  return r}
+const b64=s=>{const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=32768)o+=String.fromCharCode(...b.subarray(i,i+32768));return btoa(o)};
+const stSave=()=>{st.at=syncAt;ls.set(NS+'sync',JSON.stringify(st))};
+function later(ms=3000){if(!gh)return;clearTimeout(pushT);pushT=setTimeout(syncGit,ms)}
+async function syncGit(){
+  if(!gh)return;if(syncing||job){again=true;return}
+  clearTimeout(saveT);commit();clearTimeout(pushT);syncing=true;syncErr='';dot();let changed=false,fails=0;const c=gh,base='/repos/'+c.r+'/contents/';
+  try{for(let round=0;round<5;round++){
+    const l=await api(base);let L=[];if(l.ok)L=await l.json();else if(l.status!==404)throw new Bad('GitHub ответил ошибкой '+l.status+'.');else if(!(await api('/repos/'+c.r)).ok)throw new Bad('Не вижу хранилище. Проверь ключ и его доступ к репозиторию.');
+    const sha=Object.fromEntries(L.map(z=>[z.name,z.sha]));let redo=false;
+    const use=VIEW?(c.s||[]).flatMap(z=>VF[z]||[]):FILES,got=[];
+    // сначала скачать всё, потом применить разом: карточка и её описание лежат в разных файлах
+    for(const f of use){const n=f+'.json',s=sha[n];if(!s||s===st.sha[f])continue;
+      const b=await api('/repos/'+c.r+'/git/blobs/'+s,{headers:{Accept:'application/vnd.github.raw+json'}});if(!b.ok)throw new Bad('Не смог прочитать '+n+'.');
+      const tx=await b.text(),j=parse(tx);if(!j)throw new Bad('Файл '+n+' в хранилище повреждён, ничего не трогаю.');got.push([f,s,tx,j])}
+    if(gh!==c)return;
+    if(got.length){commit();let ch=false;for(const [f,s,tx,j] of got){if(merge(f,cleanDb({[f]:j})[f]))ch=true;st.sha[f]=s;st.h[f]=hash(tx)}
+      if(ch){changed=true;join();ls.set(NS+'db',JSON.stringify(db))}}
+    for(const f of use){const n=f+'.json',s=sha[n];if(!s){delete st.sha[f];delete st.h[f]}
+      if(VIEW)continue;const out=ser(db[f]);if((!s&&!Object.keys(db[f]).length)||hash(out)===st.h[f])continue;
+      const w=await api(base+n,{method:'PUT',body:JSON.stringify({message:'Beerloga',content:b64(out),...(s?{sha:s}:{})})});
+      if(w.status===409||w.status===422){redo=true;fails++;break}
+      if(w.status===403||w.status===404)throw new Bad('Ключу не хватает прав. Нужен доступ Contents: Read and write.');
+      if(!w.ok)throw new Bad('GitHub ответил ошибкой '+w.status+'.');
+      st.sha[f]=(await w.json()).content.sha;st.h[f]=hash(out)}
+    if(!redo)break;if(round===4)throw new Bad('Другое устройство пишет одновременно. Повторю позже.');await new Promise(z=>setTimeout(z,400*(round+1)))}
+    syncAt=Date.now()}
+  catch(e){syncErr=e instanceof Bad?e.message:'Синхронизация не удалась.';if(!(e instanceof Bad))console.error(e)}
+  finally{syncing=false;stSave();if(changed){ls.set(NS+'db',JSON.stringify(db));draw();sync()}dot();if(dlg.open&&mode0==='settings'&&!body.contains(document.activeElement))settings();if(again){again=false;later(500)}}
+}
+function dot(){$('#gear').className=!gh?'':syncing?'run':syncErr?'bad':'ok'}
+async function connect(k,repo,view){
+  k=k.trim();repo=repo.trim()||'beerloga-data';if(!k)throw new Bad('Вставь ключ GitHub.');
+  if(!repo.includes('/')){const u=await api('/user',{},{k});if(!u.ok)throw new Bad('GitHub не узнал ключ.');repo=(await u.json()).login+'/'+repo}
+  if(!/^[\w.-]+\/[\w.-]+$/.test(repo))throw new Bad('Странное имя репозитория.');
+  const r=await api('/repos/'+repo,{},{k});if(!r.ok)throw new Bad('Не вижу репозиторий '+repo+'. Проверь имя и доступ ключа.');
+  if(!(await r.json()).private)throw new Bad('Этот репозиторий открыт для всех. Сделай его приватным и подключи снова.');
+  gh=view?{k,r:repo,s:view}:{k,r:repo};st={sha:{},h:{}};syncAt=0;ls.set(NS+'gh',JSON.stringify(gh));await syncGit();return !syncErr}
+addEventListener('visibilitychange',()=>{if(document.hidden){save(true);if(gh)syncGit();hideAt=Date.now()}else{if(Date.now()-hideAt>60000&&unlocked){unlocked=false;if(sec==='weight'){dlg.close();draw()}}later(200)}});
+let hideAt=0;addEventListener('online',()=>later(200));setInterval(()=>{if(!document.hidden)later(0)},90000);
+addEventListener('storage',e=>{if(e.key===NS+'db'&&e.newValue){const j=cleanDb(parse(e.newValue));let ch=false;for(const f of FILES)ch=merge(f,j[f])||ch;if(ch){join();draw()}}});
+
+/* ---------- загрузка данных ---------- */
+let job=null, jobErr='';
+class Stop extends Error{}
+async function get(url,opt){let r;try{r=await fetch(url,opt)}catch{throw new Stop('Нет связи с базой фильмов. Проверь интернет и нажми «Повторить».')}return r}
+async function tmdb(path,params={}){
+  const u=new URL('https://api.themoviedb.org/3'+path);for(const k in params)u.searchParams.set(k,params[k]);
+  const opt={};if(keys().t.startsWith('eyJ'))opt.headers={Authorization:'Bearer '+keys().t};else u.searchParams.set('api_key',keys().t);
+  for(let i=0;i<4;i++){const r=await get(u,opt);
+    if(r.status===401)throw new Stop('TMDB не принял ключ. Проверь его в настройках.');
+    if(r.status===429){await new Promise(z=>setTimeout(z,1500*(i+1)));continue}
+    if(r.status===404)return null;
+    if(!r.ok)throw new Stop('TMDB сейчас не отвечает. Попробуй позже.');
+    return r.json()}
+  throw new Stop('TMDB просит подождать. Нажми «Повторить» через минуту.');
+}
+const GM={'научная фантастика':'фантастика','нф и фэнтези':'фантастика,фэнтези','боевик и приключения':'боевик,приключения','война и политика':'военный','военный':'военный','детский':'семейный'};
+const genres=a=>[...new Set((a||[]).flatMap(g=>(GM[g.name.toLowerCase()]||g.name.toLowerCase()).split(',')))];
+const yr=r=>+(r.release_date||r.first_air_date||'').slice(0,4)||null;
+function best(res,x){
+  const o=norm(x.o),t=norm(x.t);let b=null,bs=-99;
+  (res||[]).forEach((r,i)=>{const a=[r.original_title,r.original_name,r.title,r.name].map(norm);let s=-i*.1;
+    if(o&&a.includes(o))s+=3;else if(a.includes(t))s+=2;
+    const dy=x.y&&yr(r)?Math.abs(yr(r)-x.y):9;s+=dy===0?3:dy===1?2:dy>3?-2:0;
+    if(s>bs){bs=s;b=r}});
+  return {r:b,s:bs};
+}
+async function load(x){
+  const T=x.k==='s'?'tv':'movie';
+  if(!x.tm){
+    const ask=async(query,y)=>best((await tmdb('/search/'+T,{query,language:'ru-RU',include_adult:'false',...(y?{[T==='tv'?'first_air_date_year':'year']:y}:{})}))?.results,x);
+    let b=await ask(x.o||x.t);
+    if(b.s<4&&x.y){const c=await ask(x.o||x.t,x.y);if(c.s>b.s)b=c}
+    if(b.s<3){const c=await ask(x.t);if(c.s>b.s)b=c}
+    if(!b.r||b.s<2){x.full=1;if(!x.note){x.chk=1;x.note='В базе не нашлось точного совпадения. Выбери фильм вручную.'}return}
+    x.tm=b.r.id;
+  }
+  const d=await tmdb(`/${T}/${x.tm}`,{language:'ru-RU',append_to_response:'external_ids,credits,translations'});
+  if(!d){x.full=1;return}
+  const tr=l=>d.translations?.translations?.find(z=>z.iso_639_1===l)?.data?.overview;
+  x.d=d.overview||tr('ru')||x.d||tr('uk')||tr('en')||'';
+  x.o=d.original_title||d.original_name||x.o;x.y=yr(d)||x.y;x.p=d.poster_path||x.p||'';
+  const g=genres(d.genres);if(g.length)x.g=g;
+  if(d.runtime)x.rt=d.runtime;if(d.number_of_seasons)x.sn=d.number_of_seasons;
+  x.dir=(T==='tv'?d.created_by:d.credits?.crew?.filter(c=>c.job==='Director'))?.slice(0,2).map(c=>c.name).join(', ')||'';
+  x.cast=d.credits?.cast?.slice(0,4).map(c=>c.name).join(', ')||'';
+  x.iid=d.external_ids?.imdb_id||'';x.full=1;
+}
+async function rating(x){
+  const u=new URL('https://www.omdbapi.com/');u.searchParams.set('apikey',keys().o);
+  if(x.iid)u.searchParams.set('i',x.iid);else{u.searchParams.set('t',x.o);if(x.y)u.searchParams.set('y',x.y);u.searchParams.set('type',x.k==='s'?'series':'movie')}
+  const r=await get(u), j=await r.json().catch(()=>({}));
+  if(/limit/i.test(j.Error||''))throw new Stop('Дневной лимит OMDb кончился. Остальные рейтинги подтянутся завтра.');
+  if(r.status===401||/api key/i.test(j.Error||''))throw new Stop('OMDb не принял ключ. Проверь его и письмо с активацией.');
+  if(!r.ok&&!j.Response)throw new Stop('OMDb сейчас не отвечает. Попробуй позже.');
+  x.imt=Date.now();
+  if(j.Response==='True'){const v=parseFloat(j.imdbRating);if(v)x.im=v;x.iid=x.iid||j.imdbID;if(!x.p&&/^https/.test(j.Poster||''))x.p=j.Poster;if(!x.rt)x.rt=parseInt(j.Runtime)||undefined}
+}
+const canLoad=x=>keys().t&&!x.full&&(x.tm||(x.o&&x.y)), canRate=x=>keys().o&&x.im==null&&!(x.imt>Date.now()-7*864e5)&&(x.iid||(!keys().t&&x.o&&x.y));
+const step=async x=>{if(canLoad(x))await load(x);if(canRate(x))await rating(x)};
+async function sync(){
+  if(job)return;const Q=R.films.filter(x=>canLoad(x)||canRate(x));if(!Q.length){banner();return}
+  job={n:0,all:Q.length};jobErr='';banner();
+  const work=async()=>{while(Q.length&&!jobErr){const x=Q.shift();
+    // рейтинг и данные независимы: сбой OMDb не мешает постерам
+    try{if(canLoad(x))await load(x);if(canRate(x)&&!job.noRate)await rating(x)}catch(e){if(!(e instanceof Stop)){x.full=1;console.error(e)}else if(/OMDb/.test(e.message)&&keys().t){job.noRate=e.message}else jobErr=e.message}
+    job.n++;redraw(x);save();banner()}};
+  await Promise.all([1,2,3,4].map(work));
+  if(!jobErr&&job.noRate)jobErr=job.noRate;
+  job=null;save(true);draw();if(gh)later(300);
+}
+
+/* ---------- разделы ---------- */
+const SEC={home:'Главная',film:'Кино',book:'Книги',gym:'Спорт',weight:'Вес',car:'Машина'};
+const HEAD={home:'Досуг в Beerloge',film:'Кино',book:'Книги',gym:'Тренировки',weight:'Вес',car:'Машина'};
+const IC={home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M16 5v14M3 12h18"/>',book:'<path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14"/>',gym:'<path d="M3 12h18M6 7v10M18 7v10M9 9v6M15 9v6"/>',weight:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 10a5 5 0 018 0M12 10l1.500-2"/>',car:'<path d="M4 16v-4l2-6h12l2 6v4zM4 12h16M6 16v3M18 16v3"/>'};
+let sec='home', sub='books', mode0='', open=null, unlocked=false;
+const hidden=()=>VIEW?Object.keys(SEC).slice(1).filter(s=>!(gh?.s||[]).includes(s)):peek('ui').hide||[];
+const C={film:{c:'films',tabs:{w:'Посмотреть',n:'Смотрю',s:'Видел',re:'Пересматриваю',d:'Не досмотрел'},btn:{w:'Хочу',n:'Смотрю',s:'Посмотрел',re:'Пересматриваю',d:'Не досмотрел'},
+   sort:{new:'Сначала новые',old:'Сначала старые',my:'По моей оценке',im:'По IMDb',year:'По году',abc:'По алфавиту'},
+   hint:{w:'Тут будет то, что хочешь посмотреть. Нажми «Добавить».',n:'Открой фильм или сериал и нажми «Смотрю».',s:'Тут будет всё, что посмотрел.',re:'Открой любой фильм и нажми «Пересматриваю». В «Видел» он тоже останется.',d:'Открой фильм, который бросил, и нажми «Не досмотрел».'}},
+ book:{c:'books',tabs:{w:'Прочитать',n:'Читаю',s:'Прочитал',re:'Перечитываю',d:'Бросил'},btn:{w:'Хочу',n:'Читаю',s:'Прочитал',re:'Перечитываю',d:'Бросил'},
+   sort:{new:'Сначала новые',old:'Сначала старые',my:'По моей оценке',auth:'По автору',year:'По году',abc:'По алфавиту'},
+   hint:{w:'Тут будет то, что хочешь прочитать. Нажми «Добавить».',n:'Открой книгу и нажми «Читаю», появится прогресс по страницам.',s:'Тут будут прочитанные книги.',re:'Открой прочитанную книгу и нажми «Перечитываю».',d:'Сюда попадут брошенные книги.'}}};
+const F={film:{tab:'w',kind:'',genre:'',sort:'new',q:'',chk:false},book:{tab:'w',kind:'',genre:'',sort:'new',q:'',chk:false}};let qq='',qfav=false;
+const inTab=(x,t)=>t==='re'?!!x.re:x.st===t, going=x=>x.st==='n'||x.st==='d'||x.re;
+const kind=x=>x.g.includes('мультфильм')?'c':x.k, KN={m:'Фильм',s:'Сериал',c:'Мультик'};
+const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
+const purl=(p,w)=>!p?'':/^https:/.test(p)?p:p[0]==='/'?'https://image.tmdb.org/t/p/'+w+p:'';
+const pic=(x,w='w185')=>`<span class="ph" style="--h:${hue(x.t)}">${esc([...x.t.replace(/[«"]/g,'')][0]||'?')}${purl(x.p,w)?`<img loading="lazy" alt="" src="${esc(purl(x.p,w))}" onerror="this.remove()">`:''}</span>`;
+const capc=r=>r>=10?'hot':r<=3?'low':'', imdb=x=>x.im!=null?x.im.toFixed(1):'—';
+const dur=x=>x.k==='s'?(x.sn?x.sn+' сез.':''):x.rt?(x.rt>=60?Math.floor(x.rt/60)+' ч ':'')+(x.rt%60?x.rt%60+' мин':''):'';
+const cap=x=>x.r!=null?`<span class="cap ${capc(x.r)}">${x.r}</span>`:x.st==='s'?'<span class="cap none">?</span>':'';
+const prog=x=>x.pg&&x.cur?Math.min(100,Math.round(x.cur/x.pg*100)):null;
+const inner=x=>secOf(x)==='book'?
+ `${pic(x)}<span class="tx"><b>${esc(x.t)}</b><small>${esc([x.a,x.y].filter(Boolean).join(' · '))}</small>${x.g.length?`<small>${esc(x.g.join(', '))}</small>`:''}${going(x)&&x.cur?`<em>Стр. ${x.cur}${x.pg?' из '+x.pg:''}</em>`:x.re&&F.book.tab!=='re'?'<em>Перечитываю</em>':''}${x.d?`<p>${esc(x.d)}</p>`:''}</span><span class="sc">${cap(x)}${x.pg?`<span>стр.<strong>${x.pg}</strong></span>`:''}</span>`:
+ `${pic(x)}<span class="tx"><b>${esc(x.t)}</b><small>${esc([x.y,KN[kind(x)],dur(x)].filter(Boolean).join(' · '))}</small>${x.g.length?`<small>${esc(x.g.join(', '))}</small>`:''}${going(x)&&x.k==='s'&&(x.se||x.ep)?`<em>Сезон ${x.se||1}, серия ${x.ep||1}</em>`:x.chk?'<em>Уточнить</em>':x.re&&F.film.tab!=='re'?'<em>Пересматриваю</em>':''}${x.d?`<p>${esc(x.d)}</p>`:''}</span><span class="sc">${cap(x)}<span>IMDb<strong>${imdb(x)}</strong></span></span>`;
+const card=x=>`<button class="c" data-id="${esc(x.id)}">${inner(x)}</button>`;
+const opt=(o,v)=>Object.entries(o).map(([k,t])=>`<option value="${esc(k)}" ${k===v?'selected':''}>${esc(t)}</option>`).join('');
+const genresOf=L=>uniq(L.flatMap(x=>x.g)).sort(ru);
+
+function go(s,h=true){if(!SEC[s]||hidden().includes(s))s='home';sec=s;if(h&&location.hash.slice(1)!==s)try{history.pushState(null,'','#'+s)}catch{}scrollTo(0,0);draw()}
+addEventListener('popstate',()=>{const h=location.hash.slice(1);if(h!==sec)go(h||'home',false)});
+function draw(){
+  dot();document.body.classList.toggle('ro',VIEW);$('#h').textContent=HEAD[sec];
+  $('#nav').innerHTML=Object.keys(SEC).filter(s=>!hidden().includes(s)).map(s=>`<button data-go="${s}" ${s===sec?'aria-current="page"':''}><svg class="i" viewBox="0 0 24 24">${IC[s]}</svg>${SEC[s]}</button>`).join('');
+  const L=sec==='film'||(sec==='book'&&sub==='books'), q=$('#q');
+  $('#bar').hidden=!(L||(sec==='book'&&sub==='quotes'));q.placeholder=sec==='book'?(sub==='quotes'?'Найти цитату':'Название или автор'):'Найти в своём списке';
+  const v=sec==='book'&&sub==='quotes'?qq:F[sec]?.q??'';if(q.value!==v&&document.activeElement!==q)q.value=v;
+  $('#tabs').innerHTML=L?tabs():'';
+  $('#fab').hidden=VIEW||sec==='home'||(sec==='weight'&&locked());$('#fab').textContent=sec==='car'?'Записать':sec==='weight'?'Взвесился':sec==='gym'?'Тренировка':'Добавить';
+  $('#sub').textContent='';view.innerHTML='';
+  ({home:vHome,film:vList,book:sub==='quotes'?vQuotes:vList,gym:vGym,weight:vWeight,car:vCar})[sec]();banner();
+}
+const tabs=()=>Object.entries(C[sec].tabs).map(([k,v])=>`<button data-tab="${k}" aria-pressed="${!F[sec].q&&F[sec].tab===k}" aria-selected="${!F[sec].q&&F[sec].tab===k}">${v}<span>${R[C[sec].c].filter(x=>inTab(x,k)).length}</span></button>`).join('');
+function vList(){
+  const S=R[C[sec].c],f=F[sec],q=norm(f.q),nchk=S.filter(x=>x.chk).length;if(!nchk)f.chk=false;
+  const idx=new Map(S.map((x,i)=>[x.id,i])),n=(v,d)=>v==null?d:v,by={new:(a,b)=>(b.date||'').localeCompare(a.date||'')||idx.get(b.id)-idx.get(a.id),old:(a,b)=>idx.get(a.id)-idx.get(b.id),my:(a,b)=>n(b.r,-1)-n(a.r,-1),im:(a,b)=>n(b.im,-1)-n(a.im,-1),year:(a,b)=>n(b.y,0)-n(a.y,0),abc:(a,b)=>ru(a.t,b.t),auth:(a,b)=>ru(a.a||'я',b.a||'я')};
+  const L=S.filter(x=>(q?norm([x.t,x.o,x.alt,x.a,x.ser].join(' ')).includes(q):inTab(x,f.tab))&&(!f.kind||kind(x)===f.kind)&&(!f.genre||x.g.includes(f.genre))&&(!f.chk||x.chk)).sort(by[f.sort]);
+  const film=sec==='film',cnt=t=>S.filter(x=>inTab(x,t)).length;
+  $('#sub').textContent=film?`${cnt('s')} видел, ${cnt('w')} ждут своего вечера`:`${cnt('s')} прочитал, ${cnt('w')} ждут своей очереди`;
+  view.innerHTML=(film?'':sw())+`<div class="acts">${film?'<button class="btn" data-a="random">Что глянуть?</button>':'<button class="btn" data-a="randomb">Что почитать?</button>'}<button class="btn" data-a="${film?'stats':'statsb'}">Статистика</button></div>
+   <div class="filters">${film?['m','s','c'].map(k=>`<button class="chip" data-kind="${k}" aria-pressed="${f.kind===k}">${{m:'Фильмы',s:'Сериалы',c:'Мультики'}[k]}</button>`).join(''):''}${nchk?`<button class="chip" data-chk aria-pressed="${f.chk}">Уточнить</button>`:''}
+   <select id="fg" aria-label="Жанр"><option value="">Все жанры</option>${genresOf(S).map(g=>`<option ${f.genre===g?'selected':''}>${esc(g)}</option>`).join('')}</select><select id="fs" aria-label="Сортировка">${opt(C[sec].sort,f.sort)}</select></div>
+   <div id="grid">${L.length?L.map(card).join(''):`<p class="empty">${f.q?'В списке такого нет. Нажми «Добавить».':f.kind||f.genre||f.chk?'Под эти фильтры ничего не подходит.':C[sec].hint[f.tab]}</p>`}</div>`;
+}
+const sw=()=>`<div class="sw">${Object.entries({books:'Книги',quotes:'Цитаты'}).map(([k,v])=>`<button class="chip" data-sub="${k}" aria-pressed="${sub===k}">${v}</button>`).join('')}</div>`;
+const upd=x=>{const el=view.querySelector(`[data-id="${CSS.escape(x.id)}"].c`);if(el)el.innerHTML=inner(x)};
+const redraw=x=>{upd(x);if(open===x.id&&mode0==='detail'&&!body.contains(document.activeElement?.closest?.('input,textarea')))detail(x.id,true)};
+function banner(){
+  const m=$('#msg');let h='';if(VIEW){m.innerHTML=!gh?'<div class="note"><p>Открой ссылку для просмотра ещё раз, доступ не сохранился.</p></div>':syncErr?`<div class="note"><p>${esc(syncErr)}</p></div>`:sec==='home'?'<div class="note"><p>Это просмотр чужого списка. Менять тут ничего нельзя.</p></div>':'';return}
+  if(!storeOk)h+='<div class="note"><p>Браузер не даёт сохранять данные. Открой сайт в обычной вкладке, не в режиме инкогнито.</p></div>';
+  if(sec==='home'&&!gh)h+='<div class="note"><p>Сейчас всё хранится только на этом устройстве. Подключи GitHub, и телефон с компьютером будут показывать одно и то же.</p><button class="btn pri" data-a="settings">Подключить</button></div>';
+  if(sec==='home'&&gh&&syncErr)h+=`<div class="note"><p>${esc(syncErr)}</p><button class="btn" data-a="syncnow">Повторить</button></div>`;
+  if(sec==='book'&&sub==='books'){const n=noCover().length;
+    if(bjob)h+=`<div class="note"><p>Ищу обложки: ${bjob.n} из ${bjob.all}</p><div class="prog"><i style="width:${bjob.n/bjob.all*100}%"></i></div></div>`;
+    else if(n)h+=`<div class="note"><p>${bErr?esc(bErr):`Без обложки: ${n}. Поищу в Google Books и Open Library.`}</p><button class="btn pri" data-a="covers">Найти обложки</button></div>`}
+  if(sec==='film'){if(job)h+=`<div class="note"><p>Подтягиваю постеры и рейтинги: ${job.n} из ${job.all}</p><div class="prog"><i style="width:${job.n/job.all*100}%"></i></div></div>`;
+    else if(jobErr)h+=`<div class="note"><p>${esc(jobErr)}</p><button class="btn" data-a="sync">Повторить</button></div>`;
+    else if(!keys().t&&R.films.length)h+='<div class="note"><p>Вставь ключи TMDB и OMDb, и подтянутся постеры, рейтинги и описания.</p><button class="btn pri" data-a="settings">Вставить ключи</button></div>'}
+  m.innerHTML=h;
+}
+
+/* ---------- главная ---------- */
+function vHome(){
+  const H=hidden(),W=[...R.films,...R.books].filter(x=>x.st==='n'||x.re),td=today();let h='';
+  $('#sub').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+  const on=W.filter(x=>!H.includes(secOf(x)));
+  if(on.length)h+=`<h2 style="font-size:19px;margin:18px 0 0">Сейчас в процессе</h2><div id="grid">${on.map(card).join('')}</div>`;
+  h+='<div class="cols">';
+  if(!H.includes('film')){const w=R.films.filter(x=>x.st==='w').length;h+=`<div class="p"><h2>Кино</h2><p>${R.films.length?`${R.films.filter(x=>x.st==='s').length} видел, ${w} в планах`:'Список пока пустой. Перенести свой можно в настройках.'}</p>${w?'<div style="margin-top:12px"><button class="btn pri" data-a="random">Что глянуть?</button></div>':''}</div>`}
+  if(!H.includes('gym')){const n=R.gym.filter(x=>x.date>=mon(td)).length,l=lastGym();h+=`<button class="p" data-go="gym"><h2>Тренировки</h2><p>На этой неделе: ${n}</p><p class="dim">${l?`Последняя: ${esc(l.tp.toLowerCase())}, ${ago(l.date)}`:'Запиши первую'}</p></button>`}
+  if(!H.includes('weight'))h+=`<button class="p" data-go="weight"><h2>Вес</h2><p class="dim">${R.weight.some(x=>x.id===td)?'Сегодня уже записан':'Сегодня ещё не записан'}</p></button>`;
+  if(!H.includes('car')&&R.car.length){const d=dues()[0];h+=`<button class="p" data-go="car"><h2>Машина</h2>${d?`<p>${esc(d.t.n)}: ${esc(d.txt)}</p>${pbar(d)}`:'<p class="dim">Сроки не заданы</p>'}</button>`}
+  h+='</div>';
+  if(!H.includes('book')&&R.quotes.length){const q=R.quotes[Math.abs(days('2024-01-01',td)*7)%R.quotes.length];h+=`<h2 style="font-size:19px;margin:22px 0 10px">Цитата дня</h2>${quote(q)}`}
+  view.innerHTML=h;
+}
+const ago=d=>{const n=days(d,today());return n<=0?'сегодня':n===1?'вчера':pl(n,'день','дня','дней')+' назад'};
+const mon=s=>addD(s,-((D(s).getDay()+6)%7)), WD=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+
+/* ---------- окна ---------- */
+let undo=null, toastT;
+function show(title,html,v){mode0=v;if(v!=='detail')open=null;$('#dt').textContent=title;body.innerHTML=html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function toast(t,u){const el=$('#toast');undo=u||null;el.firstElementChild.textContent=t;el.lastElementChild.textContent=u?'Вернуть':'Ок';try{el.hidePopover()}catch{}(dlg.open?dlg:document.body).append(el);el.showPopover();clearTimeout(toastT);toastT=setTimeout(()=>{try{el.hidePopover()}catch{}},u?7000:3500)}
+$('#toast button').onclick=()=>{undo?.();undo=null;$('#toast').hidePopover()};
+dlg.addEventListener('click',e=>{if(e.target===dlg&&mode0!=='form')dlg.close()});
+dlg.addEventListener('close',()=>{open=null;mode0='';const el=$('#toast');if(dlg.contains(el)){const on=el.matches(':popover-open');document.body.append(el);if(on)el.showPopover()}});
+const add=(c,x,msg)=>{x.at??=Date.now();R[c].push(x);save(true);draw();if(msg)toast(msg)};
+const remove=(c,id,msg)=>{const i=R[c].findIndex(x=>x.id===id),x=R[c][i];if(!x)return;R[c].splice(i,1);save(true);dlg.close();draw();toast(msg||'Удалил',()=>{if(!R[c].some(y=>y.id===id)){R[c].splice(i,0,x);save(true);draw()}})};
+// undo ищет запись заново: после синхронизации объект мог обновиться
+const change=(x,f,msg)=>{const old=structuredClone(x),id=x.id;f();save(true);draw();if(msg)toast(msg,()=>{const y=find(id);if(!y)return;for(const k in y)delete y[k];Object.assign(y,old);save(true);draw();if(open===id)detail(id,true)})};
+const fld=(l,id,v='',a='')=>`<label class="f">${l}<input id="${id}" value="${esc(v)}" ${a}></label>`;
+const area=(l,id,v='',p='')=>`<label class="f">${l}<textarea id="${id}" placeholder="${esc(p)}">${esc(v)}</textarea></label>`;
+const val=id=>($('#'+id)?.value||'').trim();
+
+/* ---------- карточка фильма и книги ---------- */
+function detail(id,keep){
+  const x=find(id);if(!x)return;const y=dlg.scrollTop,bk=secOf(x)==='book',c=C[bk?'book':'film'];
+  const lk=bk?R.films.find(z=>z.id===x.lk):R.books.find(z=>z.lk===x.id), Q=bk?R.quotes.filter(q=>q.b===x.id).reverse():[];
+  show(x.t,`<div class="top">${pic(x,'w342')}<div>${bk?`<p>${esc(x.a||'')}</p><p class="dim">${esc([x.y,x.pg?x.pg+' стр.':'',x.fmt].filter(Boolean).join(' · '))}</p>${x.ser?`<p class="dim">Серия: ${esc(x.ser)}${x.num?', книга '+x.num:''}</p>`:''}<p>${esc(x.g.join(', '))}</p>`:`<p class="dim">${esc([x.o&&norm(x.o)!==norm(x.t)?x.o:'',x.y,KN[kind(x)],dur(x)].filter(Boolean).join(' · '))}</p><p>${esc(x.g.join(', '))}</p>
+   <p>IMDb <b>${imdb(x)}</b>${x.r!=null?` · моя <b>${x.r}</b>`:''}</p>${x.dir?`<p class="dim">${x.k==='s'?'Создатель':'Режиссёр'}: ${esc(x.dir)}</p>`:''}`}</div></div>
+   ${x.d?`<p>${esc(x.d)}</p>`:''}${x.cast?`<p class="dim">В ролях: ${esc(x.cast)}</p>`:''}
+   ${x.chk?`<div class="warn"><p>${esc(x.note||'Проверь, тот ли это фильм.')}</p><div class="row"><button class="btn pri" data-a="match">Выбрать фильм</button><button class="btn" data-a="ok">${x.o||x.tm?'Всё верно':'Оставить так'}</button></div></div>`:x.note?`<p class="dim">${esc(x.note)}</p>`:''}
+   <div class="seg">${Object.entries(c.btn).map(([k,v])=>`<button data-st="${k}" aria-pressed="${inTab(x,k)}">${v}</button>`).join('')}</div>
+   ${!bk&&x.k==='s'&&going(x)?`<div class="two">${fld('Сезон','f-se',x.se||1,'type="number" inputmode="numeric" min="1"')}${fld('Серия','f-ep',x.ep||1,'type="number" inputmode="numeric" min="1"')}</div>`:''}
+   ${bk&&going(x)?`${fld('На какой странице'+(x.pg?' из '+x.pg:''),'f-cur',x.cur||'','type="number" inputmode="numeric" min="0"')}${prog(x)!=null?`<div class="pb" id="f-pb"><i style="width:${prog(x)}%"></i></div>`:''}`:''}
+   <h3>Моя оценка</h3><div class="rate">${Array.from({length:12},(_,i)=>`<button class="cap ${capc(i)==='hot'?'hot':''}" data-r="${i}" aria-pressed="${x.r===i}" aria-label="Оценка ${i}">${i}</button>`).join('')}</div>
+   ${x.st==='s'?(bk?`<div class="two">${fld('Начал','f-d0',x.d0||'','type="date"')}${fld('Закончил','f-date',x.date||'','type="date"')}</div>`:fld('Когда смотрел','f-date',x.date||'','type="date"')):''}
+   ${area('Заметка','f-my',x.my||'',bk?'О чём книга и что зацепило':'Что запомнилось, с кем смотрел')}
+   ${bk?`<h3>Цитаты</h3>${Q.map(quote).join('<div style="height:8px"></div>')}<div style="margin-top:10px"><button class="btn" data-a="addq">Добавить цитату</button></div>`:''}
+   ${lk?`<h3>${bk?'Экранизация':'Книга'}</h3><button class="ln" data-id="${esc(lk.id)}"><span>${esc(lk.t)}</span><span>${lk.r!=null?'оценка '+lk.r:c.tabs[lk.st]||''}</span></button>${lk.r!=null&&x.r!=null?`<p class="dim">${(b=>b===0?'Ничья: книга и экран на одном уровне.':b>0?`Книга лучше на ${pl(b,'балл','балла','баллов')}.`:`Экранизация лучше на ${pl(-b,'балл','балла','баллов')}.`)(bk?x.r-lk.r:lk.r-x.r)}</p>`:''}`:''}
+   <h3>Ещё</h3><div class="row">${bk?`<button class="btn" data-a="link">${lk?'Сменить экранизацию':'Связать с фильмом'}</button>`:`${x.iid?`<a class="btn" style="display:grid;place-items:center" target="_blank" rel="noopener" href="https://www.imdb.com/title/${esc(x.iid)}/">IMDb</a>`:''}<a class="btn" style="display:grid;place-items:center" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent((x.o||x.t)+' '+(x.y||'')+' трейлер')}">Трейлер</a><button class="btn" data-a="match">Не тот фильм</button>`}
+   <button class="btn" data-a="edit">Изменить</button><button class="btn red" data-a="del">Удалить</button></div>`,'detail');
+  open=id;if(keep)dlg.scrollTop=y;
+}
+body.addEventListener('input',e=>{const x=open&&mode0==='detail'&&find(open),v=e.target.value;if(!x)return;
+  const k={'f-my':'my','f-date':'date','f-d0':'d0','f-se':'se','f-ep':'ep','f-cur':'cur'}[e.target.id];if(!k)return;x[k]=['se','ep','cur'].includes(k)?+v||undefined:v;if(k==='cur'&&$('#f-pb'))$('#f-pb i').style.width=(prog(x)||0)+'%';save();upd(x)});
+
+/* ---------- добавление ---------- */
+let mode=null, found=[], sT, sN=0;
+function search(forId){
+  const x=forId&&find(forId),bk=!x&&sec==='book';mode=forId||null;found=[];const can=bk||keys().t;
+  show(x?'Выбери фильм':bk?'Добавить книгу':'Добавить',`${can?`<label class="f" style="margin-top:0">${bk?'Название или автор':'Название'}<input id="f-find" type="search" autocomplete="off" value="${esc(x?x.t:'')}" placeholder="${bk?'Например, 1984 Оруэлл':'Например, Начало'}"></label><div id="found"></div>`:'<div class="note"><p>С ключом TMDB хватит одного названия, остальное заполнится само.</p><button class="btn" data-a="settings">Вставить ключ</button></div>'}
+   <div style="margin-top:18px"><button class="btn" data-a="manual">${x?'Исправить вручную':'Добавить вручную'}</button></div>`,bk?'searchb':'search');
+  const i=$('#f-find');if(i){i.focus();i.oninput=()=>{clearTimeout(sT);sT=setTimeout(doFind,bk?600:350)};if(x)doFind()}else if(!x)manual();
+}
+async function findBooks(q){
+  const J=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
+  const [g,o]=await Promise.all([J('https://www.googleapis.com/books/v1/volumes?maxResults=10&printType=books&q='+encodeURIComponent(q)),J('https://openlibrary.org/search.json?limit=10&fields=title,author_name,first_publish_year,cover_i,number_of_pages_median&q='+encodeURIComponent(q))]);
+  if(!g&&!o)throw new Bad('Базы книг сейчас не отвечают. Добавь вручную.');
+  const out=[...(g?.items||[]).map(v=>v.volumeInfo||{}).map(v=>({t:v.title,a:(v.authors||[]).slice(0,2).join(', '),y:+String(v.publishedDate||'').slice(0,4)||null,pg:v.pageCount||null,d:v.description||'',p:(v.imageLinks?.thumbnail||'').replace('http:','https:'),g:(v.categories||[]).slice(0,2).map(s=>s.toLowerCase())})),
+   ...(o?.docs||[]).map(v=>({t:v.title,a:(v.author_name||[]).slice(0,2).join(', '),y:v.first_publish_year||null,pg:v.number_of_pages_median||null,d:'',p:v.cover_i?`https://covers.openlibrary.org/b/id/${+v.cover_i}-M.jpg`:'',g:[]}))].filter(b=>b.t);
+  const s=new Set();return out.filter(b=>{const k=norm(b.t+b.a);return s.has(k)?false:s.add(k)}).slice(0,14)}
+let bjob=null,bErr='';
+const noCover=()=>R.books.filter(x=>!x.p&&!x.cv&&x.a);
+// берём только явное совпадение: и название, и фамилия автора
+const match=(x,r)=>{const a=norm(x.t),b=norm(r.t),w=norm(x.a).split(' ').filter(s=>s.length>3).map(s=>s.slice(0,4)),ra=norm(r.a).split(' ').map(s=>s.slice(0,4));return (a===b||(Math.min(a.length,b.length)>5&&(a.includes(b)||b.includes(a))))&&w.some(s=>ra.includes(s))};
+async function covers(){
+  if(bjob)return;const Q=noCover();if(!Q.length)return;bjob={n:0,all:Q.length};bErr='';banner();let bad=0;
+  for(const {id,t,a} of Q){let L=null;try{L=await findBooks(t+' '+a);bad=0}catch{if(++bad>=3){bErr='Базы книг не отвечают. Попробуй позже.';break}}
+    const x=find(id);if(x&&L){const m=L.filter(r=>match(x,r)),c=m.find(r=>r.p),i=m.find(r=>r.pg);if(c)x.p=c.p;if(!x.pg&&i)x.pg=i.pg;x.cv=1;save();upd(x)}
+    bjob.n++;banner();await new Promise(z=>setTimeout(z,350))}
+  const got=Q.filter(q=>find(q.id)?.p).length;bjob=null;save(true);draw();if(!bErr)toast(`Нашёл обложек: ${got} из ${Q.length}`)}
+async function doFind(){
+  const q=val('f-find'),n=++sN,bk=mode0==='searchb';if(!$('#found'))return;if(!q){$('#found').innerHTML='';return}
+  try{let L;if(bk)L=await findBooks(q);else{const j=await tmdb('/search/multi',{query:q,language:'ru-RU',include_adult:'false'});L=(j?.results||[]).filter(r=>r.media_type==='movie'||r.media_type==='tv').slice(0,12)}
+    if(n!==sN||!$('#found'))return;found=L;
+    $('#found').innerHTML=L.map((r,i)=>{const t=r.t||r.title||r.name,o=r.original_title||r.original_name,dup=bk?R.books.find(y=>norm(y.t)===norm(t)&&norm(y.a)===norm(r.a)):R.films.find(y=>y.tm===r.id&&y.k===(r.media_type==='tv'?'s':'m')&&y.id!==mode);
+      return `<div class="res">${pic({t,p:bk?r.p:r.poster_path},'w92')}<div><b>${esc(t)}</b><span class="dim">${esc((bk?[r.a,r.y,r.pg?r.pg+' стр.':'']:[o!==t?o:'',yr(r),r.media_type==='tv'?'Сериал':'Фильм']).filter(Boolean).join(' · '))}</span><div class="row">${dup?`<button class="btn" data-id="${esc(dup.id)}">Уже в списке</button>`:mode?`<button class="btn pri" data-pick="${i}">Это он</button>`:`<button class="btn pri" data-pick="${i}" data-to="w">Хочу</button><button class="btn" data-pick="${i}" data-to="s">${bk?'Прочитал':'Видел'}</button>`}</div></div></div>`}).join('')||'<p class="dim">Ничего не нашлось. Попробуй иначе или добавь вручную.</p>';
+  }catch(e){if(n===sN&&$('#found'))$('#found').innerHTML=`<p class="dim">${esc(e.message)}</p>`}
+}
+function pick(i,to){
+  const r=found[i];let x;
+  if(mode0==='searchb'){x={id:nid('b'),...r,st:to,r:null};if(to==='s')x.date=today();add('books',x,to==='w'?'Добавил в «Прочитать»':'Добавил в «Прочитал»')}
+  else{const f={o:r.original_title||r.original_name,y:yr(r),k:r.media_type==='tv'?'s':'m',tm:r.id,p:r.poster_path||'',d:r.overview||'',g:r.genre_ids?.includes(16)?['мультфильм']:[]},t=r.title||r.name;
+   if(mode){x=find(mode);if(!x)return;const was=x.t;change(x,()=>{for(const z of['full','im','imt','iid','rt','sn','dir','cast','chk','note'])delete x[z];if(norm(was)!==norm(t))x.alt=((x.alt||'')+' '+was).trim();Object.assign(x,f,{t})},'Заменил')}
+   else{x={id:nid('u'),t,...f,st:to,r:null};if(to==='s')x.date=today();add('films',x,to==='w'?'Добавил в «Посмотреть»':'Добавил в «Видел»')}sync()}
+  if(mode||to==='s')detail(x.id);else{$('#f-find').value='';$('#found').innerHTML='';$('#f-find').focus()}
+}
+function manual(id){
+  const x=id?find(id):null,bk=x?secOf(x)==='book':sec==='book';mode=id||null;
+  show(x?'Изменить':'Добавить вручную',`<label class="f" style="margin-top:0">Название<input id="m-t" value="${esc(x?.t)}"></label>${bk?fld('Автор','m-a',x?.a):fld('Оригинальное название','m-o',x?.o)}
+   <div class="two">${fld('Год','m-y',x?.y,'type="number" inputmode="numeric"')}${bk?fld('Страниц','m-pg',x?.pg,'type="number" inputmode="numeric"'):`<label class="f">Тип<select id="m-k">${opt({m:'Фильм',s:'Сериал'},x?.k||'m')}</select></label>`}</div>
+   ${bk?`<div class="two">${fld('Серия','m-ser',x?.ser)}${fld('Номер в серии','m-num',x?.num,'type="number" inputmode="decimal"')}</div><label class="f">Формат<select id="m-fmt">${opt({'':'Не важно','бумага':'Бумага','электронная':'Электронная','аудио':'Аудио'},x?.fmt||'')}</select></label>`:''}
+   ${fld('Жанры через запятую','m-g',x?.g.join(', '))}${area('Описание','m-d',x?.d)}${fld('Ссылка на картинку','m-p',/^https:/.test(x?.p||'')?x.p:'','type="url" placeholder="https://"')}
+   <div style="margin-top:18px"><button class="btn pri" data-a="msave" data-bk="${bk?1:''}">Сохранить</button></div>`,'form');
+}
+function msave(b){
+  const bk=!!b.dataset.bk,t=val('m-t');if(!t){toast('Нужно хотя бы название');$('#m-t').focus();return}
+  const f={t,y:num(val('m-y')),g:uniq(val('m-g').toLowerCase().split(',').map(s=>s.trim()).filter(Boolean)),d:val('m-d')};if(/^https:/.test(val('m-p')))f.p=val('m-p');
+  if(bk)Object.assign(f,{a:val('m-a'),pg:num(val('m-pg')),ser:val('m-ser'),num:num(val('m-num')),fmt:val('m-fmt')});else Object.assign(f,{o:val('m-o'),k:val('m-k')});
+  let x=mode&&find(mode);
+  if(x)change(x,()=>{if(!bk&&x.k!==f.k){delete x.tm;delete x.full}Object.assign(x,f)},'Сохранил');
+  else{const dup=R[bk?'books':'films'].find(y=>norm(y.t)===norm(t)&&(!f.y||!y.y||y.y===f.y)&&(!bk||norm(y.a)===norm(f.a)));if(dup){toast('Уже есть в списке');detail(dup.id);return}
+    x={id:nid(bk?'b':'u'),...f,st:'w',r:null};add(bk?'books':'films',x,bk?'Добавил в «Прочитать»':'Добавил в «Посмотреть»')}
+  detail(x.id);if(!bk)sync();
+}
+function link(id){const x=find(id);show('Экранизация',`<label class="f" style="margin-top:0">Найди фильм в своём списке<input id="l-q" type="search" value="${esc(x.t)}"></label><div id="l-r"></div>${x.lk?'<div style="margin-top:14px"><button class="btn red" data-link="" >Убрать связь</button></div>':''}`,'form');
+  const f=()=>{const q=norm(val('l-q'));$('#l-r').innerHTML=R.films.filter(z=>q&&norm(z.t+' '+(z.o||'')+' '+(z.alt||'')).includes(q)).slice(0,15).map(z=>`<button class="ln" data-link="${esc(z.id)}"><span>${esc(z.t)}</span><span>${z.y||''}</span></button>`).join('')||'<p class="dim">В «Кино» такого пока нет.</p>'};$('#l-q').oninput=f;f();linkId=id}
+let linkId=null;
+
+/* ---------- цитаты ---------- */
+const quote=q=>{const b=R.books.find(x=>x.id===q.b);return `<button class="qt" data-q="${esc(q.id)}"><q>${esc(q.q)}</q><small>${esc([b?.a||q.by,b?.t,q.pg?'стр. '+q.pg:''].filter(Boolean).join(', ')||'Без источника')}${q.fav?' · избранная':''}</small></button>`};
+function vQuotes(){
+  const q=norm(qq),L=R.quotes.filter(x=>(!qfav||x.fav)&&(!q||norm([x.q,x.by,R.books.find(b=>b.id===x.b)?.t,R.books.find(b=>b.id===x.b)?.a].join(' ')).includes(q))).reverse();
+  $('#sub').textContent=pl(R.quotes.length,'цитата','цитаты','цитат');
+  view.innerHTML=sw()+`<div class="filters"><button class="chip" data-fav aria-pressed="${qfav}">Избранные</button></div><div class="cols">${L.map(quote).join('')||`<p class="empty">${R.quotes.length?'Ничего не нашлось.':'Запиши первую цитату. Её можно привязать к книге.'}</p>`}</div>`}
+function qForm(id,bid){const x=R.quotes.find(q=>q.id===id);mode=id||null;const B=[...R.books].sort((a,b)=>ru(a.t,b.t));
+  show(x?'Цитата':'Новая цитата',`${area('Текст','q-q',x?.q)}<label class="f">Книга<select id="q-b"><option value="">Без книги</option>${B.map(b=>`<option value="${esc(b.id)}" ${(x?.b||bid)===b.id?'selected':''}>${esc(b.t)}</option>`).join('')}</select></label>
+   <div class="two">${fld('Страница','q-pg',x?.pg,'inputmode="numeric"')}${fld('Автор, если без книги','q-by',x?.by)}</div><label class="ck" style="margin-top:12px"><input type="checkbox" id="q-fav" ${x?.fav?'checked':''}>Избранная</label>
+   <div class="row" style="margin-top:14px"><button class="btn pri" data-a="qsave">Сохранить</button>${x?'<button class="btn" data-a="qcopy">Скопировать</button><button class="btn red" data-a="qdel">Удалить</button>':''}</div>`,'form')}
+function qsave(){const q=val('q-q');if(!q){toast('Впиши текст');return}const f={q,b:val('q-b'),pg:val('q-pg'),by:val('q-by'),fav:$('#q-fav').checked?1:0},x=R.quotes.find(z=>z.id===mode);
+  dlg.close();if(x){Object.assign(x,f);save(true);draw();toast('Сохранил')}else add('quotes',{id:nid('q'),...f},'Записал цитату')}
+
+/* ---------- графики ---------- */
+function chart(el,pts,o={}){ // pts:[{x:'дата',y}], o.avg: сглаженная линия
+  const W=el.clientWidth||320,H=220,l=40,r=10,t=12,b=26,xs=pts.map(p=>+D(p.x)),ys=pts.map(p=>p.y);if(!pts.length)return;
+  let lo=Math.min(...ys),hi=Math.max(...ys);if(o.fit&&o.goals?.length){lo=Math.min(lo,...o.goals.map(g=>g.s));hi=Math.max(hi,...o.goals.map(g=>g.s))}const pad=Math.max((hi-lo)*.12,o.pad||.5);lo-=pad;hi+=pad;const x0=xs[0],x1=xs.at(-1),X=v=>x1===x0?(l+W-r)/2:l+(v-x0)/(x1-x0)*(W-l-r),Y=v=>t+(hi-v)/(hi-lo)*(H-t-b);
+  const step=[.5,1,2,5,10,20,50,100].find(s=>(hi-lo)/s<=5)||200;let g='';for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)g+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l-7}" y="${Y(v)+4}" text-anchor="end">${String(+v.toFixed(1)).replace('.',',')}</text>`;
+  let j0=0,sum=0;const avg=o.avg?pts.map((p,i)=>{sum+=p.y;while(xs[i]-xs[j0]>6.5*864e5)sum-=pts[j0++].y;return sum/(i-j0+1)}):ys;
+  let path='',gap='';avg.forEach((v,i)=>{const c=X(xs[i]).toFixed(1)+' '+Y(v).toFixed(1),far=i&&o.avg&&xs[i]-xs[i-1]>12*864e5;if(far)gap+=`M${X(xs[i-1]).toFixed(1)} ${Y(avg[i-1]).toFixed(1)}L${c}`;path+=(i&&!far?'L':'M')+c});
+  const long=x1-x0>4e10,dotR=pts.length>250?1.3:3;let yrs='';if(long)for(let y=new Date(x0).getFullYear()+1;y<=new Date(x1).getFullYear();y++){const v=+new Date(y,0,1),nx=X(+new Date(y+1,0,1));yrs+=`<line x1="${X(v)}" x2="${X(v)}" y1="${t}" y2="${H-b+4}" stroke="var(--line)"/><text x="${Math.min(X(v)+3,W-r-30)}" y="${H-6}">${y}</text>`}
+  const gl=(o.goals||[]).filter(q=>q.s>=lo&&q.s<=hi).map((q,i,A)=>`<line x1="${l}" x2="${W-r}" y1="${Y(q.s)}" y2="${Y(q.s)}" stroke="#7fd6a4" stroke-width="1.500" stroke-dasharray="2 4"/><text x="${l+4}" y="${Y(q.s)+(i&&i===A.length-1?13:-4)}" style="fill:#9be3b9;paint-order:stroke;stroke:var(--card);stroke-width:4px">${esc(q.n)} ${q.s}</text>`).join('');
+  const lab=s=>fd(s).slice(0,x1-x0>3e10?10:5);
+  el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.innerHTML=g+yrs+(o.avg?pts.map((p,i)=>`<circle cx="${X(xs[i])}" cy="${Y(p.y)}" r="${dotR}" fill="var(--dim)" opacity=".7"/>`).join(''):'')+`<path d="${path}" fill="none" stroke="var(--beer)" stroke-width="2.500" stroke-linejoin="round"/>${gap?`<path d="${gap}" fill="none" stroke="var(--beer)" stroke-width="2" stroke-dasharray="5 5" opacity=".6"/>`:''}`+gl+(o.avg?'':pts.map((p,i)=>`<circle cx="${X(xs[i])}" cy="${Y(p.y)}" r="4" fill="var(--beer)"/>`).join(''))+`${long?'':`<text x="${x1===x0?X(x0):l}" y="${H-6}" ${x1===x0?'text-anchor="middle"':''}>${lab(pts[0].x)}</text>`}${x1!==x0&&!long?`<text x="${W-r}" y="${H-6}" text-anchor="end">${lab(pts.at(-1).x)}</text>`:''}<g></g>`;
+  const mark=e=>{const R0=el.getBoundingClientRect(),px=(e.clientX-R0.left)*W/R0.width;let i=0;xs.forEach((v,j)=>{if(Math.abs(X(v)-px)<Math.abs(X(xs[i])-px))i=j});const cx=X(xs[i]);const s=`${fd(pts[i].x)}: ${String(pts[i].y).replace('.',',')} ${o.unit||''}`;
+    el.lastElementChild.innerHTML=`<line x1="${cx}" x2="${cx}" y1="${t}" y2="${H-b}" stroke="var(--foam)" opacity=".5"/><circle cx="${cx}" cy="${Y(pts[i].y)}" r="5" fill="var(--foam)"/><text x="${Math.min(Math.max(cx,l+68),W-r-68)}" y="${t+4}" text-anchor="middle" style="fill:var(--foam);font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:5px">${s}</text>`};
+  el.onpointerdown=mark;el.onpointermove=mark}
+
+/* ---------- вес и код ---------- */
+let wOff=0,wR='90';
+const goals=()=>{const a=peek('wgoal').a;return (Array.isArray(a)?a:[]).map(g=>({n:String(g?.n||'Цель'),s:num(g?.s)})).filter(g=>g.s).sort((p,q)=>q.s-p.s)};
+const pin=()=>peek('pin'), locked=()=>!unlocked&&!VIEW;
+async function pinHash(p,salt){if(!crypto.subtle)return 'x'+hash(salt+p);const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);return [...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(salt),iterations:200000},k,256))].map(b=>b.toString(16).padStart(2,'0')).join('')}
+function vWeight(){
+  if(locked()){const has=pin().h;view.innerHTML=`<div class="lock"><p class="big2">${has?'Введи код':'Придумай код'}</p><p class="dim">${has?'Раздел закрывается, когда выходишь из приложения.':'От 4 цифр. Он будет нужен при каждом входе в этот раздел.'}</p><label class="f">Код<input id="p-1" type="password" inputmode="numeric" autocomplete="off" maxlength="12"></label>${has?'':'<label class="f">Ещё раз<input id="p-2" type="password" inputmode="numeric" autocomplete="off" maxlength="12"></label>'}<div style="margin-top:14px"><button class="btn pri" style="width:100%" data-a="pin">${has?'Открыть':'Сохранить код'}</button></div>${has&&gh?'<div style="margin-top:12px"><button class="btn" data-a="forgot">Забыл код</button></div>':''}</div>`;return}
+  const L=[...R.weight].sort((a,b)=>a.id<b.id?-1:1),last=L.at(-1),m0=addD(mon(today()),wOff*7),map=Object.fromEntries(L.map(x=>[x.id,x.w])),notes=Object.fromEntries(L.map(x=>[x.id,x.my])),wk=WD.map((_,i)=>addD(m0,i)),av=wk.filter(d=>map[d]).map(d=>map[d]);
+  const avg=n=>{const a=L.filter(x=>{const k=days(x.id,today());return k>=n&&k<n+7}).map(x=>x.w);return a.length?mean(a):null},now=avg(0),d7=avg(7),d30=avg(30),df=(a,b)=>a==null||b==null?'—':(a-b>=.05?'+':a-b<=-.05?'−':'')+f1(Math.abs(a-b));
+  $('#sub').textContent=last?`Последний раз: ${ago(last.id)}`:'Записей пока нет';
+  const pts=L.filter(x=>wR==='all'||days(x.id,today())<=+wR).map(x=>({x:x.id,y:x.w,e:x.e}));
+  const G=goals(),hi=last?Math.max(...L.filter(x=>days(x.id,today())<=365).map(x=>x.w)):0,ys={};L.forEach(x=>(ys[x.id.slice(0,4)]??=[]).push(x.w));
+  const mn=L.length>1&&L.reduce((p,c)=>c.w<p.w?c:p),mx=L.length>1&&L.reduce((p,c)=>c.w>p.w?c:p),ds=x=>(x.e?'примерно ':'')+fd(x.id),kg=v=>String(+v.toFixed(2)).replace('.',',')+' кг';
+  view.innerHTML=`<div class="cols"><div class="p">${last?`<p class="big2">${String(last.w).replace('.',',')} кг</p><p class="dim">${fd(last.id)}</p>`:'<p>Нажми «Взвесился» и впиши первое число.</p>'}<div class="nums" style="margin-top:12px"><div style="background:var(--glass)"><span class="big">${now?f1(now):'—'}</span>среднее за 7 дней</div><div style="background:var(--glass)"><span class="big">${df(now,d7)}</span>к прошлой неделе</div><div style="background:var(--glass)"><span class="big">${df(now,d30)}</span>за месяц</div></div></div>
+   <div class="p"><div class="wn"><button class="btn" data-wo="-1" aria-label="Прошлая неделя">‹</button><span>${fd(m0).slice(0,5)} – ${fd(wk[6]).slice(0,5)}</span><button class="btn" data-wo="1" aria-label="Следующая неделя" ${wOff>=0?'disabled style="opacity:.35"':''}>›</button></div><div class="wk">${wk.map((d,i)=>`<button data-w="${d}" class="${d===today()?'now':''}" ${d>today()?'disabled':''}>${WD[i]}<b>${map[d]?String(map[d]).replace('.',','):d>today()?'':'+'}</b></button>`).join('')}</div><p class="dim" style="margin-top:10px">${av.length?`В среднем за неделю ${f1(mean(av))} кг`:'На этой неделе записей нет'}</p>${wk.filter(d=>notes[d]).map(d=>`<p class="dim">${WD[(D(d).getDay()+6)%7]}: ${esc(notes[d])}</p>`).join('')}</div>
+   <div class="p"><h2>Цели</h2>${last&&G.length?G.map(g=>{const left=last.w-g.s,f=left<=0?1:hi>g.s?(hi-last.w)/(hi-g.s):0;return `<div class="sum"><span>${esc(g.n)}, ${kg(g.s)}</span><span>${left<=0?'есть':'ещё '+kg(left)}</span></div><div class="pb"><i style="width:${Math.max(2,Math.min(100,f*100))}%"></i></div>`}).join('')+'<p class="dim">Полоска: путь от самого большого веса за последний год.</p>':'<p class="dim">Целей пока нет.</p>'}<div style="margin-top:12px"><button class="btn" data-a="wgoals">Изменить цели</button></div></div>
+   <div class="p" style="grid-column:1/-1"><h2>График</h2><div class="row">${Object.entries({30:'Месяц',90:'3 месяца',365:'Год',all:'Всё'}).map(([k,v])=>`<button class="chip" data-wr="${k}" aria-pressed="${wR===k}">${v}</button>`).join('')}</div>${pts.length?'<svg class="ch" id="wch" role="img" aria-label="График веса"></svg><p class="dim">Линия: среднее за 7 дней. Точки: отдельные взвешивания.'+(pts.some((p,i)=>i&&days(pts[i-1].x,p.x)>12)?' Пунктир: перерыв в записях.':'')+(pts.some(p=>p.e)?' Часть дат восстановлена на глаз.':'')+'</p>':'<p class="dim" style="margin-top:12px">За этот период записей нет.</p>'}</div>
+   ${mn?`<div class="p" style="grid-column:1/-1"><h2>За всё время</h2><div class="ln"><span>Самый маленький<br><span class="dim">${ds(mn)}</span></span><span>${kg(mn.w)}</span></div><div class="ln"><span>Самый большой<br><span class="dim">${ds(mx)}</span></span><span>${kg(mx.w)}</span></div>${Object.keys(ys).length>1?Object.entries(ys).reverse().map(([y,a])=>`<div class="ln"><span>${y}<br><span class="dim">от ${kg(Math.min(...a))} до ${kg(Math.max(...a))}</span></span><span>в среднем ${f1(mean(a))}</span></div>`).join(''):''}</div>`:''}</div>`;
+  if(pts.length)chart($('#wch'),pts,{avg:true,unit:'кг',goals:G,fit:wR==='all'})}
+function wGoals(){const G=goals();while(G.length<3)G.push({n:'',s:''});show('Цели',`${G.map((g,i)=>`<div class="two">${fld('Название','wg-n'+i,g.n)}${fld('Килограммы','wg-s'+i,String(g.s).replace('.',','),'inputmode="decimal"')}</div>`).join('')}<p class="dim">Пустые строки не сохраняются.</p><button class="btn pri" data-a="wgsave" data-n="${G.length}">Сохранить</button>`,'form')}
+function wgSave(b){const a=[];for(let i=0;i<+b.dataset.n;i++){const s=num(val('wg-s'+i));if(!s)continue;if(s<30||s>300){toast('Проверь числа');return}a.push({n:val('wg-n'+i)||'Цель',s})}conf('wgoal').a=a;save(true);dlg.close();draw();toast('Сохранил')}
+function wForm(d=today()){const x=R.weight.find(z=>z.id===d);show('Вес',`${fld('Дата','w-d',d,`type="date" max="${today()}"`)}${fld('Килограммы','w-w',x?String(x.w).replace('.',','):'','inputmode="decimal" placeholder="Например, 81,4"')}${fld('Заметка','w-my',x?.my)}<div class="row" style="margin-top:16px"><button class="btn pri" data-a="wsave">Сохранить</button>${x?`<button class="btn red" data-wdel="${d}">Удалить</button>`:''}</div>`,'form');$('#w-w').focus()}
+function wsave(){const d=val('w-d'),w=num(val('w-w'));if(!isD(d)||d>today()){toast('Проверь дату');return}if(!w||w<20||w>400){toast('Проверь число');return}const x=R.weight.find(z=>z.id===d),v=Math.round(w*100)/100,my=val('w-my')||undefined;dlg.close();if(x){x.w=v;x.my=my;delete x.e;save(true);draw()}else add('weight',{id:d,w:v,my});toast('Записал')}
+async function pinGo(){const a=val('p-1'),p=pin();if(p.h){if(await pinHash(a,p.s)===p.h){unlocked=true;draw()}else{toast('Код не подошёл');$('#p-1').value='';$('#p-1').focus()}return}
+  if(!/^\d{4,}$/.test(a)){toast('Нужно от 4 цифр');return}if(a!==val('p-2')){toast('Коды не совпали');return}const c=conf('pin');c.s=nid('');c.h=await pinHash(a,c.s);save(true);unlocked=true;draw();toast('Код сохранён')}
+
+/* ---------- тренировки ---------- */
+const TP=['Силовая','Бег','Ходьба','Велосипед','Плавание','Футбол','Растяжка','Другое'];
+const gyms=()=>[...R.gym].sort((a,b)=>b.date.localeCompare(a.date)||(b.at||0)-(a.at||0)), lastGym=()=>gyms()[0];
+const sets=s=>s.map(([w,r])=>w?`${String(w).replace('.',',')}×${r}`:r).join(', ');
+const pSets=s=>s.split(/[,;]\s+|;|\n/).map(z=>z.trim()).filter(Boolean).map(z=>{const m=/^(\d+(?:[.,]\d+)?)\s*(?:[xх×*]\s*(\d+))?$/i.exec(z);return m?(m[2]?[num(m[1]),+m[2]]:[0,Math.round(num(m[1]))]):null});
+const gLine=x=>[x.min?x.min+' мин':'',x.km?String(x.km).replace('.',',')+' км':'',x.ex.length?pl(x.ex.length,'упражнение','упражнения','упражнений'):''].filter(Boolean).join(', ');
+let gOff=0,gEx='';
+function vGym(){
+  const L=gyms(),m0=addD(mon(today()),gOff*7),wk=WD.map((_,i)=>addD(m0,i)),n=L.filter(x=>x.date>=m0&&x.date<=wk[6]).length;let streak=0,w=mon(today());const has=m=>L.some(x=>x.date>=m&&x.date<=addD(m,6));if(!has(w))w=addD(w,-7);while(has(w)){streak++;w=addD(w,-7)}
+  const names={};L.forEach(x=>x.ex.forEach(e=>{names[e.n]=(names[e.n]||0)+1}));const N=Object.keys(names).sort((a,b)=>names[b]-names[a]);if(!names[gEx])gEx=N[0]||'';
+  const mo=today().slice(0,7),M=L.filter(x=>x.date.startsWith(mo));$('#sub').textContent=L[0]?`Последняя: ${ago(L[0].date)}`:'Записей пока нет';
+  const pts=gEx?L.filter(x=>x.ex.some(e=>e.n===gEx&&e.s.length)).map(x=>{const s=x.ex.filter(e=>e.n===gEx).flatMap(e=>e.s),k=s.some(z=>z[0]);return {x:x.date,y:Math.max(...s.map(z=>k?z[0]:z[1])),k}}).reverse():[],kg=pts.some(p=>p.k);
+  view.innerHTML=`<div class="cols"><div class="p"><div class="wn"><button class="btn" data-go2="-1" aria-label="Прошлая неделя">‹</button><span>${gOff?fd(m0).slice(0,5)+' – '+fd(wk[6]).slice(0,5):'Эта неделя'}: ${n}</span><button class="btn" data-go2="1" aria-label="Следующая неделя" ${gOff>=0?'disabled style="opacity:.35"':''}>›</button></div><div class="wk">${wk.map((d,i)=>{const t=L.filter(x=>x.date===d);return `<button data-gd="${d}" class="${d===today()?'now ':''}${t.length?'on':''}" ${d>today()?'disabled':''}>${WD[i]}<b>${t.length?+d.slice(8):d>today()?'':'+'}</b></button>`}).join('')}</div></div>
+   <div class="nums"><div><span class="big">${M.length}</span>за месяц</div><div><span class="big">${streak}</span>${pl(streak,'неделя','недели','недель').replace(/^\d+ /,'')} подряд</div><div><span class="big">${L.filter(x=>x.date.startsWith(today().slice(0,4))).length}</span>за год</div></div>
+   ${N.length?`<div class="p" style="grid-column:1/-1"><h2>Прогресс</h2><select id="g-ex" class="chip" aria-label="Упражнение" style="width:100%">${N.map(n=>`<option ${n===gEx?'selected':''}>${esc(n)}</option>`).join('')}</select>${pts.length?`<svg class="ch" id="gch" role="img" aria-label="Прогресс"></svg><p class="dim">${kg?'Лучший рабочий вес за тренировку, кг':'Больше всего повторов за подход'}</p>`:''}</div>`:''}</div>
+   <h2 style="font-size:19px;margin:22px 0 6px">История</h2>${L.slice(0,60).map(x=>`<button class="ln" data-g="${esc(x.id)}"><span><b>${esc(x.tp)}</b><br><span class="dim">${esc(gLine(x)||x.my||'')}</span></span><span>${fd(x.date)}</span></button>`).join('')||'<p class="empty">Нажми «Тренировка», чтобы записать первую.</p>'}`;
+  if(pts.length)chart($('#gch'),pts,{unit:kg?'кг':'повт.',pad:2})}
+const exRow=(e={n:'',s:[]})=>{const was=e.n?gyms().filter(x=>x.id!==mode).flatMap(x=>x.ex).find(z=>z.n===e.n):null;return `<div class="xr" style="border-bottom:1px solid var(--line);padding-bottom:12px"><div class="two" style="grid-template-columns:1fr">${`<label class="f">Упражнение<input class="x-n" list="exl" value="${esc(e.n)}" placeholder="Жим лёжа"></label><label class="f">Подходы<input class="x-s" value="${esc(sets(e.s))}" placeholder="80×8, 80×8, 85×6"></label>`}</div><p class="dim x-w" style="margin:6px 0 0">${was?.s.length?'В прошлый раз: '+esc(sets(was.s)):''}</p></div>`};
+function gForm(id,o={}){const x=R.gym.find(z=>z.id===id)||o.from;mode=id||null;const l=!id&&!o.from&&gyms().find(z=>z.ex.length),nm=uniq(R.gym.flatMap(z=>z.ex.map(e=>e.n))).sort(ru);
+  show(id?'Тренировка':'Новая тренировка',`<div class="two">${fld('Дата','g-d',id?x.date:o.d||today(),`type="date" max="${today()}"`)}<label class="f">Вид<select id="g-t">${uniq([...TP,...R.gym.map(z=>z.tp)]).map(t=>`<option ${t===(x?.tp||'Силовая')?'selected':''}>${esc(t)}</option>`).join('')}</select></label></div>
+   <div class="two">${fld('Минут','g-m',x?.min,'inputmode="numeric"')}${fld('Километров','g-k',x?.km!=null?String(x.km).replace('.',','):'','inputmode="decimal"')}</div>
+   <h3>Упражнения</h3>${l?'<button class="btn" data-a="grep">Повторить прошлую силовую</button>':''}<datalist id="exl">${nm.map(n=>`<option value="${esc(n)}">`).join('')}</datalist><div id="g-x">${(x?.ex.length?x.ex:id?[]:[{n:'',s:[]}]).map(exRow).join('')}</div><p class="dim">Вес×повторы через запятую. Без веса пиши только повторы: 12, 10, 8.</p><button class="btn" data-a="gadd">Ещё упражнение</button>
+   ${area('Заметка','g-my',id?x?.my:'','Как прошло')}<div class="row" style="margin-top:16px"><button class="btn pri" data-a="gsave">Сохранить</button>${id?'<button class="btn" data-a="gcopy">Повторить сегодня</button><button class="btn red" data-a="gdel">Удалить</button>':''}</div>`,'form')}
+body.addEventListener('change',e=>{if(!e.target.classList.contains('x-n'))return;const was=gyms().filter(x=>x.id!==mode).flatMap(x=>x.ex).find(z=>norm(z.n)===norm(e.target.value)),r=e.target.closest('.xr');if(was)e.target.value=was.n;r.querySelector('.x-w').textContent=was?.s.length?'В прошлый раз: '+sets(was.s):''});
+function gsave(){const d=val('g-d');if(!isD(d)||d>today()){toast('Проверь дату');return}const ex=[];for(const r of body.querySelectorAll('.xr')){const n=r.querySelector('.x-n').value.trim(),raw=r.querySelector('.x-s').value.trim();if(!n){if(raw){toast('Впиши название упражнения');return}continue}const s=pSets(raw);if(s.includes(null)){toast(`Не понял подходы: ${n}. Пример: 80×8, 80×8`);return}ex.push({n,s})}
+  const f={date:d,tp:val('g-t'),min:num(val('g-m')),km:num(val('g-k')),ex,my:val('g-my')},x=R.gym.find(z=>z.id===mode);dlg.close();if(x){Object.assign(x,f);save(true);draw();toast('Сохранил')}else add('gym',{id:nid('g'),...f},'Записал тренировку')}
+
+/* ---------- машина ---------- */
+const recs=t=>R.car.filter(x=>x.kind==='rec'&&x.tp===t).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.km||0)-(a.km||0)), types=()=>R.car.filter(x=>x.kind==='type').sort((a,b)=>(a.ord||99)-(b.ord||99)||ru(a.n,b.n)), tyres=()=>R.car.filter(x=>x.kind==='set');
+const kmNow=()=>Math.max(0,peek('car').km||0,...R.car.map(x=>x.km||0),...tyres().flatMap(s=>s.runs.flatMap(r=>[r.a,r.b||0])));
+const addM=(s,m)=>{const d=D(s),q=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+m);d.setDate(Math.min(q,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return iso(d)};
+function rate(){const p=R.car.filter(x=>x.kind==='rec'&&isD(x.date)&&x.km).sort((a,b)=>a.date.localeCompare(b.date));const a=p[0],b=p.at(-1),n=a?days(a.date,b.date):0;return n>60&&b.km>a.km?{v:(b.km-a.km)/n,b}:null}
+function due(t){const td=today();
+  if(t.until){const n=days(td,t.until);return {t,f:n<0?1:Math.max(0,1-n/365),late:n<0,o:n,txt:n<0?`просрочено на ${pl(-n,'день','дня','дней')}`:`до ${fd(t.until)}, ${pl(n,'день','дня','дней')}`}}
+  const l=recs(t.id)[0];if(!l||(!t.ik&&!t.im))return null;const a=[],km=kmNow();
+  if(t.ik&&l.km){const left=l.km+t.ik-km,r=rate();a.push({f:(km-l.km)/t.ik,late:left<=0,o:r?left/r.v:left/30,txt:left<=0?`пора, перебег ${nf(-left)} км`:`через ${nf(left)} км`})}
+  if(t.im&&isD(l.date)){const e=addM(l.date,t.im),n=days(td,e);a.push({f:1-n/Math.max(1,days(l.date,e)),late:n<=0,o:n,txt:n<=0?`пора, срок был ${fd(e)}`:`до ${fd(e)}`})}
+  if(!a.length)return null;const w=a.slice().sort((p,q)=>p.o-q.o);return {t,...w[0],f:Math.max(...a.map(z=>z.f)),late:a.some(z=>z.late),txt:a.map(z=>z.txt).join(' или ')}}
+const dues=()=>types().map(due).filter(Boolean).sort((a,b)=>a.o-b.o);
+const pbar=d=>`<div class="pb ${d.late?'late':''}"><i style="width:${Math.min(100,Math.max(3,d.f*100))}%"></i></div>`;
+const tyreKm=s=>s.runs.reduce((p,r)=>p+Math.max(0,(r.b??kmNow())-r.a),0), onNow=s=>s.runs.some(r=>r.b==null);
+function vCar(){
+  const T=types(),r=rate(),y=today().slice(0,4),c=R.car.filter(x=>x.kind==='rec'&&x.c&&(x.date||'').startsWith(y)).reduce((p,x)=>p+x.c,0),m=peek('car');$('#sub').textContent=m.name||'Обслуживание, шины и сроки';
+  view.innerHTML=`<div class="cols"><div class="p"><p class="big2">${nf(kmNow())} км</p><p class="dim">${r?`В среднем ${nf(Math.round(r.v*30/50)*50)} км в месяц`:'Пробег'}${c?`, в этом году потрачено ${nf(c)} ₴`:''}</p><div style="margin-top:12px"><button class="btn" data-a="km">Обновить пробег</button></div></div>
+   ${tyres().length?`<div class="p"><h2>Шины</h2>${tyres().map(s=>`<button class="ln" data-tyre="${esc(s.id)}"><span><b>${esc(s.n)}</b>${onNow(s)?' <span style="color:var(--beer)">стоят сейчас</span>':''}</span><span>${nf(tyreKm(s))} км</span></button>`).join('')}<div class="row" style="margin-top:12px"><button class="btn" data-a="swap">Переобулся</button></div></div>`:''}</div>
+   <h2 style="font-size:19px;margin:22px 0 0">Обслуживание</h2><div class="cols">${T.map(t=>{const l=recs(t.id)[0],d=due(t);return `<button class="p" data-type="${esc(t.id)}"><h2>${esc(t.n)}</h2>${l?`<p>${esc([fd(l.date),l.km?nf(l.km)+' км':''].filter(Boolean).join(', '))}</p>`:t.until?'':'<p class="dim">Записей нет</p>'}${d?pbar(d)+`<p class="dim">${d.txt[0].toUpperCase()+d.txt.slice(1)}</p>`:'<p class="dim">Срок не задан</p>'}</button>`}).join('')||'<p class="empty">Пока пусто. Загрузи файл с машиной в настройках или нажми «Записать».</p>'}</div>
+   <div class="row" style="margin-top:14px"><button class="btn" data-a="tnew">Новый пункт</button><button class="btn" data-a="snew">Новый комплект шин</button></div>`}
+function carType(id){const t=R.car.find(x=>x.id===id);mode=id;const d=due(t);show(t.n,`${d?`<p>${esc(d.txt[0].toUpperCase()+d.txt.slice(1))}</p>${pbar(d)}`:''}<h3>История</h3>${recs(id).map(x=>`<button class="ln" data-rec="${esc(x.id)}"><span>${fd(x.date)}${x.my?`<br><span class="dim">${esc(x.my)}</span>`:''}</span><span>${x.km?nf(x.km)+' км':''}${x.c?`<br>${nf(x.c)} ₴`:''}</span></button>`).join('')||'<p class="dim">Записей нет.</p>'}<div style="margin-top:12px"><button class="btn pri" data-a="recnew">Записать замену</button></div>
+   <h3>Когда напоминать</h3><div class="two">${fld('Каждые, км','t-ik',t.ik,'inputmode="numeric"')}${fld('Каждые, месяцев','t-im',t.im,'inputmode="numeric"')}</div>${fld('Или до даты (страховка, техосмотр)','t-un',t.until,'type="date"')}${fld('Название','t-n',t.n)}<div class="row" style="margin-top:14px"><button class="btn" data-a="tsave">Сохранить</button><button class="btn red" data-a="tdel">Удалить пункт</button></div>`,'form')}
+function recForm(id,tp){const x=R.car.find(z=>z.id===id);mode=id||null;const T=types();if(!T.length){typeNew();return}show(x?'Запись':'Что сделал',`<label class="f" style="margin-top:0">Пункт<select id="r-t">${T.map(t=>`<option value="${esc(t.id)}" ${(x?.tp||tp)===t.id?'selected':''}>${esc(t.n)}</option>`).join('')}</select></label><div class="two">${fld('Дата','r-d',x?x.date:today(),`type="date" max="${today()}"`)}${fld('Пробег, км','r-km',x?x.km:kmNow()||'','inputmode="numeric"')}</div>${fld('Цена, ₴','r-c',x?.c,'inputmode="decimal"')}${area('Заметка','r-my',x?.my,'Марка, где менял')}<div class="row" style="margin-top:14px"><button class="btn pri" data-a="recsave">Сохранить</button>${x?'<button class="btn red" data-a="recdel">Удалить</button>':''}</div>`,'form')}
+function recsave(){const d=val('r-d'),km=num(val('r-km'));if(!isD(d)){toast('Проверь дату');return}const f={tp:val('r-t'),date:d,km:km??undefined,c:num(val('r-c'))??undefined,my:val('r-my')},x=R.car.find(z=>z.id===mode);dlg.close();if(x){Object.assign(x,f);save(true);draw();toast('Сохранил')}else add('car',{id:nid('c'),kind:'rec',...f},'Записал')}
+function typeNew(){mode=null;show('Новый пункт',`${fld('Название','t-n','','placeholder="Воздушный фильтр, страховка"')}<div class="two">${fld('Каждые, км','t-ik','','inputmode="numeric"')}${fld('Каждые, месяцев','t-im','','inputmode="numeric"')}</div>${fld('Или до даты','t-un','','type="date"')}<div style="margin-top:14px"><button class="btn pri" data-a="tsave">Сохранить</button></div>`,'form')}
+function tsave(){const n=val('t-n');if(!n){toast('Нужно название');return}const f={n,ik:num(val('t-ik'))||undefined,im:num(val('t-im'))||undefined,until:val('t-un')||undefined},x=R.car.find(z=>z.id===mode);dlg.close();if(x){Object.assign(x,f);save(true);draw();toast('Сохранил')}else add('car',{id:nid('t'),kind:'type',...f},'Добавил')}
+function tyre(id){const s=R.car.find(x=>x.id===id);mode=id||null;show(s?.n||'Новый комплект',`${s?`<p class="big2">${nf(tyreKm(s))} км</p><h3>Когда стояли</h3>${s.runs.map(r=>`<div class="ln"><span>${nf(r.a)} – ${r.b!=null?nf(r.b):'сейчас'}</span><span>${nf((r.b??kmNow())-r.a)} км</span></div>`).join('')||'<p class="dim">Ещё не ставил.</p>'}`:''}${fld('Название','s-n',s?.n)}${area('Модель и размер','s-my',s?.my)}<div class="row" style="margin-top:14px"><button class="btn pri" data-a="ssave">Сохранить</button>${s?'<button class="btn red" data-a="sdel">Удалить</button>':''}</div>`,'form')}
+function swapForm(){const S=tyres();show('Переобулся',`<label class="f" style="margin-top:0">Поставил<select id="x-s">${S.map(s=>`<option value="${esc(s.id)}" ${!onNow(s)?'selected':''}>${esc(s.n)}</option>`).join('')}</select></label><div class="two">${fld('Дата','x-d',today(),'type="date"')}${fld('Пробег, км','x-km',kmNow()||'','inputmode="numeric"')}</div><div style="margin-top:14px"><button class="btn pri" data-a="swapsave">Сохранить</button></div>`,'form')}
+function swapsave(){const id=val('x-s'),km=num(val('x-km')),s=R.car.find(x=>x.id===id);if(!km||!s){toast('Проверь пробег');return}if(onNow(s)){toast('Этот комплект уже стоит');return}if(tyres().some(t=>t.runs.some(r=>r.b==null&&km<r.a))){toast('Пробег меньше, чем при прошлой переобувке');return}
+  tyres().forEach(t=>t.runs.forEach(r=>{if(r.b==null)r.b=km}));s.runs.push({a:km,b:null,da:val('x-d')});const c=conf('car');c.km=Math.max(c.km||0,km);dlg.close();save(true);draw();toast('Записал')}
+
+function stats(){
+  const seen=R.films.filter(x=>x.st==='s'),rated=R.films.filter(x=>x.r!=null),avg=a=>a.reduce((s,x)=>s+x.r,0)/a.length;
+  const G={};rated.forEach(x=>x.g.forEach(g=>(G[g]??=[]).push(x)));
+  const top=Object.entries(G).filter(([,a])=>a.length>=5).map(([g,a])=>[g,avg(a),a.length]).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const dist=Array.from({length:12},(_,i)=>rated.filter(x=>x.r===i).length),mx=Math.max(1,...dist);
+  const V=rated.filter(x=>x.im!=null).map(x=>({x,d:x.r-x.im})),N=V.length,mean=a=>a.reduce((p,c)=>p+c,0)/a.length;
+  const sg=d=>(d>=.05?'+':d<=-.05?'−':'')+Math.abs(d).toFixed(1), pct=n=>Math.round(n/N*100)+'%';
+  const ln=v=>`<button class="ln" data-id="${esc(v.x.id)}"><span>${esc(v.x.t)}</span><span>${v.x.r} против ${v.x.im.toFixed(1)}</span></button>`;
+  const block=(t,a,sub)=>a.length?`<h3>${t}</h3>${sub?`<p class="dim" style="margin:0">${sub}</p>`:''}${a.map(ln).join('')}`:'';
+  const split=(t,rows,sub)=>{const R=rows.filter(r=>r[1].length>=3).map(([n,a])=>[n,mean(a.map(v=>v.d)),a.length]).sort((a,b)=>b[1]-a[1]),m=Math.max(1,...R.map(r=>Math.abs(r[1])));
+    return R.length?`<h3>${t}</h3><p class="dim" style="margin:0 0 4px">${sub}</p>${R.map(([n,d])=>`<div class="dv"><span>${esc(n)}</span><div><i class="${d<0?'neg':''}" style="width:${Math.abs(d)/m*50}%"></i></div><span>${sg(d)}</span></div>`).join('')}`:''};
+  const by=f=>{const o={};V.forEach(v=>[].concat(f(v.x)).forEach(k=>(o[k]??=[]).push(v)));return Object.entries(o)};
+  let vs='<p class="dim">Появится, когда загрузятся рейтинги IMDb.</p>';
+  if(N){
+    const d=mean(V.map(v=>v.d)),up=V.filter(v=>v.d>1).length,dn=V.filter(v=>v.d<-1).length,ok=N-up-dn,S1=[...V].sort((a,b)=>b.d-a.d);
+    vs=`<p>${Math.abs(d)<.2?'В среднем ты оцениваешь почти как IMDb.':d<0?`Ты строже IMDb в среднем на ${Math.abs(d).toFixed(1)}.`:`Ты добрее IMDb в среднем на ${d.toFixed(1)}.`} Сравнил: ${N}.</p>
+     <div class="nums"><div><span class="big">${mean(V.map(v=>v.x.r)).toFixed(1)}</span>ты в среднем</div><div><span class="big">${mean(V.map(v=>v.x.im)).toFixed(1)}</span>IMDb в среднем</div><div><span class="big">${mean(V.map(v=>Math.abs(v.d))).toFixed(1)}</span>обычная разница</div></div>
+     <h3>Как часто вы согласны</h3><div class="mix"><i style="flex:${up};background:var(--beer)"></i><i style="flex:${ok};background:var(--foam)"></i><i style="flex:${dn};background:var(--cap)"></i></div>
+     <div class="key"><span style="--k:var(--beer)">Ты выше: ${up} (${pct(up)})</span><span style="--k:var(--foam)">Почти совпало: ${ok} (${pct(ok)})</span><span style="--k:var(--cap)">Ты ниже: ${dn} (${pct(dn)})</span></div><p class="dim" style="margin:6px 0 0">Почти совпало значит разница не больше балла.</p>
+     ${block('Тебе зашло, а IMDb не оценил',S1.filter(v=>v.d>1).slice(0,7))}
+     ${block('IMDb хвалит, а тебе не зашло',S1.filter(v=>v.d<-1).reverse().slice(0,7))}
+     ${block('Полное согласие',[...V].filter(v=>Math.abs(v.d)<=.5).sort((a,b)=>Math.abs(a.d)-Math.abs(b.d)||b.x.r-a.x.r).slice(0,5))}
+     ${split('Спор по жанрам',by(x=>x.g),'Плюс: ставишь выше IMDb. Минус: ниже. Жанры от трёх оценок.')}
+     ${split('Фильмы, сериалы, мультики',by(x=>({m:'Фильмы',s:'Сериалы',c:'Мультики'}[kind(x)])),'Где ты щедрее.')}
+     ${split('По годам выхода',by(x=>x.y?Math.floor(x.y/10)*10+'-е':[]),'Новое кино против старого.')}`;
+  }
+  show('Статистика',`<div class="nums"><div><span class="big">${seen.length}</span>видел</div><div><span class="big">${R.films.filter(x=>x.st==='w').length}</span>в планах</div><div><span class="big">${rated.length?avg(rated).toFixed(1):'—'}</span>средняя</div></div>
+   <h3>Как ты ставишь оценки</h3>${dist.map((n,i)=>`<div class="st" style="grid-template-columns:28px 1fr 40px"><span>${i}</span><i style="width:${n/mx*100}%"></i><span>${n}</span></div>`).reverse().join('')}
+   <h3>Жанры, которые заходят</h3>${top.map(([g,a])=>`<div class="st"><span>${esc(g)}</span><i style="width:${a/11*100}%"></i><span>${a.toFixed(1)}</span></div>`).join('')||'<p class="dim">Пока мало оценок.</p>'}<p class="dim">Средняя оценка, только жанры от пяти просмотров.</p>
+   <h3>Где ты споришь с IMDb</h3>${vs}`,'stats');
+}
+
+/* ---------- статистика книг и случайный выбор ---------- */
+let RR={kind:'',genre:'',short:false};
+function random(bk){
+  const S=bk?R.books:R.films,ok=x=>x.st==='w'&&(bk||!RR.kind||kind(x)===RR.kind)&&(!RR.genre||x.g.includes(RR.genre))&&(!RR.short||(bk?x.pg&&x.pg<=300:x.k==='m'&&x.rt&&x.rt<=120)),pool=S.filter(ok),x=pool[Math.floor(Math.random()*pool.length)],gs=genresOf(S.filter(x=>x.st==='w'));
+  show(bk?'Что почитать?':'Что глянуть?',`${x?card(x):'<p class="dim">Под такие условия в списке ничего нет.</p>'}<div style="margin-top:12px"><button class="btn pri" data-a="${bk?'randomb':'random'}" style="width:100%">Другой вариант</button></div>
+   <h3>Условия</h3><div class="row">${bk?'':['m','s','c'].map(k=>`<button class="chip" data-rk="${k}" aria-pressed="${RR.kind===k}">${KN[k]}</button>`).join('')}<button class="chip" data-rs aria-pressed="${RR.short}">${bk?'До 300 страниц':'До 2 часов'}</button></div><label class="f">Жанр<select id="r-g"><option value="">Любой</option>${gs.map(g=>`<option ${RR.genre===g?'selected':''}>${esc(g)}</option>`).join('')}</select></label>`,bk?'randomb':'random')}
+const bars=(a,max,w=120)=>a.map(([n,v,t])=>`<div class="st" style="grid-template-columns:${w}px 1fr 46px"><span>${esc(n)}</span><i style="width:${v/max*100}%"></i><span>${t??v}</span></div>`).join('');
+const distr=L=>{const d=Array.from({length:12},(_,i)=>L.filter(x=>x.r===i).length);return bars(d.map((n,i)=>[i,n]).reverse(),Math.max(1,...d),28)};
+const topG=(L,min)=>{const G={};L.forEach(x=>x.g.forEach(g=>(G[g]??=[]).push(x.r)));return Object.entries(G).filter(([,a])=>a.length>=min).map(([g,a])=>[g,mean(a),f1(mean(a))]).sort((a,b)=>b[1]-a[1]).slice(0,8)};
+function statsb(){
+  const S=R.books.filter(x=>x.st==='s'),y=today().slice(0,4),Y=S.filter(x=>(x.date||'').startsWith(y)),Q=S.filter(x=>x.r!=null),goal=peek('goal').n,A={};S.forEach(x=>x.a&&(A[x.a]??=[]).push(x));const au=Object.entries(A).map(([a,l])=>[a,l.length]).sort((a,b)=>b[1]-a[1]).slice(0,7),yrs={};S.forEach(x=>x.date&&(yrs[x.date.slice(0,4)]=(yrs[x.date.slice(0,4)]||0)+1));
+  const pair=R.books.map(b=>[b,R.films.find(f=>f.id===b.lk)]).filter(([b,f])=>f&&b.r!=null&&f.r!=null),bw=pair.filter(([b,f])=>b.r>f.r).length,fw=pair.filter(([b,f])=>b.r<f.r).length;
+  show('Статистика книг',`<div class="nums"><div><span class="big">${Y.length}</span>за ${y}</div><div><span class="big">${nf(Y.reduce((p,x)=>p+(x.pg||0),0))}</span>страниц за год</div><div><span class="big">${Q.length?f1(mean(Q.map(x=>x.r))):'—'}</span>средняя</div></div>
+   <h3>Цель на год</h3>${goal?`<p>${Y.length} из ${goal}</p><div class="pb"><i style="width:${Math.min(100,Y.length/goal*100)}%"></i></div>`:''}<div class="two">${fld('Книг за год','b-goal',goal,'inputmode="numeric"')}<div style="align-self:end"><button class="btn" data-a="goal">Сохранить</button></div></div>
+   ${Object.keys(yrs).length>1?`<h3>По годам</h3>${bars(Object.entries(yrs).reverse(),Math.max(...Object.values(yrs)),60)}`:''}${au.length?`<h3>Авторы</h3>${bars(au,au[0][1],150)}`:''}${Q.length?`<h3>Как ты ставишь оценки</h3>${distr(Q)}`:''}${topG(Q,2).length?`<h3>Жанры, которые заходят</h3>${bars(topG(Q,2),11)}`:''}
+   ${pair.length?`<h3>Книга против экранизации</h3><p>Книга лучше: ${bw}, кино лучше: ${fw}, ничья: ${pair.length-bw-fw}</p>${pair.map(([b,f])=>`<button class="ln" data-id="${esc(b.id)}"><span>${esc(b.t)}</span><span>${b.r} против ${f.r}</span></button>`).join('')}`:''}`,'statsb')}
+
+/* ---------- настройки, вход, перенос ---------- */
+function settings(){
+  const k=keys(),H=hidden();
+  if(VIEW){show('Просмотр',`<p>${syncErr?esc(syncErr):'Список обновляется сам.'}</p><div class="row"><button class="btn pri" data-a="syncnow">Обновить</button><button class="btn red" data-a="logout2">Закрыть доступ на этом устройстве</button></div><p class="dim">Свой собственный список: <a href="${esc(location.pathname)}">открыть отдельно</a>.</p>`,'settings');return}
+  show('Настройки',`<h3 style="margin-top:0">Синхронизация</h3>${gh?`<p>${syncing?'Синхронизирую…':syncErr?esc(syncErr):'Работает'}</p><p class="dim">Хранилище: ${esc(gh.r)}${syncAt?`. Последний раз: ${new Date(syncAt).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}`:''}</p><div class="row"><button class="btn pri" data-a="syncnow">Синхронизировать</button><button class="btn" data-a="invite">Ссылка с правом менять</button><button class="btn" data-a="share">Ссылка только смотреть</button><button class="btn red" data-a="logout">Выйти</button></div><p class="dim">Ссылка с правом менять даёт полный доступ ко всему, включая вес. Она для твоих устройств.</p>`:
+   `${fld('Ключ GitHub','h-k','','type="password" autocomplete="off"')}${fld('Репозиторий с данными','h-r','beerloga-data','autocapitalize="off" autocomplete="off"')}<div style="margin-top:12px"><button class="btn pri" data-a="connect">Подключить</button></div><p class="dim">Репозиторий должен быть приватным.</p>`}
+   <h3>Кино</h3>${fld('Ключ TMDB: постеры и описания','k-t',k.t,'type="password" autocomplete="off"')}<p class="dim" style="margin:6px 0">Взять: <a target="_blank" rel="noopener" href="https://www.themoviedb.org/settings/api">themoviedb.org/settings/api</a></p>${fld('Ключ OMDb: рейтинг IMDb','k-o',k.o,'type="password" autocomplete="off"')}<p class="dim" style="margin:6px 0">Взять: <a target="_blank" rel="noopener" href="https://www.omdbapi.com/apikey.aspx">omdbapi.com/apikey.aspx</a></p><div class="row"><button class="btn" data-a="keys">Сохранить и загрузить</button>${k.o&&R.films.some(x=>x.im!=null)?'<button class="btn" data-a="rerate">Обновить рейтинги</button>':''}</div><p class="dim">Эти ключи синхронизируются вместе с данными, на втором устройстве вводить их не нужно.</p>
+   <h3>Какие разделы показывать</h3>${Object.keys(SEC).slice(1).map(s=>`<label class="ck"><input type="checkbox" data-sec="${s}" ${H.includes(s)?'':'checked'}>${HEAD[s]}</label>`).join('')}
+   <h3>Перенос и копия</h3><label class="f" style="margin-top:0">Загрузить файл: старый сайтик, копию или машину<input type="file" id="i-f" accept=".html,.json,.txt,text/html,application/json"></label><div style="margin-top:10px"><button class="btn" data-a="export">Скачать копию</button></div><p class="dim">Загрузка дополняет данные, ничего не стирая. В копию не попадают ключи${unlocked||!R.weight.length?'':', а вес попадёт, только если раздел открыт кодом'}.</p>
+   <p class="dim" style="margin-top:22px">This product uses the TMDB API but is not endorsed or certified by TMDB. Рейтинги: OMDb. Книги: Google Books, Open Library.</p>`,'settings')}
+function exportAll(){commit();const o=structuredClone(db);delete o.conf.keys;delete o.conf.pin;if(!unlocked){o.weight={};delete o.conf.wgoal}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({v:2,db:o})],{type:'application/json'}));a.download=`beerloga-${today()}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+function restore(s){
+  const m=/<script type="application\/json" id="seed">([\s\S]*?)<\/script>/.exec(s),j=parse(m?m[1]:s);commit();let n=0;
+  if(j?.db){const c=cleanDb(j.db);for(const f of FILES){n+=Object.values(c[f]).filter(r=>!r.del&&!f.endsWith('_info')&&f!=='conf').length;merge(f,c[f])}}
+  else if(Array.isArray(j?.items)&&j.items.length){const u=+j.at||1,c={films:{},films_info:{}};j.items.forEach((x,i)=>{if(!x||!okId(x.id))return;const a={at:i+1,u,id:x.id},b={u,id:x.id};for(const k in x)if(k!=='u')(INFO.films.includes(k)?b:a)[k]=x[k];c.films[x.id]=a;c.films_info[x.id]=b;n++});for(const f in c)merge(f,c[f])}
+  if(!n){toast('Не узнал этот файл');return}
+  join();ls.set(NS+'db',JSON.stringify(db));later();dlg.close();draw();toast('Загрузил записей: '+n);sync()}
+function share(){show('Ссылка только смотреть',`<p>Нужен отдельный ключ GitHub для этого же репозитория, где в Contents выбрано <b>Read-only</b>.</p>${fld('Ключ только для чтения','v-k','','type="password" autocomplete="off"')}<h3>Что показывать</h3>${Object.keys(VF).map(s=>`<label class="ck"><input type="checkbox" class="v-s" value="${s}" ${s==='film'||s==='book'?'checked':''}>${HEAD[s]}</label>`).join('')}<div style="margin-top:14px"><button class="btn pri" data-a="share2">Скопировать ссылку</button></div><p class="dim">Остальные разделы не показываются и не скачиваются. Но ключ открывает на чтение всё хранилище, и технически подкованный человек сможет достать и вес. Давай ссылку тем, кому доверяешь. Отозвать её можно, удалив ключ на GitHub.</p>`,'form')}
+async function share2(b){const k=val('v-k'),s=[...body.querySelectorAll('.v-s:checked')].map(z=>z.value);if(!k||!s.length){toast(k?'Выбери хотя бы один раздел':'Вставь ключ');return}b.disabled=true;
+  try{const r=await api('/repos/'+gh.r+'/contents/',{},{k});if(!r.ok)throw new Bad('Ключ не видит это хранилище.');
+    // пробный объект ни к чему не привязан; если он создался, ключ умеет писать
+    const w=await api('/repos/'+gh.r+'/git/blobs',{method:'POST',body:JSON.stringify({content:'',encoding:'utf-8'})},{k});if(w.ok)throw new Bad('Этот ключ умеет менять данные. Создай ключ с Contents: Read-only.');if(w.status!==403&&w.status!==404)throw new Bad('Не смог проверить ключ, попробуй ещё раз.');
+    copy(location.origin+location.pathname+'?view#in='+btoa(JSON.stringify({k,r:gh.r,s})).replace(/=+$/,''),'Ссылка для просмотра скопирована')}
+  catch(e){toast(e instanceof Bad?e.message:'Не получилось')}b.disabled=false}
+const invite=()=>location.origin+location.pathname+'#in='+btoa(JSON.stringify(gh)).replace(/=+$/,'');
+function copy(t,msg){navigator.clipboard?.writeText(t).then(()=>toast(msg)).catch(()=>toast('Не вышло скопировать'))||toast('Не вышло скопировать')}
+
+/* ---------- события ---------- */
+const A={close:()=>dlg.close(),settings,stats,statsb,random:()=>random(false),randomb:()=>random(true),sync,syncnow:()=>{syncGit();if(mode0==='settings')settings()},export:exportAll,
+  covers,fab:()=>({film:()=>search(),book:()=>sub==='quotes'?qForm():search(),gym:()=>gForm(),weight:()=>wForm(),car:()=>recForm()})[sec]?.(),
+  manual:()=>manual(mode),msave,match:()=>search(open),edit:()=>manual(open),link:()=>link(open),
+  ok:()=>{const x=find(open);change(x,()=>{delete x.chk;delete x.note});detail(x.id,true)},
+  del:()=>{const x=find(open);remove(secOf(x)==='book'?'books':'films',x.id,'Удалил: '+x.t)},
+  addq:()=>qForm(null,open),qsave,qdel:()=>remove('quotes',mode),qcopy:()=>copy(val('q-q'),'Скопировал'),
+  pin:pinGo,wsave,wgoals:wGoals,wgsave:wgSave,forgot:()=>show('Сбросить код',`<p>Вставь ключ GitHub, которым подключал сайт. Если он верный, код сбросится, а записи останутся.</p>${fld('Ключ GitHub','p-k','','type="password" autocomplete="off"')}<div style="margin-top:12px"><button class="btn pri" data-a="pinreset">Сбросить</button></div>`,'form'),
+  pinreset:()=>{if(val('p-k')!==gh?.k){toast('Ключ не подошёл');return}const c=conf('pin');delete c.h;delete c.s;save(true);dlg.close();draw()},
+  gsave,gadd:()=>$('#g-x').insertAdjacentHTML('beforeend',exRow()),gdel:()=>remove('gym',mode),gcopy:()=>gForm(null,{from:structuredClone(R.gym.find(z=>z.id===mode))}),grep:()=>gForm(null,{d:val('g-d'),from:structuredClone(gyms().find(z=>z.ex.length))}),
+  km:()=>{show('Пробег',`${fld('Сейчас на одометре, км','c-km',kmNow()||'','inputmode="numeric"')}${fld('Машина','c-n',peek('car').name,'placeholder="Модель и год"')}<div style="margin-top:14px"><button class="btn pri" data-a="kmsave">Сохранить</button></div>`,'form')},
+  kmsave:()=>{const v=num(val('c-km'));if(!v){toast('Проверь число');return}const c=conf('car');c.km=v;c.name=val('c-n');save(true);dlg.close();draw();toast(kmNow()>v?'В записях есть пробег больше, показываю его':'Сохранил')},
+  tnew:typeNew,tsave,tdel:()=>{const id=mode,rs=recs(id),t=R.car.find(x=>x.id===id);R.car=R.car.filter(x=>x.id!==id&&!rs.includes(x));save(true);dlg.close();draw();toast('Удалил: '+t.n,()=>{R.car.push(t,...rs);save(true);draw()})},
+  recnew:()=>recForm(null,mode),recsave,recdel:()=>remove('car',mode),snew:()=>tyre(),sdel:()=>remove('car',mode),swap:swapForm,swapsave,
+  ssave:()=>{const n=val('s-n');if(!n){toast('Нужно название');return}const x=R.car.find(z=>z.id===mode),f={n,my:val('s-my')};dlg.close();if(x){Object.assign(x,f);save(true);draw()}else add('car',{id:nid('s'),kind:'set',runs:[],...f})},
+  goal:()=>{conf('goal').n=num(val('b-goal'))||undefined;save(true);statsb()},
+  keys:()=>{const c=conf('keys');c.t=val('k-t');c.o=val('k-o');R.films.forEach(x=>{if(x.im==null)delete x.imt});save(true);jobErr='';dlg.close();draw();sync()},
+  rerate:()=>{R.films.forEach(x=>{if(x.iid)delete x.imt;if(x.iid)delete x.im});dlg.close();draw();sync()},
+  connect:async b=>{b.disabled=true;b.textContent='Подключаю…';try{const ok=await connect(val('h-k'),val('h-r'));dlg.close();draw();toast(ok?'Готово, синхронизация работает':syncErr);sync()}catch(e){b.disabled=false;b.textContent='Подключить';toast(e instanceof Bad?e.message:'Не получилось подключиться')}},
+  share,share2,invite:()=>copy(invite(),'Ссылка скопирована'),
+  logout:()=>show('Выйти?',`<p>Данные с этого устройства сотрутся. В хранилище GitHub они останутся.</p>${syncErr?'<div class="warn">Последняя синхронизация не удалась, свежие правки могут пропасть.</div>':''}<div class="row"><button class="btn pri" data-a="logout2">Выйти и стереть</button><button class="btn" data-a="settings">Отмена</button></div>`,'form'),
+  logout2:()=>{gh=null;for(const k of[NS+'gh',NS+'db',NS+'sync'])ls.del(k);location.replace(location.pathname+location.search)}};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.closest('#toast'))return;const d=b.dataset,f=F[sec];
+  if(VIEW&&(['st','r','pick','link','w','gd','type','rec','tyre','g','q'].some(k=>k in d)||(d.a&&!['close','settings','stats','statsb','random','randomb','syncnow','logout2'].includes(d.a))))return;
+  if(d.a)A[d.a]?.(b);
+  else if(d.go)go(d.go);else if(d.id)detail(d.id);else if(d.q)qForm(d.q);
+  else if(d.sub){sub=d.sub;$('#q').value='';qq='';F.book.q='';draw()}
+  else if(d.tab){f.tab=d.tab;f.q=$('#q').value='';draw();scrollTo(0,Math.min(scrollY,$('.bar').offsetTop))}
+  else if(d.kind){f.kind=f.kind===d.kind?'':d.kind;draw()}
+  else if('chk'in d){f.chk=!f.chk;draw()}else if('fav'in d){qfav=!qfav;draw()}
+  else if(d.st){const x=find(open),k=d.st,T=C[secOf(x)].tabs;change(x,()=>{
+      if(k==='re'){if(x.re)delete x.re;else{x.re=1;delete x.se;delete x.ep;delete x.cur;x.st='s'}return}
+      if(k==='s'&&x.st!=='s'&&!x.date)x.date=today();if(k==='n'&&secOf(x)==='book'&&!x.d0)x.d0=today();
+      delete x.re;x.st=k;if(k==='w'){x.r=null;delete x.date}},k==='re'?(x.re?`Убрал из «${T.re}», остался в «${T.s}»`:`В «${T.re}», в «${T.s}» тоже есть`):`В «${T[k]}»${k==='s'&&x.r==null?'. Поставь оценку':''}`);detail(x.id,true)}
+  else if(d.r){const x=find(open),v=+d.r,off=x.r===v,stay=x.st==='s'||x.st==='d',T=C[secOf(x)].tabs;change(x,()=>{if(off)x.r=null;else{x.r=v;if(!stay){x.st='s';x.date=today()}}},off?'Оценку снял':stay?`Оценка ${v}`:`Оценка ${v}, лежит в «${T.s}»`);detail(x.id,true)}
+  else if(d.pick)pick(+d.pick,d.to);
+  else if('link'in d){const x=find(linkId);if(d.link)x.lk=d.link;else delete x.lk;save(true);detail(x.id)}
+  else if(d.rk){RR.kind=RR.kind===d.rk?'':d.rk;random(false)}else if('rs'in d){RR.short=!RR.short;random(mode0==='randomb')}
+  else if(d.wo){wOff=Math.min(0,wOff+ +d.wo);draw()}else if(d.w)wForm(d.w);else if(d.wr){wR=d.wr;draw()}else if(d.wdel)remove('weight',d.wdel);
+  else if(d.go2){gOff=Math.min(0,gOff+ +d.go2);draw()}else if(d.g)gForm(d.g);else if(d.gd){const t=gyms().find(x=>x.date===d.gd);t?gForm(t.id):gForm(null,{d:d.gd})}
+  else if(d.type)carType(d.type);else if(d.rec)recForm(d.rec);else if(d.tyre)tyre(d.tyre);
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='fg'){F[sec].genre=t.value;draw()}else if(t.id==='fs'){F[sec].sort=t.value;draw()}else if(t.id==='r-g'){RR.genre=t.value;random(mode0==='randomb')}else if(t.id==='g-ex'){gEx=t.value;draw()}else if(t.id==='i-f'&&t.files[0])t.files[0].text().then(restore);
+  else if(t.dataset.sec){const c=conf('ui');c.hide=t.checked?(c.hide||[]).filter(s=>s!==t.dataset.sec):uniq([...(c.hide||[]),t.dataset.sec]);save(true);if(hidden().includes(sec))go('home');else draw()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&/^p-[12]$/.test(e.target.id))pinGo()});
+let qT;$('#q').addEventListener('input',e=>{clearTimeout(qT);qT=setTimeout(()=>{if(sec==='book'&&sub==='quotes')qq=e.target.value;else F[sec].q=e.target.value;draw()},150)});
+let rzW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rzW){rzW=innerWidth;if(sec==='weight'&&unlocked||sec==='gym')draw()}});
+
+/* ---------- запуск ---------- */
+join();
+const enter=/^#in=([\w+/-]+)$/.exec(location.hash);
+if(enter){history.replaceState(null,'',location.pathname+location.search);const j=parse((()=>{try{return atob(enter[1])}catch{return ''}})());
+  // чужая ссылка не должна молча слить данные этого устройства в другое хранилище
+  if(j?.k&&j?.r){if(VIEW){if(Array.isArray(j.s)){if(gh&&gh.r!==j.r){db=cleanDb({});ls.del(NS+'db');join()}connect(String(j.k),String(j.r),j.s.map(String).filter(z=>VF[z])).then(()=>go('home',false)).catch(e=>toast(e.message))}}
+    else if(j.s)toast('Ссылка неполная. Попроси прислать её ещё раз.');
+    else if(gh?.r===j.r||(!gh&&!R.films.length&&!R.books.length&&!R.car.length&&!R.gym.length&&!R.weight.length&&!R.quotes.length))connect(String(j.k),String(j.r)).then(ok=>{draw();toast(ok?'Вход выполнен':syncErr);sync()}).catch(e=>toast(e.message));
+    else setTimeout(()=>toast('Тут уже есть данные. Сначала выйди в настройках, потом открой ссылку.'),300)}}
+go(location.hash.slice(1)||'home',false);sync();later(0);
+try{navigator.storage?.persist?.()?.catch?.(()=>{})}catch{}
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+}
+</script></body></html>
