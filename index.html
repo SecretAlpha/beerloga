@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src 'self' https: data: blob:;connect-src 'self' https://api.github.com https://api.themoviedb.org https://www.omdbapi.com https://openlibrary.org https://www.googleapis.com;manifest-src 'self';worker-src 'self';base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src 'self' https: data: blob:;connect-src 'self' https://api.github.com https://api.themoviedb.org https://www.omdbapi.com https://openlibrary.org https://www.googleapis.com;manifest-src 'self';frame-src https://www.youtube-nocookie.com https://www.youtube.com https://www.tiktok.com;worker-src 'self';base-uri 'none';form-action 'none'">
 <meta name="theme-color" content="#fbf1d9"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
 <title>Beerloga</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
@@ -123,6 +123,28 @@ header .wrap{display:flex;align-items:center;gap:10px}header .wrap>div{flex:1}
 .sum{display:flex;justify-content:space-between;gap:10px}
 .ro .seg,.ro .rate,.ro .rate+*:not(.ln),.ro .warn,.ro #dbody .row [data-a],.ro #dbody label.f:not(:has(select)),.ro .acts [data-a=km]{display:none}
 .ro h3:has(+.rate){display:none}
+
+.mg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.mg button{min-height:92px;border-radius:14px;background:var(--card);display:grid;place-items:center;align-content:center;gap:8px;font-weight:700}.mg svg{width:30px;height:30px}.mg [aria-current]{background:var(--beer);color:var(--ink)}
+.cap.dec{font-size:15px}.no .tx b{text-decoration:line-through;opacity:.7}
+.dr{display:grid;grid-template-columns:.8fr .8fr 1.2fr;gap:0 8px;border-bottom:1px solid var(--line);padding-bottom:12px}.dr .f:first-child,.dr p{grid-column:1/-1}
+.lg{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}.lg div{flex:1;overflow-wrap:anywhere}.lg .btn{min-height:44px;flex:none}
+details.h{margin-top:18px}details.h summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--dim)}
+
+.mv{position:relative;border-radius:14px;overflow:hidden;background:var(--hb,var(--glass));color:var(--hi,#fff);aspect-ratio:9/13;max-height:62dvh;width:100%;margin:auto}
+.mv iframe,.mv .err{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.play{position:absolute;inset:0;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:8px;text-align:left;padding:22px;color:inherit}
+.play b{font:400 34px/1.05 "Dela Gothic One",system-ui,sans-serif;overflow-wrap:anywhere}.play span{font-size:17px}.play i{font-style:normal;font-weight:700;background:var(--foam);color:var(--ink);border-radius:24px;padding:12px 22px;margin-top:8px}
+.mv .err{display:grid;place-content:center;gap:10px;padding:20px;text-align:center;color:#fff}.mv .err .btn{color:#fff;display:grid;place-items:center}.mv .err .pri{color:var(--ink)}
+.pc img{width:100%;height:100%;object-fit:contain;display:block}.pc p{position:absolute;inset:auto 0 0;margin:0;padding:14px;background:#000a;color:#fff}
+.ms{background:var(--hb);color:var(--hi);border-radius:14px;padding:26px 22px;min-height:230px;display:flex;flex-direction:column;justify-content:center;gap:16px}.ms q{font-size:25px;line-height:1.25;font-weight:700;quotes:"«" "»";overflow-wrap:anywhere;white-space:pre-wrap}.ms q.n{quotes:none}.ms small{font-size:15px;opacity:.85}
+.act{font-size:21px;font-weight:700;line-height:1.3;margin:0}.nope{width:100%;min-height:64px;border-radius:14px;margin-top:10px;background:var(--cap);color:#fff;font-size:20px;font-weight:700}
+.mot .p .mv{max-width:420px}.mg small{font-weight:400;opacity:.8}
+.fd{height:calc(92dvh - 100px);overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;margin:0 -18px -26px}.fd section{height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;padding:0 12px 12px;gap:10px}.fd .mv,.fd .ms{flex:1;aspect-ratio:auto;max-height:none;min-height:0}.fb{display:flex;gap:8px;align-items:center;min-height:52px}.fb div{flex:1;font-size:15px;line-height:1.3}
+
+.gb{display:flex;gap:3px;border-bottom:0}.gb.few{justify-content:center;gap:24px}.gb button{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:146px;padding:0;border-radius:8px}.gb.few button{flex:0 1 64px}
+.gb span{font-size:12px;line-height:16px;white-space:nowrap;color:var(--foam);margin-bottom:3px}.gb i{width:min(20px,74%);display:flex;flex-direction:column-reverse;gap:2px;border-radius:4px 4px 0 0;overflow:hidden}.gb u{display:block;min-height:2px}
+.gb em{font-style:normal;font-size:10.5px;line-height:20px;height:20px;width:100%;text-align:center;border-top:1px solid var(--line);color:var(--dim);white-space:nowrap;display:flex;justify-content:center}
+.gb button[aria-pressed=true]{background:linear-gradient(#ffffff17,#ffffff17)}.gd{margin-top:14px}.gd p{margin:2px 0 4px}.kk::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--k);margin-right:8px}
 </style></head><body>
 <header><div class="wrap"><div><h1 id="h"></h1><p id="sub"></p></div><button id="gear" data-a="settings" aria-label="Настройки"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button></div>
 <svg class="drip" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V12C388 24 372 24 362 12C354 30 330 34 318 14C306 24 290 22 282 10C272 26 250 26 240 12C232 36 208 36 200 14C188 24 172 22 164 10C154 28 130 28 120 12C110 22 96 22 88 10C78 34 52 34 44 13C32 24 12 24 0 10Z"/></svg></header>
@@ -147,15 +169,21 @@ document.documentElement.style.setProperty('--crimp','polygon('+Array.from({leng
 
 /* ---------- хранение: каждая запись со своим временем правки u, удалённые остаются метками del ---------- */
 const INFO={films:['o','y','p','d','g','rt','sn','dir','cast','iid','full','im','imt','tm','alt','chk','note','k'],books:['p','d','y','g','pg','cv']};
-const COLS=['films','books','quotes','car','weight','gym','conf'], FILES=[...COLS,'films_info','books_info'];
+const COLS=['films','books','quotes','car','weight','gym','places','visits','motiv','conf','secret'], FILES=[...COLS,'films_info','books_info','log','plog'];
+// этих файлов нет там, куда пускает ссылка «только смотреть»
+const PRIV=['weight','secret','plog','motiv'], SECRET=['keys','pin','wgoal'];
+const stab=v=>Array.isArray(v)?'['+v.map(stab).join(',')+']':v&&typeof v==='object'?'{'+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+stab(v[k])).join(',')+'}':JSON.stringify(v??null);
 const VIEW=location.search==='?view', NS=VIEW?'beerloga.view.':'beerloga.';
 let storeOk=true;
 const ls={get(k){try{return localStorage.getItem(k)}catch{storeOk=false;return null}},set(k,v){try{localStorage.setItem(k,v);storeOk=true}catch{storeOk=false}},del(k){try{localStorage.removeItem(k)}catch{}}};
 const parse=s=>{try{return JSON.parse(s)}catch{return null}};
 const okId=i=>typeof i==='string'&&/^[\w-]{1,60}$/.test(i)&&i!=='__proto__';
-const canon=r=>JSON.stringify(Object.keys(r).filter(k=>k!=='u'&&r[k]!==undefined&&r[k]!==null).sort().map(k=>[k,r[k]]));
+const canon=r=>JSON.stringify(Object.keys(r).filter(k=>k!=='u'&&r[k]!==undefined&&r[k]!==null).sort().map(k=>[k,stab(r[k])]));
 const cleanDb=j=>{const o={};for(const f of FILES){o[f]={};const m=j?.[f];if(m&&typeof m==='object')for(const id in m){const r=m[id];if(okId(id)&&r&&typeof r==='object'&&!Array.isArray(r))o[f][id]={...r,id,u:+r.u||0}}}return o};
 let db=cleanDb(parse(ls.get(NS+'db')||'null'));
+// ключи, код и цели раньше лежали в общих настройках
+function settle(){for(const id of SECRET){const r=db.conf[id];if(r&&!r.del){const o=db.secret[id];if(!o||r.u>=o.u)db.secret[id]=r;db.conf[id]={id,del:1,u:r.u+1}}}for(const f of['log','plog']){const L=Object.values(db[f]).filter(e=>+e.ts);if(L.length>500||L.length<Object.keys(db[f]).length)db[f]=Object.fromEntries(L.sort((a,b)=>b.ts-a.ts).slice(0,500).map(e=>[e.id,e]))}}
+settle();
 const R={};for(const c of COLS)R[c]=[];
 const str=v=>v==null?undefined:String(v), nn=v=>v==null||v===''||!Number.isFinite(+v)?null:+v;
 function tidy(c,x){ // данные могли прийти откуда угодно, приводим типы
@@ -165,31 +193,56 @@ function tidy(c,x){ // данные могли прийти откуда уго�
   else if(c==='gym'){if(!isD(x.date))return false;x.ex=Array.isArray(x.ex)?x.ex.filter(e=>e&&e.n).map(e=>({n:String(e.n),s:Array.isArray(e.s)?e.s.map(z=>[+z?.[0]||0,+z?.[1]||0]):[]})):[];x.min=nn(x.min);x.km=nn(x.km);x.tp=String(x.tp||'Другое')}
   else if(c==='car'){for(const k of['km','ik','im','c','ord'])if(x[k]!=null)x[k]=nn(x[k])??undefined;if(x.kind==='set')x.runs=(Array.isArray(x.runs)?x.runs:[]).map(r=>({a:+r.a||0,b:nn(r.b),da:str(r.da)}))}
   else if(c==='quotes')x.q=String(x.q||'');
+  else if(c==='places'){x.t=String(x.t||'Без названия');x.cats=(Array.isArray(x.cats)?x.cats:[]).filter(k=>CAT[k]);x.st=x.st==='s'?'s':'w';x.pr=[1,2,3].includes(+x.pr)?+x.pr:undefined;for(const k of['addr','url','my'])if(x[k]!=null)x[k]=str(x[k])}
+  else if(c==='motiv'){if(!['vid','pic','hide','plan'].includes(x.kind))return false;if(x.kind==='vid'){x.v=String(x.v||'');x.src=x.src==='tt'?'tt':'yt';if(!(x.src==='tt'?/^\d{8,25}$/:/^[\w-]{11}$/).test(x.v))return false;x.h=String(x.h||'my');for(const k of['s','e'])if(x[k]!=null)x[k]=Math.round(nn(x[k])||0)||undefined}for(const k of['t','i'])if(x[k]!=null)x[k]=str(x[k])}
+  else if(c==='visits'){if(!isD(x.date)||!x.pl)return false;x.pl=str(x.pl);x.r=nn(x.r);x.sum=nn(x.sum);x.ds=(Array.isArray(x.ds)?x.ds:[]).filter(d=>d&&d.n).map(d=>({n:String(d.n),r:nn(d.r),p:nn(d.p),k:DISH[d.k]?d.k:'rest'}))}
   return true}
 function join(){for(const c of COLS){const old=new Map(R[c].map(x=>[x.id,x])),out=[];
   for(const id in db[c]){const r=db[c][id];if(r.del)continue;const n={...r,...(INFO[c]?db[c+'_info'][id]:{}),id};delete n.u;delete n.del;if(!tidy(c,n))continue;
     const x=old.get(id)||{};for(const k in x)delete x[k];out.push(Object.assign(x,n))}
   R[c]=out.sort((a,b)=>(a.at||0)-(b.at||0)||(a.id<b.id?-1:1))}}
 function commit(){if(VIEW)return false;let dirty=false;const now=Date.now();
-  const put=(f,id,rec)=>{const o=db[f][id];if(!o||o.del||canon(o)!==canon(rec)){db[f][id]={...rec,u:Math.max(now,(o?.u||0)+1)};dirty=true}};
+  const put=(f,id,rec)=>{const o=db[f][id];if(!o||o.del||canon(o)!==canon(rec)){logPut(f,id,o,rec);db[f][id]={...rec,u:Math.max(now,(o?.u||0)+1)};dirty=true}};
   for(const c of COLS){const inf=INFO[c],seen=new Set();
     for(const x of R[c]){seen.add(x.id);if(!inf){put(c,x.id,x);continue}const a={},b={id:x.id};for(const k in x)(inf.includes(k)?b:a)[k]=x[k];put(c,x.id,a);put(c+'_info',x.id,b)}
-    for(const f of inf?[c,c+'_info']:[c])for(const id in db[f])if(!seen.has(id)&&!db[f][id].del){db[f][id]={id,del:1,u:Math.max(now,(db[f][id].u||0)+1)};dirty=true}}
-  if(dirty){ls.set(NS+'db',JSON.stringify(db));later()}return dirty}
+    for(const f of inf?[c,c+'_info']:[c])for(const id in db[f])if(!seen.has(id)&&!db[f][id].del){if(f===c)logDel(f,id);db[f][id]={id,del:1,u:Math.max(now,(db[f][id].u||0)+1)};dirty=true}}
+  if(dirty){settle();ls.set(NS+'db',JSON.stringify(db));later()}return dirty}
+/* ---------- журнал: кто, когда и что поменял ---------- */
+const LOGGED={films:'Кино',books:'Книги',quotes:'Цитаты',places:'Рестики',visits:'Походы',car:'Машина',gym:'Тренировки',weight:'Вес'};
+const devName=()=>ls.get(NS+'dev')||(/iPhone|iPad/.test(navigator.userAgent)?'Айфон':/Android/.test(navigator.userAgent)?'Телефон':/Mac/.test(navigator.userAgent)?'Мак':'Компьютер');
+const cut=(s,n=60)=>{s=String(s??'');return s.length>n?s.slice(0,n-1)+'…':s};
+const nameOf=(c,r)=>c==='weight'?fd(r.id):c==='gym'?`${r.tp||'Тренировка'}, ${fd(r.date)}`:c==='quotes'?'«'+cut(r.q)+'»':c==='visits'?`${db.places[r.pl]?.t||'Место'}, ${fd(r.date)}`:c==='car'?(r.kind==='rec'?`${db.car[r.tp]?.n||'Запись'}, ${fd(r.date)}`:r.n||'Машина'):r.t||'Без названия';
+const bare=r=>{const o={...r};delete o.u;delete o.id;return o};
+function addLog(c,i,op,n,b,a,bi){
+  const now=Date.now(),f=c==='weight'?'plog':'log',dev=devName(),last=Object.values(db[f]).filter(e=>!e.del&&e.c===c&&e.i===i&&e.dev===dev&&now-e.ts<12e4).sort((p,q)=>q.ts-p.ts)[0];
+  const kill=()=>db[f][last.id]={id:last.id,ts:last.ts,del:1,u:Math.max(now,last.u+1)};
+  // подряд идущие правки одной карточки склеиваются, а отменённые пропадают
+  if(last){
+    if(last.op==='add'&&op==='del'||last.op==='del'&&op==='add'){kill();return}
+    if(last.op==='add'&&op==='upd'){db[f][last.id]={...last,n,u:Math.max(now,last.u+1)};return}
+    if(last.op==='upd'&&op==='upd'){const B={...last.b},Z={...last.a};for(const k in a){if(!(k in Z))B[k]=b[k];Z[k]=a[k]}for(const k in Z)if(stab(Z[k])===stab(B[k])){delete Z[k];delete B[k]}
+      if(Object.keys(Z).length)db[f][last.id]={...last,n,b:B,a:Z,ts:now,u:Math.max(now,last.u+1)};else kill();return}}
+  const id=nid('l');db[f][id]={id,ts:now,dev,c,i,op,n,...(b?{b}:{}),...(a?{a}:{}),...(bi?{bi}:{}),u:now}}
+function logPut(c,id,o,r){if(!LOGGED[c])return;if(!o||o.del){addLog(c,id,'add',nameOf(c,r));return}
+  const b={},a={};for(const k of uniq([...Object.keys(o),...Object.keys(r)]))if(!['u','id','at','alt','mo'].includes(k)&&stab(o[k]??null)!==stab(r[k]??null)){b[k]=o[k]??null;a[k]=r[k]??null}
+  if(Object.keys(a).length)addLog(c,id,'upd',nameOf(c,r),b,a)}
+function logDel(c,id){if(LOGGED[c])addLog(c,id,'del',nameOf(c,db[c][id]),bare(db[c][id]),null,INFO[c]?bare(db[c+'_info'][id]||{}):null)}
 let saveT;const save=now=>{clearTimeout(saveT);if(now)commit();else saveT=setTimeout(commit,400)};
 function merge(f,m){let ch=false;for(const id in m){const a=db[f][id],b=m[id];if(!a||b.u>a.u||(b.u===a.u&&canon(b)>canon(a))){db[f][id]=b;ch=true}}return ch}
-const conf=id=>{let r=R.conf.find(x=>x.id===id);if(!r){r={id};R.conf.push(r)}return r};
-const peek=id=>R.conf.find(x=>x.id===id)||{};
+const cset=id=>SECRET.includes(id)?R.secret:R.conf;
+const conf=id=>{let r=cset(id).find(x=>x.id===id);if(!r){r={id};cset(id).push(r)}return r};
+const peek=id=>cset(id).find(x=>x.id===id)||{};
 const keys=()=>({t:'',o:'',...peek('keys')});
-const find=id=>R.films.find(x=>x.id===id)||R.books.find(x=>x.id===id);
-const secOf=x=>R.books.includes(x)?'book':'film';
+const find=id=>R.films.find(x=>x.id===id)||R.books.find(x=>x.id===id)||R.places.find(x=>x.id===id);
+const secOf=x=>R.books.includes(x)?'book':R.places.includes(x)?'place':'film';
+const CAT={rest:'Ресторан',pizza:'Пицца',burg:'Бургер',shaw:'Шаурма',bar:'Бар',cof:'Кофе'}, DISH={rest:'Блюдо',pizza:'Пицца',burg:'Бургер',shaw:'Шаурма',bar:'Напиток',cof:'Кофе',des:'Десерт'};
 
 /* ---------- синхронизация через приватный репозиторий GitHub ---------- */
 // ro: ключ только на чтение; s: какие разделы показывать
-const VF={film:['films','films_info'],book:['books','books_info','quotes'],gym:['gym'],weight:['weight'],car:['car']};
+const VF={film:['films','films_info'],book:['books','books_info','quotes'],place:['places','visits'],gym:['gym'],car:['car']};
 let gh=parse(ls.get(NS+'gh')||'null'), st=parse(ls.get(NS+'sync')||'null')||{sha:{},h:{}}, syncing=false, again=false, syncErr='', syncAt=st.at||0, pushT;
 const hash=s=>{let a=5381,b=52711;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=(a*33)^c;b=(b*33)^c}return (a>>>0)+'.'+(b>>>0)+'.'+s.length};
-const ser=m=>'{\n'+Object.keys(m).sort().map(id=>JSON.stringify(id)+':'+JSON.stringify(m[id],Object.keys(m[id]).sort().concat(['0','1','n','s','a','b','da']))).join(',\n')+'\n}';
+const ser=m=>'{\n'+Object.keys(m).sort().map(id=>JSON.stringify(id)+':'+stab(m[id])).join(',\n')+'\n}';
 class Bad extends Error{}
 async function api(path,o={},conn=gh){let r;
   try{r=await fetch('https://api.github.com'+path,{...o,cache:'no-store',headers:{Authorization:'Bearer '+conn.k,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...o.headers}})}catch{throw new Bad('Нет сети. Всё сохранено тут и отправится позже.')}
@@ -201,41 +254,56 @@ const stSave=()=>{st.at=syncAt;ls.set(NS+'sync',JSON.stringify(st))};
 function later(ms=3000){if(!gh)return;clearTimeout(pushT);pushT=setTimeout(syncGit,ms)}
 async function syncGit(){
   if(!gh)return;if(syncing||job){again=true;return}
-  clearTimeout(saveT);commit();clearTimeout(pushT);syncing=true;syncErr='';dot();let changed=false,fails=0;const c=gh,base='/repos/'+c.r+'/contents/';
-  try{for(let round=0;round<5;round++){
-    const l=await api(base);let L=[];if(l.ok)L=await l.json();else if(l.status!==404)throw new Bad('GitHub ответил ошибкой '+l.status+'.');else if(!(await api('/repos/'+c.r)).ok)throw new Bad('Не вижу хранилище. Проверь ключ и его доступ к репозиторию.');
-    const sha=Object.fromEntries(L.map(z=>[z.name,z.sha]));let redo=false;
-    const use=VIEW?(c.s||[]).flatMap(z=>VF[z]||[]):FILES,got=[];
+  clearTimeout(saveT);commit();clearTimeout(pushT);syncing=true;syncErr='';dot();let changed=false,privErr='',c=gh;
+  const url=r=>'/repos/'+r+'/contents/';
+  const list=async r=>{const l=await api(url(r));if(l.ok)return Object.fromEntries((await l.json()).map(z=>[z.name,z.sha]));if(l.status!==404)throw new Bad('GitHub ответил ошибкой '+l.status+'.');if(!(await api('/repos/'+r)).ok)throw new Bad('Не вижу хранилище '+r.split('/')[1]+'. Проверь, есть ли оно в доступе у ключа.');return {}};
+  const blob=async(r,n,s)=>{const b=await api('/repos/'+r+'/git/blobs/'+s,{headers:{Accept:'application/vnd.github.raw+json'}});if(!b.ok)throw new Bad('Не смог прочитать '+n+'.');const tx=await b.text(),j=parse(tx);if(!j)throw new Bad('Файл '+n+' в хранилище повреждён, ничего не трогаю.');return [tx,j]};
+  try{for(let round=0;round<7;round++){let redo=false;privErr='';
+    const main=await list(c.r);let priv=null;
+    if(c.p)try{if(!st.pv){const z=await api('/repos/'+c.p);if(!z.ok)throw new Bad('Не вижу личное хранилище '+c.p.split('/')[1]+'. Добавь его в доступ ключа на GitHub.');if(!(await z.json()).private)throw new Bad('Личное хранилище открыто для всех. Сделай его приватным.');st.pv=1}priv=await list(c.p)}catch(e){if(!(e instanceof Bad))throw e;privErr=e.message}
+    // личные файлы идут в личное хранилище; пока его нет, лежат вместе с остальными
+    const where=f=>c.p&&PRIV.includes(f)?[c.p,priv]:[c.r,main], use=(VIEW?(c.s||[]).flatMap(z=>VF[z]||[]):FILES).filter(f=>where(f)[1]),got=[];
     // сначала скачать всё, потом применить разом: карточка и её описание лежат в разных файлах
-    for(const f of use){const n=f+'.json',s=sha[n];if(!s||s===st.sha[f])continue;
-      const b=await api('/repos/'+c.r+'/git/blobs/'+s,{headers:{Accept:'application/vnd.github.raw+json'}});if(!b.ok)throw new Bad('Не смог прочитать '+n+'.');
-      const tx=await b.text(),j=parse(tx);if(!j)throw new Bad('Файл '+n+' в хранилище повреждён, ничего не трогаю.');got.push([f,s,tx,j])}
+    for(const f of use){const n=f+'.json',[r,m]=where(f),s=m[n];if(s&&s!==st.sha[f])got.push([f,s,...await blob(r,n,s)])}
+    const left=c.p&&!VIEW?PRIV.filter(f=>main[f+'.json']):[]; // остались в общем хранилище со старой версии
+    for(const f of left)if(st.old?.[f]!==main[f+'.json'])got.push([f,null,...await blob(c.r,f+'.json',main[f+'.json'])]);
     if(gh!==c)return;
-    if(got.length){commit();let ch=false;for(const [f,s,tx,j] of got){if(merge(f,cleanDb({[f]:j})[f]))ch=true;st.sha[f]=s;st.h[f]=hash(tx)}
-      if(ch){changed=true;join();ls.set(NS+'db',JSON.stringify(db))}}
-    for(const f of use){const n=f+'.json',s=sha[n];if(!s){delete st.sha[f];delete st.h[f]}
-      if(VIEW)continue;const out=ser(db[f]);if((!s&&!Object.keys(db[f]).length)||hash(out)===st.h[f])continue;
-      const w=await api(base+n,{method:'PUT',body:JSON.stringify({message:'Beerloga',content:b64(out),...(s?{sha:s}:{})})});
-      if(w.status===409||w.status===422){redo=true;fails++;break}
+    if(got.length){commit();let ch=false;for(const [f,s,tx,j] of got){if(merge(f,cleanDb({[f]:j})[f]))ch=true;if(s){st.sha[f]=s;st.h[f]=hash(tx)}else(st.old??={})[f]=main[f+'.json']}
+      if(ch){changed=true;settle();join();ls.set(NS+'db',JSON.stringify(db))}}
+    if(VIEW)break;
+    // другое устройство включило личное хранилище: переходим на него раньше, чем что-то отправим
+    const np=db.conf.priv&&!db.conf.priv.del&&db.conf.priv.p;if(!c.p&&REPO.test(np||'')){usePriv(np);c=gh;continue}
+    for(const f of use){const n=f+'.json',[r,m]=where(f),s=m[n];if(!s){delete st.sha[f];delete st.h[f]}
+      const out=ser(db[f]);if((!s&&!Object.keys(db[f]).length)||hash(out)===st.h[f])continue;
+      const w=await api(url(r)+n,{method:'PUT',body:JSON.stringify({message:'Beerloga',content:b64(out),...(s?{sha:s}:{})})});
+      if(w.status===409||w.status===422){redo=true;break}
       if(w.status===403||w.status===404)throw new Bad('Ключу не хватает прав. Нужен доступ Contents: Read and write.');
       if(!w.ok)throw new Bad('GitHub ответил ошибкой '+w.status+'.');
       st.sha[f]=(await w.json()).content.sha;st.h[f]=hash(out)}
-    if(!redo)break;if(round===4)throw new Bad('Другое устройство пишет одновременно. Повторю позже.');await new Promise(z=>setTimeout(z,400*(round+1)))}
-    syncAt=Date.now()}
+    if(!redo&&priv)for(const f of left){const w=await api(url(c.r)+f+'.json',{method:'DELETE',body:JSON.stringify({message:'Beerloga',sha:main[f+'.json']})});if(w.ok)delete st.old?.[f];else if(w.status===409||w.status===422){redo=true;break}}
+    if(!redo)break;if(round===6)throw new Bad('Другое устройство пишет одновременно. Повторю позже.');await new Promise(z=>setTimeout(z,400*(round+1)))}
+    syncAt=Date.now();syncErr=privErr}
   catch(e){syncErr=e instanceof Bad?e.message:'Синхронизация не удалась.';if(!(e instanceof Bad))console.error(e)}
   finally{syncing=false;stSave();if(changed){ls.set(NS+'db',JSON.stringify(db));draw();sync()}dot();if(dlg.open&&mode0==='settings'&&!body.contains(document.activeElement))settings();if(again){again=false;later(500)}}
 }
+const REPO=/^[\w.-]+\/[\w.-]+$/;
+function usePriv(p){gh={...gh,p};ls.set(NS+'gh',JSON.stringify(gh));for(const f of PRIV){delete st.sha[f];delete st.h[f]}delete st.pv;stSave()}
+async function enablePriv(name){
+  name=name.trim()||'beerloga-private';if(!name.includes('/'))name=gh.r.split('/')[0]+'/'+name;if(!REPO.test(name)||name===gh.r)throw new Bad('Нужен отдельный репозиторий.');
+  const r=await api('/repos/'+name);if(!r.ok)throw new Bad('Не вижу '+name.split('/')[1]+'. Создай его и добавь в доступ ключа на GitHub.');
+  if(!(await r.json()).private)throw new Bad('Этот репозиторий открыт для всех. Сделай его приватным.');
+  while(syncing)await new Promise(z=>setTimeout(z,100));usePriv(name);conf('priv').p=name;save(true);await syncGit()}
 function dot(){$('#gear').className=!gh?'':syncing?'run':syncErr?'bad':'ok'}
-async function connect(k,repo,view){
+async function connect(k,repo,view,p){
   k=k.trim();repo=repo.trim()||'beerloga-data';if(!k)throw new Bad('Вставь ключ GitHub.');
   if(!repo.includes('/')){const u=await api('/user',{},{k});if(!u.ok)throw new Bad('GitHub не узнал ключ.');repo=(await u.json()).login+'/'+repo}
   if(!/^[\w.-]+\/[\w.-]+$/.test(repo))throw new Bad('Странное имя репозитория.');
   const r=await api('/repos/'+repo,{},{k});if(!r.ok)throw new Bad('Не вижу репозиторий '+repo+'. Проверь имя и доступ ключа.');
   if(!(await r.json()).private)throw new Bad('Этот репозиторий открыт для всех. Сделай его приватным и подключи снова.');
-  gh=view?{k,r:repo,s:view}:{k,r:repo};st={sha:{},h:{}};syncAt=0;ls.set(NS+'gh',JSON.stringify(gh));await syncGit();return !syncErr}
+  gh=view?{k,r:repo,s:view}:REPO.test(p||'')?{k,r:repo,p}:{k,r:repo};st={sha:{},h:{}};syncAt=0;ls.set(NS+'gh',JSON.stringify(gh));await syncGit();return !syncErr}
 addEventListener('visibilitychange',()=>{if(document.hidden){save(true);if(gh)syncGit();hideAt=Date.now()}else{if(Date.now()-hideAt>60000&&unlocked){unlocked=false;if(sec==='weight'){dlg.close();draw()}}later(200)}});
 let hideAt=0;addEventListener('online',()=>later(200));setInterval(()=>{if(!document.hidden)later(0)},90000);
-addEventListener('storage',e=>{if(e.key===NS+'db'&&e.newValue){const j=cleanDb(parse(e.newValue));let ch=false;for(const f of FILES)ch=merge(f,j[f])||ch;if(ch){join();draw()}}});
+addEventListener('storage',e=>{if(e.key===NS+'db'&&e.newValue){const j=cleanDb(parse(e.newValue));let ch=false;for(const f of FILES)ch=merge(f,j[f])||ch;if(ch){settle();join();draw()}}});
 
 /* ---------- загрузка данных ---------- */
 let job=null, jobErr='';
@@ -309,9 +377,9 @@ async function sync(){
 }
 
 /* ---------- разделы ---------- */
-const SEC={home:'Главная',film:'Кино',book:'Книги',gym:'Спорт',weight:'Вес',car:'Машина'};
-const HEAD={home:'Досуг в Beerloge',film:'Кино',book:'Книги',gym:'Тренировки',weight:'Вес',car:'Машина'};
-const IC={home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M16 5v14M3 12h18"/>',book:'<path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14"/>',gym:'<path d="M3 12h18M6 7v10M18 7v10M9 9v6M15 9v6"/>',weight:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 10a5 5 0 018 0M12 10l1.500-2"/>',car:'<path d="M4 16v-4l2-6h12l2 6v4zM4 12h16M6 16v3M18 16v3"/>'};
+const SEC={home:'Главная',film:'Кино',book:'Книги',place:'Рестики',mot:'Мотивация',gym:'Спорт',weight:'Вес',car:'Машина'};
+const HEAD={home:'Досуг в Beerloge',film:'Кино',book:'Книги',place:'Рестики и кафе',mot:'Мотивация',gym:'Тренировки',weight:'Вес',car:'Машина'};
+const IC={home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M16 5v14M3 12h18"/>',book:'<path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14"/>',place:'<path d="M7 3v7a2.500 2.500 0 01-5 0V3M4.500 12.500V21M4.500 3v6M17 21v-7M17 14c-3 0-4-2.500-4-5.500S14.500 3 17 3s4 2.500 4 5.500S20 14 17 14z"/>',mot:'<path d="M13 2L5 13.500h6L10 22l9-12h-6.500z"/>',more:'<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/>',gym:'<path d="M3 12h18M6 7v10M18 7v10M9 9v6M15 9v6"/>',weight:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 10a5 5 0 018 0M12 10l1.500-2"/>',car:'<path d="M4 16v-4l2-6h12l2 6v4zM4 12h16M6 16v3M18 16v3"/>'};
 let sec='home', sub='books', mode0='', open=null, unlocked=false;
 const hidden=()=>VIEW?Object.keys(SEC).slice(1).filter(s=>!(gh?.s||[]).includes(s)):peek('ui').hide||[];
 const C={film:{c:'films',tabs:{w:'Посмотреть',n:'Смотрю',s:'Видел',re:'Пересматриваю',d:'Не досмотрел'},btn:{w:'Хочу',n:'Смотрю',s:'Посмотрел',re:'Пересматриваю',d:'Не досмотрел'},
@@ -320,7 +388,7 @@ const C={film:{c:'films',tabs:{w:'Посмотреть',n:'Смотрю',s:'Ви
  book:{c:'books',tabs:{w:'Прочитать',n:'Читаю',s:'Прочитал',re:'Перечитываю',d:'Бросил'},btn:{w:'Хочу',n:'Читаю',s:'Прочитал',re:'Перечитываю',d:'Бросил'},
    sort:{new:'Сначала новые',old:'Сначала старые',my:'По моей оценке',auth:'По автору',year:'По году',abc:'По алфавиту'},
    hint:{w:'Тут будет то, что хочешь прочитать. Нажми «Добавить».',n:'Открой книгу и нажми «Читаю», появится прогресс по страницам.',s:'Тут будут прочитанные книги.',re:'Открой прочитанную книгу и нажми «Перечитываю».',d:'Сюда попадут брошенные книги.'}}};
-const F={film:{tab:'w',kind:'',genre:'',sort:'new',q:'',chk:false},book:{tab:'w',kind:'',genre:'',sort:'new',q:'',chk:false}};let qq='',qfav=false;
+const F={film:{tab:'w',kind:'',genre:'',sort:'new',q:'',chk:false},book:{tab:'w',kind:'',genre:'',sort:'new',q:'',chk:false}};let qq='',qfav=false;F.place={tab:'s',cat:'',sort:'new',q:''};C.place={c:'places',tabs:{s:'Был',w:'Хочу сходить'},sort:{new:'Недавние',my:'По оценке',abc:'По алфавиту'}};
 const inTab=(x,t)=>t==='re'?!!x.re:x.st===t, going=x=>x.st==='n'||x.st==='d'||x.re;
 const kind=x=>x.g.includes('мультфильм')?'c':x.k, KN={m:'Фильм',s:'Сериал',c:'Мультик'};
 const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
@@ -330,7 +398,7 @@ const capc=r=>r>=10?'hot':r<=3?'low':'', imdb=x=>x.im!=null?x.im.toFixed(1):'—
 const dur=x=>x.k==='s'?(x.sn?x.sn+' сез.':''):x.rt?(x.rt>=60?Math.floor(x.rt/60)+' ч ':'')+(x.rt%60?x.rt%60+' мин':''):'';
 const cap=x=>x.r!=null?`<span class="cap ${capc(x.r)}">${x.r}</span>`:x.st==='s'?'<span class="cap none">?</span>':'';
 const prog=x=>x.pg&&x.cur?Math.min(100,Math.round(x.cur/x.pg*100)):null;
-const inner=x=>secOf(x)==='book'?
+const inner=x=>secOf(x)==='place'?placeInner(x):secOf(x)==='book'?
  `${pic(x)}<span class="tx"><b>${esc(x.t)}</b><small>${esc([x.a,x.y].filter(Boolean).join(' · '))}</small>${x.g.length?`<small>${esc(x.g.join(', '))}</small>`:''}${going(x)&&x.cur?`<em>Стр. ${x.cur}${x.pg?' из '+x.pg:''}</em>`:x.re&&F.book.tab!=='re'?'<em>Перечитываю</em>':''}${x.d?`<p>${esc(x.d)}</p>`:''}</span><span class="sc">${cap(x)}${x.pg?`<span>стр.<strong>${x.pg}</strong></span>`:''}</span>`:
  `${pic(x)}<span class="tx"><b>${esc(x.t)}</b><small>${esc([x.y,KN[kind(x)],dur(x)].filter(Boolean).join(' · '))}</small>${x.g.length?`<small>${esc(x.g.join(', '))}</small>`:''}${going(x)&&x.k==='s'&&(x.se||x.ep)?`<em>Сезон ${x.se||1}, серия ${x.ep||1}</em>`:x.chk?'<em>Уточнить</em>':x.re&&F.film.tab!=='re'?'<em>Пересматриваю</em>':''}${x.d?`<p>${esc(x.d)}</p>`:''}</span><span class="sc">${cap(x)}<span>IMDb<strong>${imdb(x)}</strong></span></span>`;
 const card=x=>`<button class="c" data-id="${esc(x.id)}">${inner(x)}</button>`;
@@ -339,16 +407,20 @@ const genresOf=L=>uniq(L.flatMap(x=>x.g)).sort(ru);
 
 function go(s,h=true){if(!SEC[s]||hidden().includes(s))s='home';sec=s;if(h&&location.hash.slice(1)!==s)try{history.pushState(null,'','#'+s)}catch{}scrollTo(0,0);draw()}
 addEventListener('popstate',()=>{const h=location.hash.slice(1);if(h!==sec)go(h||'home',false)});
+const ico=s=>`<svg class="i" viewBox="0 0 24 24">${IC[s]}</svg>`;
+const pins=()=>{const a=peek('ui').pins,all=Object.keys(SEC).slice(1);return uniq([...(Array.isArray(a)?a:[]).filter(s=>all.includes(s)),'film','place','weight',...all]).filter(s=>!hidden().includes(s)).slice(0,3)};
+function navSet(){const all=Object.keys(SEC).filter(s=>!hidden().includes(s));if(all.length<=5||innerWidth>=900)return {main:all,rest:[]};const main=['home',...pins()];return {main,rest:all.filter(s=>!main.includes(s))}}
+function more(){show('Разделы',`<div class="mg">${navSet().rest.map(s=>`<button data-go="${s}" ${s===sec?'aria-current="page"':''}>${ico(s)}${HEAD[s]}</button>`).join('')}</div><p class="dim">Какие разделы закрепить внизу, выбираешь в настройках.</p>`,'more')}
 function draw(){
   dot();document.body.classList.toggle('ro',VIEW);$('#h').textContent=HEAD[sec];
-  $('#nav').innerHTML=Object.keys(SEC).filter(s=>!hidden().includes(s)).map(s=>`<button data-go="${s}" ${s===sec?'aria-current="page"':''}><svg class="i" viewBox="0 0 24 24">${IC[s]}</svg>${SEC[s]}</button>`).join('');
-  const L=sec==='film'||(sec==='book'&&sub==='books'), q=$('#q');
-  $('#bar').hidden=!(L||(sec==='book'&&sub==='quotes'));q.placeholder=sec==='book'?(sub==='quotes'?'Найти цитату':'Название или автор'):'Найти в своём списке';
+  const N=navSet();$('#nav').innerHTML=N.main.map(s=>`<button data-go="${s}" ${s===sec?'aria-current="page"':''}>${ico(s)}${SEC[s]}</button>`).join('')+(N.rest.length?`<button data-a="more" ${N.rest.includes(sec)?'aria-current="page"':''}>${ico('more')}Ещё</button>`:'');
+  const L=sec==='film'||sec==='place'||(sec==='book'&&sub==='books'), q=$('#q');
+  $('#bar').hidden=!(L||(sec==='book'&&sub==='quotes'));q.placeholder=sec==='book'?(sub==='quotes'?'Найти цитату':'Название или автор'):sec==='place'?'Место, блюдо или адрес':'Найти в своём списке';
   const v=sec==='book'&&sub==='quotes'?qq:F[sec]?.q??'';if(q.value!==v&&document.activeElement!==q)q.value=v;
   $('#tabs').innerHTML=L?tabs():'';
-  $('#fab').hidden=VIEW||sec==='home'||(sec==='weight'&&locked());$('#fab').textContent=sec==='car'?'Записать':sec==='weight'?'Взвесился':sec==='gym'?'Тренировка':'Добавить';
+  $('#fab').hidden=VIEW||sec==='home'||(sec==='weight'&&locked());$('#fab').textContent=sec==='car'?'Записать':sec==='weight'?'Взвесился':sec==='gym'?'Тренировка':sec==='place'?'Поход':'Добавить';
   $('#sub').textContent='';view.innerHTML='';
-  ({home:vHome,film:vList,book:sub==='quotes'?vQuotes:vList,gym:vGym,weight:vWeight,car:vCar})[sec]();banner();
+  ({home:vHome,film:vList,book:sub==='quotes'?vQuotes:vList,place:vPlace,mot:vMot,gym:vGym,weight:vWeight,car:vCar})[sec]();banner();
 }
 const tabs=()=>Object.entries(C[sec].tabs).map(([k,v])=>`<button data-tab="${k}" aria-pressed="${!F[sec].q&&F[sec].tab===k}" aria-selected="${!F[sec].q&&F[sec].tab===k}">${v}<span>${R[C[sec].c].filter(x=>inTab(x,k)).length}</span></button>`).join('');
 function vList(){
@@ -387,11 +459,14 @@ function vHome(){
   if(on.length)h+=`<h2 style="font-size:19px;margin:18px 0 0">Сейчас в процессе</h2><div id="grid">${on.map(card).join('')}</div>`;
   h+='<div class="cols">';
   if(!H.includes('film')){const w=R.films.filter(x=>x.st==='w').length;h+=`<div class="p"><h2>Кино</h2><p>${R.films.length?`${R.films.filter(x=>x.st==='s').length} видел, ${w} в планах`:'Список пока пустой. Перенести свой можно в настройках.'}</p>${w?'<div style="margin-top:12px"><button class="btn pri" data-a="random">Что глянуть?</button></div>':''}</div>`}
+  if(!H.includes('place')){const l=visits()[0],p=l&&R.places.find(z=>z.id===l.pl);h+=`<div class="p"><h2>Рестики</h2><p>${p?`${esc(p.t)}, ${ago(l.date)}`:R.places.length?pl(R.places.length,'место','места','мест')+' в списке':'Пока пусто'}</p>${R.places.length?'<div style="margin-top:12px"><button class="btn pri" data-a="where">Куда пойти?</button></div>':''}</div>`}
+  if(!H.includes('mot')){const pn=mrec('plan')[0];h+=`<div class="p"><h2>Мотивация</h2><p>${pn?`Если ${esc(pn.i)}, то ${esc(pn.t)}.`:esc(actOf()[0])}</p><div class="row" style="margin-top:12px"><button class="btn pri" data-go="mot">Заряд дня</button><button class="btn" data-a="mnope">Не хочу</button></div></div>`}
   if(!H.includes('gym')){const n=R.gym.filter(x=>x.date>=mon(td)).length,l=lastGym();h+=`<button class="p" data-go="gym"><h2>Тренировки</h2><p>На этой неделе: ${n}</p><p class="dim">${l?`Последняя: ${esc(l.tp.toLowerCase())}, ${ago(l.date)}`:'Запиши первую'}</p></button>`}
   if(!H.includes('weight'))h+=`<button class="p" data-go="weight"><h2>Вес</h2><p class="dim">${R.weight.some(x=>x.id===td)?'Сегодня уже записан':'Сегодня ещё не записан'}</p></button>`;
   if(!H.includes('car')&&R.car.length){const d=dues()[0];h+=`<button class="p" data-go="car"><h2>Машина</h2>${d?`<p>${esc(d.t.n)}: ${esc(d.txt)}</p>${pbar(d)}`:'<p class="dim">Сроки не заданы</p>'}</button>`}
   h+='</div>';
-  if(!H.includes('book')&&R.quotes.length){const q=R.quotes[Math.abs(days('2024-01-01',td)*7)%R.quotes.length];h+=`<h2 style="font-size:19px;margin:22px 0 10px">Цитата дня</h2>${quote(q)}`}
+  if(!H.includes('book')&&R.quotes.length){const N=R.quotes.length,gcd=(a,b)=>b?gcd(b,a%b):a;let k=7;while(gcd(k,N)>1)k++;const q=R.quotes[Math.abs(days('2024-01-01',td)*k)%N]; // шаг взаимно прост с числом цитат, поэтому по кругу проходят все
+h+=`<h2 style="font-size:19px;margin:22px 0 10px">Цитата дня</h2>${quote(q)}`}
   view.innerHTML=h;
 }
 const ago=d=>{const n=days(d,today());return n<=0?'сегодня':n===1?'вчера':pl(n,'день','дня','дней')+' назад'};
@@ -414,7 +489,7 @@ const val=id=>($('#'+id)?.value||'').trim();
 
 /* ---------- карточка фильма и книги ---------- */
 function detail(id,keep){
-  const x=find(id);if(!x)return;const y=dlg.scrollTop,bk=secOf(x)==='book',c=C[bk?'book':'film'];
+  const x=find(id);if(!x)return;if(secOf(x)==='place'){placeCard(id,keep);return}const y=dlg.scrollTop,bk=secOf(x)==='book',c=C[bk?'book':'film'];
   const lk=bk?R.films.find(z=>z.id===x.lk):R.books.find(z=>z.lk===x.id), Q=bk?R.quotes.filter(q=>q.b===x.id).reverse():[];
   show(x.t,`<div class="top">${pic(x,'w342')}<div>${bk?`<p>${esc(x.a||'')}</p><p class="dim">${esc([x.y,x.pg?x.pg+' стр.':'',x.fmt].filter(Boolean).join(' · '))}</p>${x.ser?`<p class="dim">Серия: ${esc(x.ser)}${x.num?', книга '+x.num:''}</p>`:''}<p>${esc(x.g.join(', '))}</p>`:`<p class="dim">${esc([x.o&&norm(x.o)!==norm(x.t)?x.o:'',x.y,KN[kind(x)],dur(x)].filter(Boolean).join(' · '))}</p><p>${esc(x.g.join(', '))}</p>
    <p>IMDb <b>${imdb(x)}</b>${x.r!=null?` · моя <b>${x.r}</b>`:''}</p>${x.dir?`<p class="dim">${x.k==='s'?'Создатель':'Режиссёр'}: ${esc(x.dir)}</p>`:''}`}</div></div>
@@ -429,7 +504,7 @@ function detail(id,keep){
    ${bk?`<h3>Цитаты</h3>${Q.map(quote).join('<div style="height:8px"></div>')}<div style="margin-top:10px"><button class="btn" data-a="addq">Добавить цитату</button></div>`:''}
    ${lk?`<h3>${bk?'Экранизация':'Книга'}</h3><button class="ln" data-id="${esc(lk.id)}"><span>${esc(lk.t)}</span><span>${lk.r!=null?'оценка '+lk.r:c.tabs[lk.st]||''}</span></button>${lk.r!=null&&x.r!=null?`<p class="dim">${(b=>b===0?'Ничья: книга и экран на одном уровне.':b>0?`Книга лучше на ${pl(b,'балл','балла','баллов')}.`:`Экранизация лучше на ${pl(-b,'балл','балла','баллов')}.`)(bk?x.r-lk.r:lk.r-x.r)}</p>`:''}`:''}
    <h3>Ещё</h3><div class="row">${bk?`<button class="btn" data-a="link">${lk?'Сменить экранизацию':'Связать с фильмом'}</button>`:`${x.iid?`<a class="btn" style="display:grid;place-items:center" target="_blank" rel="noopener" href="https://www.imdb.com/title/${esc(x.iid)}/">IMDb</a>`:''}<a class="btn" style="display:grid;place-items:center" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent((x.o||x.t)+' '+(x.y||'')+' трейлер')}">Трейлер</a><button class="btn" data-a="match">Не тот фильм</button>`}
-   <button class="btn" data-a="edit">Изменить</button><button class="btn red" data-a="del">Удалить</button></div>`,'detail');
+   <button class="btn" data-a="edit">Изменить</button><button class="btn red" data-a="del">Удалить</button></div>${hist(id)}`,'detail');
   open=id;if(keep)dlg.scrollTop=y;
 }
 body.addEventListener('input',e=>{const x=open&&mode0==='detail'&&find(open),v=e.target.value;if(!x)return;
@@ -506,9 +581,9 @@ function vQuotes(){
   view.innerHTML=sw()+`<div class="filters"><button class="chip" data-fav aria-pressed="${qfav}">Избранные</button></div><div class="cols">${L.map(quote).join('')||`<p class="empty">${R.quotes.length?'Ничего не нашлось.':'Запиши первую цитату. Её можно привязать к книге.'}</p>`}</div>`}
 function qForm(id,bid){const x=R.quotes.find(q=>q.id===id);mode=id||null;const B=[...R.books].sort((a,b)=>ru(a.t,b.t));
   show(x?'Цитата':'Новая цитата',`${area('Текст','q-q',x?.q)}<label class="f">Книга<select id="q-b"><option value="">Без книги</option>${B.map(b=>`<option value="${esc(b.id)}" ${(x?.b||bid)===b.id?'selected':''}>${esc(b.t)}</option>`).join('')}</select></label>
-   <div class="two">${fld('Страница','q-pg',x?.pg,'inputmode="numeric"')}${fld('Автор, если без книги','q-by',x?.by)}</div><label class="ck" style="margin-top:12px"><input type="checkbox" id="q-fav" ${x?.fav?'checked':''}>Избранная</label>
+   <div class="two">${fld('Страница','q-pg',x?.pg,'inputmode="numeric"')}${fld('Автор, если без книги','q-by',x?.by)}</div><label class="ck" style="margin-top:12px"><input type="checkbox" id="q-fav" ${x?.fav?'checked':''}>Избранная</label><label class="ck"><input type="checkbox" id="q-mo" ${x?.mo?'checked':''}>Мотивирует</label>
    <div class="row" style="margin-top:14px"><button class="btn pri" data-a="qsave">Сохранить</button>${x?'<button class="btn" data-a="qcopy">Скопировать</button><button class="btn red" data-a="qdel">Удалить</button>':''}</div>`,'form')}
-function qsave(){const q=val('q-q');if(!q){toast('Впиши текст');return}const f={q,b:val('q-b'),pg:val('q-pg'),by:val('q-by'),fav:$('#q-fav').checked?1:0},x=R.quotes.find(z=>z.id===mode);
+function qsave(){const q=val('q-q');if(!q){toast('Впиши текст');return}const f={q,b:val('q-b'),pg:val('q-pg'),by:val('q-by'),fav:$('#q-fav').checked?1:0,mo:$('#q-mo').checked?1:0},x=R.quotes.find(z=>z.id===mode);
   dlg.close();if(x){Object.assign(x,f);save(true);draw();toast('Сохранил')}else add('quotes',{id:nid('q'),...f},'Записал цитату')}
 
 /* ---------- графики ---------- */
@@ -542,7 +617,7 @@ function vWeight(){
   view.innerHTML=`<div class="cols"><div class="p">${last?`<p class="big2">${String(last.w).replace('.',',')} кг</p><p class="dim">${fd(last.id)}</p>`:'<p>Нажми «Взвесился» и впиши первое число.</p>'}<div class="nums" style="margin-top:12px"><div style="background:var(--glass)"><span class="big">${now?f1(now):'—'}</span>среднее за 7 дней</div><div style="background:var(--glass)"><span class="big">${df(now,d7)}</span>к прошлой неделе</div><div style="background:var(--glass)"><span class="big">${df(now,d30)}</span>за месяц</div></div></div>
    <div class="p"><div class="wn"><button class="btn" data-wo="-1" aria-label="Прошлая неделя">‹</button><span>${fd(m0).slice(0,5)} – ${fd(wk[6]).slice(0,5)}</span><button class="btn" data-wo="1" aria-label="Следующая неделя" ${wOff>=0?'disabled style="opacity:.35"':''}>›</button></div><div class="wk">${wk.map((d,i)=>`<button data-w="${d}" class="${d===today()?'now':''}" ${d>today()?'disabled':''}>${WD[i]}<b>${map[d]?String(map[d]).replace('.',','):d>today()?'':'+'}</b></button>`).join('')}</div><p class="dim" style="margin-top:10px">${av.length?`В среднем за неделю ${f1(mean(av))} кг`:'На этой неделе записей нет'}</p>${wk.filter(d=>notes[d]).map(d=>`<p class="dim">${WD[(D(d).getDay()+6)%7]}: ${esc(notes[d])}</p>`).join('')}</div>
    <div class="p"><h2>Цели</h2>${last&&G.length?G.map(g=>{const left=last.w-g.s,f=left<=0?1:hi>g.s?(hi-last.w)/(hi-g.s):0;return `<div class="sum"><span>${esc(g.n)}, ${kg(g.s)}</span><span>${left<=0?'есть':'ещё '+kg(left)}</span></div><div class="pb"><i style="width:${Math.max(2,Math.min(100,f*100))}%"></i></div>`}).join('')+'<p class="dim">Полоска: путь от самого большого веса за последний год.</p>':'<p class="dim">Целей пока нет.</p>'}<div style="margin-top:12px"><button class="btn" data-a="wgoals">Изменить цели</button></div></div>
-   <div class="p" style="grid-column:1/-1"><h2>График</h2><div class="row">${Object.entries({30:'Месяц',90:'3 месяца',365:'Год',all:'Всё'}).map(([k,v])=>`<button class="chip" data-wr="${k}" aria-pressed="${wR===k}">${v}</button>`).join('')}</div>${pts.length?'<svg class="ch" id="wch" role="img" aria-label="График веса"></svg><p class="dim">Линия: среднее за 7 дней. Точки: отдельные взвешивания.'+(pts.some((p,i)=>i&&days(pts[i-1].x,p.x)>12)?' Пунктир: перерыв в записях.':'')+(pts.some(p=>p.e)?' Часть дат восстановлена на глаз.':'')+'</p>':'<p class="dim" style="margin-top:12px">За этот период записей нет.</p>'}</div>
+   <div class="p" style="grid-column:1/-1"><h2>График</h2><div class="row">${Object.entries({14:'2 недели',30:'Месяц',90:'3 месяца',365:'Год',all:'Всё'}).map(([k,v])=>`<button class="chip" data-wr="${k}" aria-pressed="${wR===k}">${v}</button>`).join('')}</div>${pts.length?'<svg class="ch" id="wch" role="img" aria-label="График веса"></svg><p class="dim">Линия: среднее за 7 дней. Точки: отдельные взвешивания.'+(pts.some((p,i)=>i&&days(pts[i-1].x,p.x)>12)?' Пунктир: перерыв в записях.':'')+(pts.some(p=>p.e)?' Часть дат восстановлена на глаз.':'')+'</p>':'<p class="dim" style="margin-top:12px">За этот период записей нет.</p>'}</div>
    ${mn?`<div class="p" style="grid-column:1/-1"><h2>За всё время</h2><div class="ln"><span>Самый маленький<br><span class="dim">${ds(mn)}</span></span><span>${kg(mn.w)}</span></div><div class="ln"><span>Самый большой<br><span class="dim">${ds(mx)}</span></span><span>${kg(mx.w)}</span></div>${Object.keys(ys).length>1?Object.entries(ys).reverse().map(([y,a])=>`<div class="ln"><span>${y}<br><span class="dim">от ${kg(Math.min(...a))} до ${kg(Math.max(...a))}</span></span><span>в среднем ${f1(mean(a))}</span></div>`).join(''):''}</div>`:''}</div>`;
   if(pts.length)chart($('#wch'),pts,{avg:true,unit:'кг',goals:G,fit:wR==='all'})}
 function wGoals(){const G=goals();while(G.length<3)G.push({n:'',s:''});show('Цели',`${G.map((g,i)=>`<div class="two">${fld('Название','wg-n'+i,g.n)}${fld('Килограммы','wg-s'+i,String(g.s).replace('.',','),'inputmode="decimal"')}</div>`).join('')}<p class="dim">Пустые строки не сохраняются.</p><button class="btn pri" data-a="wgsave" data-n="${G.length}">Сохранить</button>`,'form')}
@@ -553,12 +628,28 @@ async function pinGo(){const a=val('p-1'),p=pin();if(p.h){if(await pinHash(a,p.s
   if(!/^\d{4,}$/.test(a)){toast('Нужно от 4 цифр');return}if(a!==val('p-2')){toast('Коды не совпали');return}const c=conf('pin');c.s=nid('');c.h=await pinHash(a,c.s);save(true);unlocked=true;draw();toast('Код сохранён')}
 
 /* ---------- тренировки ---------- */
-const TP=['Силовая','Бег','Ходьба','Велосипед','Плавание','Футбол','Растяжка','Другое'];
+const TP=['Силовая','Зарядка','Растяжка','Кардио','Другое'], TK=[['Силовая','#c98500'],['Зарядка','#3987e5'],['Растяжка','#199e70'],['Кардио','#e46fa8'],['Другое','#9fb3a6']];
+const tk=t=>TK.some(k=>k[0]===t)?t:/бег|ходьб|вел|плав|футбол|прогул/i.test(t)?'Кардио':'Другое';
+const MS=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'], hm=m=>{m=Math.round(m);const h=Math.floor(m/60);return h?`${h} ч${m%60?` ${m%60} мин`:''}`:`${m} мин`};
 const gyms=()=>[...R.gym].sort((a,b)=>b.date.localeCompare(a.date)||(b.at||0)-(a.at||0)), lastGym=()=>gyms()[0];
 const sets=s=>s.map(([w,r])=>w?`${String(w).replace('.',',')}×${r}`:r).join(', ');
 const pSets=s=>s.split(/[,;]\s+|;|\n/).map(z=>z.trim()).filter(Boolean).map(z=>{const m=/^(\d+(?:[.,]\d+)?)\s*(?:[xх×*]\s*(\d+))?$/i.exec(z);return m?(m[2]?[num(m[1]),+m[2]]:[0,Math.round(num(m[1]))]):null});
 const gLine=x=>[x.min?x.min+' мин':'',x.km?String(x.km).replace('.',',')+' км':'',x.ex.length?pl(x.ex.length,'упражнение','упражнения','упражнений'):''].filter(Boolean).join(', ');
-let gOff=0,gEx='';
+let gOff=0,gEx='',gP='w',gN=0,gB='';
+const GP={w:{n:'Недели',one:['неделя','недели','недель'],per:'в неделю',k:d=>mon(d),add:(k,n)=>addD(k,n*7),l:k=>fd(k).slice(0,5),t:k=>fd(k).slice(0,5)+' – '+fd(addD(k,6)).slice(0,5)},
+  m:{n:'Месяцы',per:'в месяц',k:d=>d.slice(0,7),add:(k,n)=>{const [y,m]=k.split('-').map(Number);return iso(new Date(y,m-1+n,1)).slice(0,7)},l:k=>MS[+k.slice(5)-1],t:k=>MS[+k.slice(5)-1]+' '+k.slice(0,4)},
+  y:{n:'Годы',per:'в год',k:d=>d.slice(0,4),add:(k,n)=>String(+k+n),l:k=>k,t:k=>k}};
+function gStat(){const P=GP[gP],now=P.k(today()),L=R.gym.filter(x=>x.date<=today()),first=P.k(L.reduce((p,x)=>x.date<p?x.date:p,today())),n=gP==='y'?Math.min(10,Math.max(1,+now-+first+1)):12,end=P.add(now,gN*n),K=Array.from({length:n},(_,i)=>P.add(end,i-n+1)),m={};
+  K.forEach(k=>m[k]={k,c:{},t:{},n:0,min:0,no:0});L.forEach(x=>{const r=m[P.k(x.date)];if(!r)return;const t=tk(x.tp);r.n++;r.c[t]=(r.c[t]||0)+1;if(x.min){r.min+=x.min;r.t[t]=(r.t[t]||0)+x.min}else r.no++});
+  return {P,now,first,K,A:K.map(k=>m[k]),more:first<K[0]}}
+function gBars(S,f){const v=x=>f==='c'?x.n:x.min,top=Math.max(1,...S.A.map(v)),h=100;return `<div class="gb ${S.K.length<5?'few':''}">${S.A.map((x,i)=>{const off=x.k<S.first,s=v(x),lab=off?'':f==='c'?s:!s?'0':top<60?s:String(+(s/60).toFixed(s<600?1:0)).replace('.',',');return `<button data-gb="${x.k}" aria-pressed="${x.k===gB}" aria-label="${S.P.t(x.k)}: ${f==='c'?pl(s,'тренировка','тренировки','тренировок'):hm(s)}"><span>${lab}</span><i style="height:${Math.max(s?6:0,s/top*h)}px">${TK.filter(k=>x[f][k[0]]).map(k=>`<u style="flex:${x[f][k[0]]};background:${k[1]}"></u>`).join('')}</i><em>${S.K.length>6&&gP==='w'&&(S.K.length-1-i)%3?'':S.P.l(x.k)}</em></button>`}).join('')}</div>`}
+function gChart(){const S=gStat(),{P,A,K}=S;if(!K.includes(gB))gB=K.at(-1);const x=A.find(z=>z.k===gB),past=A.filter(z=>(gP==='y'?z.k>S.first:z.k>=S.first)&&z.k<S.now),used=TK.filter(k=>A.some(z=>z.c[k[0]])),noM=A.reduce((p,z)=>p+z.no,0),f=v=>String(+v.toFixed(1)).replace('.',',');
+  return `<div class="p" style="grid-column:1/-1" id="gst"><h2>График</h2><div class="row">${Object.entries(GP).map(([k,v])=>`<button class="chip" data-gp="${k}" aria-pressed="${gP===k}">${v.n}</button>`).join('')}</div>
+   ${gP==='y'?'':`<div class="wn" style="margin-top:10px"><button class="btn" data-gn="-1" aria-label="Раньше" ${S.more?'':'disabled style="opacity:.35"'}>‹</button><span>${P.t(K[0]).split(' – ')[0]} – ${P.t(K.at(-1)).split(' – ').at(-1)}</span><button class="btn" data-gn="1" aria-label="Позже" ${gN>=0?'disabled style="opacity:.35"':''}>›</button></div>`}
+   <h3>Сколько раз</h3>${gBars(S,'c')}<h3>Сколько ${Math.max(...A.map(z=>z.min))<60?'минут':'часов'}</h3>${gBars(S,'t')}
+   ${used.length?`<div class="key">${used.map(k=>`<span style="--k:${k[1]}">${k[0]}</span>`).join('')}</div>`:''}
+   <div class="gd"><b>${P.t(x.k)}${x.k===S.now?', ещё идёт':''}</b><p>${x.n?`${pl(x.n,'тренировка','тренировки','тренировок')}, ${x.min?hm(x.min):'время не записано'}`:'Тренировок не было'}</p>${TK.filter(k=>x.c[k[0]]).map(k=>`<div class="ln"><span class="kk" style="--k:${k[1]}">${k[0]}</span><span>${pl(x.c[k[0]],'раз','раза','раз')}${x.t[k[0]]?', '+hm(x.t[k[0]]):''}</span></div>`).join('')}</div>
+   <p class="dim">${past.length?`В среднем ${f(mean(past.map(z=>z.n)))} ${P.per}, ${hm(mean(past.map(z=>z.min)))}. ${{w:'Текущая неделя',m:'Текущий месяц',y:'Текущий год'}[gP]} в среднее не входит. `:''}Нажми на столбик, чтобы увидеть подробности.${noM?` Без минут записано: ${noM}, во времени их нет.`:''}</p></div>`}
 function vGym(){
   const L=gyms(),m0=addD(mon(today()),gOff*7),wk=WD.map((_,i)=>addD(m0,i)),n=L.filter(x=>x.date>=m0&&x.date<=wk[6]).length;let streak=0,w=mon(today());const has=m=>L.some(x=>x.date>=m&&x.date<=addD(m,6));if(!has(w))w=addD(w,-7);while(has(w)){streak++;w=addD(w,-7)}
   const names={};L.forEach(x=>x.ex.forEach(e=>{names[e.n]=(names[e.n]||0)+1}));const N=Object.keys(names).sort((a,b)=>names[b]-names[a]);if(!names[gEx])gEx=N[0]||'';
@@ -566,6 +657,7 @@ function vGym(){
   const pts=gEx?L.filter(x=>x.ex.some(e=>e.n===gEx&&e.s.length)).map(x=>{const s=x.ex.filter(e=>e.n===gEx).flatMap(e=>e.s),k=s.some(z=>z[0]);return {x:x.date,y:Math.max(...s.map(z=>k?z[0]:z[1])),k}}).reverse():[],kg=pts.some(p=>p.k);
   view.innerHTML=`<div class="cols"><div class="p"><div class="wn"><button class="btn" data-go2="-1" aria-label="Прошлая неделя">‹</button><span>${gOff?fd(m0).slice(0,5)+' – '+fd(wk[6]).slice(0,5):'Эта неделя'}: ${n}</span><button class="btn" data-go2="1" aria-label="Следующая неделя" ${gOff>=0?'disabled style="opacity:.35"':''}>›</button></div><div class="wk">${wk.map((d,i)=>{const t=L.filter(x=>x.date===d);return `<button data-gd="${d}" class="${d===today()?'now ':''}${t.length?'on':''}" ${d>today()?'disabled':''}>${WD[i]}<b>${t.length?+d.slice(8):d>today()?'':'+'}</b></button>`}).join('')}</div></div>
    <div class="nums"><div><span class="big">${M.length}</span>за месяц</div><div><span class="big">${streak}</span>${pl(streak,'неделя','недели','недель').replace(/^\d+ /,'')} подряд</div><div><span class="big">${L.filter(x=>x.date.startsWith(today().slice(0,4))).length}</span>за год</div></div>
+   ${L.length?gChart():''}
    ${N.length?`<div class="p" style="grid-column:1/-1"><h2>Прогресс</h2><select id="g-ex" class="chip" aria-label="Упражнение" style="width:100%">${N.map(n=>`<option ${n===gEx?'selected':''}>${esc(n)}</option>`).join('')}</select>${pts.length?`<svg class="ch" id="gch" role="img" aria-label="Прогресс"></svg><p class="dim">${kg?'Лучший рабочий вес за тренировку, кг':'Больше всего повторов за подход'}</p>`:''}</div>`:''}</div>
    <h2 style="font-size:19px;margin:22px 0 6px">История</h2>${L.slice(0,60).map(x=>`<button class="ln" data-g="${esc(x.id)}"><span><b>${esc(x.tp)}</b><br><span class="dim">${esc(gLine(x)||x.my||'')}</span></span><span>${fd(x.date)}</span></button>`).join('')||'<p class="empty">Нажми «Тренировка», чтобы записать первую.</p>'}`;
   if(pts.length)chart($('#gch'),pts,{unit:kg?'кг':'повт.',pad:2})}
@@ -597,9 +689,9 @@ function vCar(){
   const T=types(),r=rate(),y=today().slice(0,4),c=R.car.filter(x=>x.kind==='rec'&&x.c&&(x.date||'').startsWith(y)).reduce((p,x)=>p+x.c,0),m=peek('car');$('#sub').textContent=m.name||'Обслуживание, шины и сроки';
   view.innerHTML=`<div class="cols"><div class="p"><p class="big2">${nf(kmNow())} км</p><p class="dim">${r?`В среднем ${nf(Math.round(r.v*30/50)*50)} км в месяц`:'Пробег'}${c?`, в этом году потрачено ${nf(c)} ₴`:''}</p><div style="margin-top:12px"><button class="btn" data-a="km">Обновить пробег</button></div></div>
    ${tyres().length?`<div class="p"><h2>Шины</h2>${tyres().map(s=>`<button class="ln" data-tyre="${esc(s.id)}"><span><b>${esc(s.n)}</b>${onNow(s)?' <span style="color:var(--beer)">стоят сейчас</span>':''}</span><span>${nf(tyreKm(s))} км</span></button>`).join('')}<div class="row" style="margin-top:12px"><button class="btn" data-a="swap">Переобулся</button></div></div>`:''}</div>
-   <h2 style="font-size:19px;margin:22px 0 0">Обслуживание</h2><div class="cols">${T.map(t=>{const l=recs(t.id)[0],d=due(t);return `<button class="p" data-type="${esc(t.id)}"><h2>${esc(t.n)}</h2>${l?`<p>${esc([fd(l.date),l.km?nf(l.km)+' км':''].filter(Boolean).join(', '))}</p>`:t.until?'':'<p class="dim">Записей нет</p>'}${d?pbar(d)+`<p class="dim">${d.txt[0].toUpperCase()+d.txt.slice(1)}</p>`:'<p class="dim">Срок не задан</p>'}</button>`}).join('')||'<p class="empty">Пока пусто. Загрузи файл с машиной в настройках или нажми «Записать».</p>'}</div>
+   <h2 style="font-size:19px;margin:22px 0 0">Обслуживание</h2><div class="cols">${T.map(t=>{const l=recs(t.id)[0],d=due(t);return `<button class="p" data-type="${esc(t.id)}"><h2>${esc(t.n)}</h2>${l?`<p>${fd(l.date)}</p>${l.km?`<p>${nf(l.km)} км</p>`:''}`:t.until?'':'<p class="dim">Записей нет</p>'}${d?pbar(d)+`<p class="dim">${d.txt[0].toUpperCase()+d.txt.slice(1)}</p>`:'<p class="dim">Срок не задан</p>'}</button>`}).join('')||'<p class="empty">Пока пусто. Загрузи файл с машиной в настройках или нажми «Записать».</p>'}</div>
    <div class="row" style="margin-top:14px"><button class="btn" data-a="tnew">Новый пункт</button><button class="btn" data-a="snew">Новый комплект шин</button></div>`}
-function carType(id){const t=R.car.find(x=>x.id===id);mode=id;const d=due(t);show(t.n,`${d?`<p>${esc(d.txt[0].toUpperCase()+d.txt.slice(1))}</p>${pbar(d)}`:''}<h3>История</h3>${recs(id).map(x=>`<button class="ln" data-rec="${esc(x.id)}"><span>${fd(x.date)}${x.my?`<br><span class="dim">${esc(x.my)}</span>`:''}</span><span>${x.km?nf(x.km)+' км':''}${x.c?`<br>${nf(x.c)} ₴`:''}</span></button>`).join('')||'<p class="dim">Записей нет.</p>'}<div style="margin-top:12px"><button class="btn pri" data-a="recnew">Записать замену</button></div>
+function carType(id){const t=R.car.find(x=>x.id===id);mode=id;const d=due(t);show(t.n,`${d?`<p>${esc(d.txt[0].toUpperCase()+d.txt.slice(1))}</p>${pbar(d)}`:''}<h3>История</h3>${recs(id).map(x=>`<button class="ln" data-rec="${esc(x.id)}"><span>${fd(x.date)}${x.km?`<br>${nf(x.km)} км`:''}${x.my?`<br><span class="dim">${esc(x.my)}</span>`:''}</span><span>${x.c?`${nf(x.c)} ₴`:''}</span></button>`).join('')||'<p class="dim">Записей нет.</p>'}<div style="margin-top:12px"><button class="btn pri" data-a="recnew">Записать замену</button></div>
    <h3>Когда напоминать</h3><div class="two">${fld('Каждые, км','t-ik',t.ik,'inputmode="numeric"')}${fld('Каждые, месяцев','t-im',t.im,'inputmode="numeric"')}</div>${fld('Или до даты (страховка, техосмотр)','t-un',t.until,'type="date"')}${fld('Название','t-n',t.n)}<div class="row" style="margin-top:14px"><button class="btn" data-a="tsave">Сохранить</button><button class="btn red" data-a="tdel">Удалить пункт</button></div>`,'form')}
 function recForm(id,tp){const x=R.car.find(z=>z.id===id);mode=id||null;const T=types();if(!T.length){typeNew();return}show(x?'Запись':'Что сделал',`<label class="f" style="margin-top:0">Пункт<select id="r-t">${T.map(t=>`<option value="${esc(t.id)}" ${(x?.tp||tp)===t.id?'selected':''}>${esc(t.n)}</option>`).join('')}</select></label><div class="two">${fld('Дата','r-d',x?x.date:today(),`type="date" max="${today()}"`)}${fld('Пробег, км','r-km',x?x.km:kmNow()||'','inputmode="numeric"')}</div>${fld('Цена, ₴','r-c',x?.c,'inputmode="decimal"')}${area('Заметка','r-my',x?.my,'Марка, где менял')}<div class="row" style="margin-top:14px"><button class="btn pri" data-a="recsave">Сохранить</button>${x?'<button class="btn red" data-a="recdel">Удалить</button>':''}</div>`,'form')}
 function recsave(){const d=val('r-d'),km=num(val('r-km'));if(!isD(d)){toast('Проверь дату');return}const f={tp:val('r-t'),date:d,km:km??undefined,c:num(val('r-c'))??undefined,my:val('r-my')},x=R.car.find(z=>z.id===mode);dlg.close();if(x){Object.assign(x,f);save(true);draw();toast('Сохранил')}else add('car',{id:nid('c'),kind:'rec',...f},'Записал')}
@@ -609,6 +701,182 @@ function tyre(id){const s=R.car.find(x=>x.id===id);mode=id||null;show(s?.n||'Н�
 function swapForm(){const S=tyres();show('Переобулся',`<label class="f" style="margin-top:0">Поставил<select id="x-s">${S.map(s=>`<option value="${esc(s.id)}" ${!onNow(s)?'selected':''}>${esc(s.n)}</option>`).join('')}</select></label><div class="two">${fld('Дата','x-d',today(),'type="date"')}${fld('Пробег, км','x-km',kmNow()||'','inputmode="numeric"')}</div><div style="margin-top:14px"><button class="btn pri" data-a="swapsave">Сохранить</button></div>`,'form')}
 function swapsave(){const id=val('x-s'),km=num(val('x-km')),s=R.car.find(x=>x.id===id);if(!km||!s){toast('Проверь пробег');return}if(onNow(s)){toast('Этот комплект уже стоит');return}if(tyres().some(t=>t.runs.some(r=>r.b==null&&km<r.a))){toast('Пробег меньше, чем при прошлой переобувке');return}
   tyres().forEach(t=>t.runs.forEach(r=>{if(r.b==null)r.b=km}));s.runs.push({a:km,b:null,da:val('x-d')});const c=conf('car');c.km=Math.max(c.km||0,km);dlg.close();save(true);draw();toast('Записал')}
+
+/* ---------- рестики и кафе ---------- */
+const visits=id=>R.visits.filter(v=>!id||v.pl===id).sort((a,b)=>b.date.localeCompare(a.date)||(b.at||0)-(a.at||0));
+const avgOf=a=>{const r=a.map(v=>v.r).filter(v=>v!=null);return r.length?mean(r):null};
+const r1=v=>String(Math.round(v*10)/10).replace('.',',');
+const capA=v=>v==null?'':`<span class="cap ${capc(v)} ${Number.isInteger(Math.round(v*10)/10)?'':'dec'}">${r1(v)}</span>`;
+const price=n=>'₴'.repeat(n||0), hiGo=x=>/^https:\/\//.test(x.url||'')?x.url:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([x.t,x.addr].filter(Boolean).join(', '));
+const placeInner=x=>{const V=visits(x.id);return `${pic(x)}<span class="tx"><b>${esc(x.t)}</b><small>${esc([x.cats.map(k=>CAT[k]).join(', '),price(x.pr)].filter(Boolean).join(' · '))}</small>${x.addr?`<small>${esc(x.addr)}</small>`:''}${x.no?'<em>Больше ни ногой</em>':''}${V[0]?`<p>${pl(V.length,'поход','похода','походов')}, последний ${ago(V[0].date)}</p>`:x.my?`<p>${esc(x.my)}</p>`:''}</span><span class="sc">${capA(avgOf(V))}</span>`};
+function vPlace(){
+  const f=F.place,q=norm(f.q),A0=new Map(R.places.map(x=>[x.id,visits(x.id)])),sc=x=>avgOf(A0.get(x.id))??-1,ld=x=>A0.get(x.id)[0]?.date||'';
+  const L=R.places.filter(x=>(q?norm([x.t,x.addr,x.my,...A0.get(x.id).flatMap(v=>v.ds.map(d=>d.n))].join(' ')).includes(q):x.st===f.tab)&&(!f.cat||x.cats.includes(f.cat))).sort({new:(a,b)=>ld(b).localeCompare(ld(a))||(b.at||0)-(a.at||0),my:(a,b)=>sc(b)-sc(a),abc:(a,b)=>ru(a.t,b.t)}[f.sort]);
+  $('#sub').textContent=`${pl(R.places.length,'место','места','мест')}, ${pl(R.visits.length,'поход','похода','походов')}`;
+  view.innerHTML=`<div class="acts"><button class="btn" data-a="where">Куда пойти?</button><button class="btn" data-a="tops">Топы</button>${VIEW?'':'<button class="btn" data-a="pnew">Новое место</button>'}</div>
+   <div class="filters">${Object.entries(CAT).map(([k,v])=>`<button class="chip" data-cat="${k}" aria-pressed="${f.cat===k}">${v}</button>`).join('')}<select id="fs" aria-label="Сортировка">${opt(C.place.sort,f.sort)}</select></div>
+   <div id="grid">${L.map(x=>`<button class="c ${x.no?'no':''}" data-id="${esc(x.id)}">${placeInner(x)}</button>`).join('')||`<p class="empty">${f.q||f.cat?'Ничего не нашлось.':f.tab==='s'?'Сходил куда-нибудь? Нажми «Поход» и поставь оценки.':'Добавь места, куда хочешь сходить.'}</p>`}</div>`}
+const dishes=V=>{const m={};V.forEach(v=>v.ds.forEach(d=>{const k=norm(d.n),o=m[k]??={n:d.n,k:d.k,r:[],p:null,c:0};o.c++;if(d.r!=null)o.r.push(d.r);if(o.p==null)o.p=d.p}));return Object.values(m).map(o=>({...o,a:o.r.length?mean(o.r):null})).sort((a,b)=>(b.a??-1)-(a.a??-1))};
+function placeCard(id,keep){
+  const x=find(id),y=dlg.scrollTop,V=visits(id),a=avgOf(V),old=avgOf(V.slice(1)),l=V[0]?.r,tr=l!=null&&old!=null?l-old:0,ds=dishes(V),sum=V.reduce((p,v)=>p+(v.sum||0),0);
+  show(x.t,`<div class="sum" style="align-items:center"><div><p style="margin:0">${esc([x.cats.map(k=>CAT[k]).join(', '),price(x.pr)].filter(Boolean).join(' · '))}</p>${x.addr?`<p class="dim" style="margin:4px 0 0">${esc(x.addr)}</p>`:''}</div>${capA(a)}</div>
+   ${x.no?'<div class="warn">Больше ни ногой.</div>':''}${x.my?`<p>${esc(x.my)}</p>`:''}${Math.abs(tr)>=1?`<p class="dim">В последний раз было ${tr>0?'лучше':'хуже'}, чем обычно, на ${r1(Math.abs(tr))}.</p>`:''}
+   <div class="row" style="margin-top:12px">${VIEW?'':'<button class="btn pri" data-a="vnew">Записать поход</button>'}<a class="btn" style="display:grid;place-items:center" target="_blank" rel="noopener" href="${esc(hiGo(x))}">На карте</a></div>
+   ${ds.length?`<h3>Что брал</h3>${ds.map(d=>`<div class="ln"><span>${esc(d.n)}${d.c>1?`<br><span class="dim">${pl(d.c,'раз','раза','раз')}</span>`:''}</span><span>${d.p?nf(d.p)+' ₴ · ':''}<b style="color:var(--foam)">${d.a!=null?r1(d.a):'—'}</b></span></div>`).join('')}`:''}
+   <h3>Походы</h3>${V.map(v=>`<button class="ln" data-vis="${esc(v.id)}"><span>${fd(v.date)}${v.who||v.my?`<br><span class="dim">${esc([v.who,v.my].filter(Boolean).join('. '))}</span>`:''}</span><span>${v.sum?nf(v.sum)+' ₴ · ':''}<b style="color:var(--foam)">${v.r??'—'}</b></span></button>`).join('')||'<p class="dim">Ещё не был.</p>'}${sum?`<p class="dim">Всего оставил тут ${nf(sum)} ₴.</p>`:''}
+   ${VIEW?'':`<h3>Ещё</h3><div class="row"><button class="btn" data-a="pedit">Изменить</button><button class="btn" data-a="pno">${x.no?'Дать ещё шанс':'Больше ни ногой'}</button><button class="btn red" data-a="pdel">Удалить</button></div>${hist(id)}`}`,'detail');
+  open=id;if(keep)dlg.scrollTop=y}
+const catBoxes=(sel,cl)=>`<div class="row" style="gap:0 18px">${Object.entries(CAT).map(([k,v])=>`<label class="ck"><input type="checkbox" class="${cl}" value="${k}" ${sel.includes(k)?'checked':''}>${v}</label>`).join('')}</div>`;
+const boxes=cl=>[...body.querySelectorAll('.'+cl+':checked')].map(z=>z.value);
+function placeForm(id){const x=id?find(id):null;mode=id||null;show(x?'Изменить место':'Новое место',`<label class="f" style="margin-top:0">Название<input id="pl-t" value="${esc(x?.t)}"></label><h3>Что это</h3>${catBoxes(x?.cats||(F.place.cat?[F.place.cat]:[]),'pl-c')}
+   ${fld('Адрес','pl-a',x?.addr)}${fld('Ссылка на карту','pl-u',x?.url,'type="url" placeholder="Из Google Maps, если есть"')}<div class="two"><label class="f">Ценник<select id="pl-p">${opt({'':'Не знаю',1:'₴ недорого',2:'₴₴ средне',3:'₴₴₴ дорого'},String(x?.pr||''))}</select></label><label class="f">Список<select id="pl-s">${opt({w:'Хочу сходить',s:'Был'},x?.st||'w')}</select></label></div>${area('Заметка','pl-my',x?.my,'Что советуют, когда лучше идти')}
+   <div style="margin-top:16px"><button class="btn pri" data-a="psave">Сохранить</button></div>`,'form')}
+function psave(){const t=val('pl-t');if(!t){toast('Нужно название');return}const u=val('pl-u');if(u&&!/^https:\/\//.test(u)){toast('Ссылка должна начинаться с https://');return}
+  const f={t,cats:boxes('pl-c'),addr:val('pl-a'),url:u,pr:+val('pl-p')||undefined,st:val('pl-s'),my:val('pl-my')},x=mode&&find(mode);
+  if(x)change(x,()=>Object.assign(x,f),'Сохранил');else{const d=R.places.find(z=>norm(z.t)===norm(t)&&norm(z.addr)===norm(f.addr));if(d){toast('Такое место уже есть');detail(d.id);return}add('places',{id:nid('p'),...f},f.st==='w'?'Добавил в «Хочу сходить»':'Добавил место')}
+  detail(x?x.id:R.places.at(-1).id)}
+function pdel(){const x=find(open),V=visits(x.id);R.places=R.places.filter(z=>z!==x);R.visits=R.visits.filter(v=>v.pl!==x.id);save(true);dlg.close();draw();toast('Удалил: '+x.t,()=>{R.places.push(x);R.visits.push(...V);save(true);draw()})}
+let vRate=null;
+const curPlace=()=>find($('#v-p')?.value||'');
+const dishRow=(d={n:'',r:null,p:null})=>{const p=curPlace(),def=d.k||p?.cats[0]||F.place.cat||'rest';return `<div class="dr"><label class="f">Что брал<input class="d-n" list="dl" value="${esc(d.n)}" placeholder="Маргарита"></label><label class="f">Оценка<select class="d-r"><option value="">—</option>${Array.from({length:12},(_,i)=>`<option ${d.r===11-i?'selected':''}>${11-i}</option>`).join('')}</select></label><label class="f">Цена, ₴<input class="d-p" inputmode="decimal" value="${esc(d.p)}"></label><label class="f">Вид<select class="d-k">${opt(DISH,def)}</select></label><p class="dim d-w" style="margin:6px 0 0"></p></div>`};
+function visitForm(id,pid){
+  const v=R.visits.find(z=>z.id===id);mode=id||null;vRate=v?v.r:null;const P=[...R.places].sort((a,b)=>ru(a.t,b.t)),who=uniq(R.visits.map(z=>z.who).filter(Boolean)),sel=v?.pl||pid||'';
+  show(v?'Поход':'Новый поход',`<label class="f" style="margin-top:0">Где<select id="v-p"><option value="">Новое место</option>${P.map(p=>`<option value="${esc(p.id)}" ${p.id===sel?'selected':''}>${esc(p.t+(p.addr?', '+p.addr:''))}</option>`).join('')}</select></label>
+   <div id="v-new" ${sel?'hidden':''}>${fld('Название','v-t')}${catBoxes(F.place.cat?[F.place.cat]:[],'v-c')}</div>
+   <div class="two">${fld('Дата','v-d',v?v.date:today(),`type="date" max="${today()}"`)}${fld('Чек, ₴','v-s',v?.sum,'inputmode="decimal"')}</div>
+   <h3>Как в целом</h3><div class="rate">${Array.from({length:12},(_,i)=>`<button class="cap ${i>9?'hot':''}" data-vr="${i}" aria-pressed="${vRate===i}" aria-label="Оценка ${i}">${i}</button>`).join('')}</div>
+   <h3>Блюда и напитки</h3><datalist id="dl"></datalist><datalist id="wl">${who.map(w=>`<option value="${esc(w)}">`).join('')}</datalist><div id="v-x"></div><div style="margin-top:12px"><button class="btn" data-a="dadd">Ещё блюдо</button></div>
+   ${fld('С кем','v-w',v?.who,'list="wl"')}${area('Заметка','v-my',v?.my,'Обслуживание, музыка, очередь')}<div class="row" style="margin-top:16px"><button class="btn pri" data-a="vsave">Сохранить</button>${v?'<button class="btn red" data-a="vdel">Удалить</button>':''}</div>`,'form');
+  $('#v-x').innerHTML=(v?.ds.length?v.ds:v?[]:[{n:'',r:null,p:null}]).map(dishRow).join('');vPick()}
+function vPick(){const p=curPlace();$('#v-new').hidden=!!p;$('#dl').innerHTML=uniq((p?visits(p.id):R.visits).flatMap(v=>v.ds.map(d=>d.n))).map(n=>`<option value="${esc(n)}">`).join('');if(p?.cats[0])body.querySelectorAll('.dr').forEach(r=>{if(!r.querySelector('.d-n').value)r.querySelector('.d-k').value=p.cats[0]});body.querySelectorAll('.d-n').forEach(dHint)}
+function dHint(i){const p=curPlace(),n=norm(i.value),V=p&&n?visits(p.id).filter(v=>v.id!==mode).flatMap(v=>v.ds.map(d=>({...d,date:v.date}))).find(d=>norm(d.n)===n):null;i.closest('.dr').querySelector('.d-w').textContent=V?`${fd(V.date)} было: ${V.r!=null?'оценка '+V.r:'без оценки'}${V.p?`, ${nf(V.p)} ₴`:''}`:''}
+body.addEventListener('input',e=>{if(e.target.classList.contains('d-n'))dHint(e.target)});
+function vsave(){
+  let p=curPlace();const d=val('v-d');if(!isD(d)||d>today()){toast('Проверь дату');return}if(!p&&!val('v-t')){toast('Впиши название места');return}
+  const ds=[];for(const r of body.querySelectorAll('.dr')){const g=c=>r.querySelector(c).value.trim(),n=g('.d-n');if(!n){if(g('.d-r')||g('.d-p')){toast('Впиши название блюда');return}continue}ds.push({n,r:g('.d-r')===''?null:+g('.d-r'),p:num(g('.d-p')),k:g('.d-k')})}
+  if(!p){const t=val('v-t');p=R.places.find(z=>norm(z.t)===norm(t));if(!p){p={id:nid('p'),t,cats:boxes('v-c'),st:'s',at:Date.now()};R.places.push(p)}}p.st='s';
+  const f={pl:p.id,date:d,sum:num(val('v-s')),r:vRate,ds,who:val('v-w'),my:val('v-my')},v=R.visits.find(z=>z.id===mode),id=p.id;
+  if(v){Object.assign(v,f);save(true);draw();toast('Сохранил')}else add('visits',{id:nid('v'),...f},'Записал поход');F.place.tab='s';draw();detail(id)}
+/* топы и случайный выбор */
+function tops(k){
+  const has=Object.keys(DISH).filter(c=>R.visits.some(v=>v.ds.some(d=>d.k===c&&d.r!=null)));k=typeof k==='string'&&has.includes(k)?k:has[0];
+  const D0=k?R.places.flatMap(p=>dishes(visits(p.id).map(v=>({...v,ds:v.ds.filter(d=>d.k===k)}))).filter(d=>d.a!=null).map(d=>({...d,pl:p}))).sort((a,b)=>b.a-a.a).slice(0,10):[];
+  const P=R.places.map(p=>[p,avgOf(visits(p.id))]).filter(z=>z[1]!=null).sort((a,b)=>b[1]-a[1]),y=today().slice(0,4),Y=R.visits.filter(v=>v.date.startsWith(y));
+  show('Топы',`${has.length?`<div class="row">${has.map(c=>`<button class="chip" data-tc="${c}" aria-pressed="${c===k}">${DISH[c]}</button>`).join('')}</div>${D0.map((d,i)=>`<button class="ln" data-id="${esc(d.pl.id)}"><span>${i+1}. ${esc(d.n)}<br><span class="dim">${esc(d.pl.t)}</span></span><span>${d.p?nf(d.p)+' ₴ · ':''}<b style="color:var(--foam)">${r1(d.a)}</b></span></button>`).join('')}`:'<p class="dim">Поставь оценки блюдам, и тут появятся лучшие.</p>'}
+   ${P.length?`<h3>Лучшие места</h3>${P.slice(0,10).map(([p,a],i)=>`<button class="ln" data-id="${esc(p.id)}"><span>${i+1}. ${esc(p.t)}</span><span><b style="color:var(--foam)">${r1(a)}</b></span></button>`).join('')}`:''}
+   ${Y.length?`<h3>За ${y}</h3><div class="nums"><div><span class="big">${Y.length}</span>${pl(Y.length,'поход','похода','походов').replace(/^\d+ /,'')}</div><div><span class="big">${uniq(Y.map(v=>v.pl)).length}</span>разных мест</div><div><span class="big" style="font-size:20px;line-height:27px">${nf(Y.reduce((p,v)=>p+(v.sum||0),0))}</span>₴ всего</div></div>`:''}`,'tops')}
+let W0={cat:'',pr:0,neu:false};
+function where(){const L=R.places.filter(x=>!x.no&&(!W0.cat||x.cats.includes(W0.cat))&&(!W0.pr||x.pr===W0.pr)&&(W0.neu?x.st==='w':x.st==='w'||(avgOf(visits(x.id))??7)>=7)),x=L[Math.floor(Math.random()*L.length)];
+  show('Куда пойти?',`${x?`<button class="c" data-id="${esc(x.id)}">${placeInner(x)}</button>`:'<p class="dim">Под такие условия мест нет.</p>'}<div style="margin-top:12px"><button class="btn pri" data-a="where" style="width:100%">Другой вариант</button></div><h3>Условия</h3><div class="row">${Object.entries(CAT).map(([k,v])=>`<button class="chip" data-wc="${k}" aria-pressed="${W0.cat===k}">${v}</button>`).join('')}</div><div class="row" style="margin-top:8px">${[1,2,3].map(n=>`<button class="chip" data-wp="${n}" aria-pressed="${W0.pr===n}">${price(n)}</button>`).join('')}<button class="chip" data-wn aria-pressed="${W0.neu}">Где ещё не был</button></div><p class="dim">Места с оценкой ниже 7 и «Больше ни ногой» не предлагаю.</p>`,'where')}
+
+/* ---------- просмотр журнала ---------- */
+const FL={r:'оценка',date:'дата',d0:'начал',my:'заметка',t:'название',o:'оригинальное название',a:'автор',se:'сезон',ep:'серия',cur:'страница',w:'вес',km:'пробег',c:'цена',n:'название',ds:'блюда',sum:'чек',q:'текст',b:'книга',pg:'страница',by:'автор',addr:'адрес',url:'ссылка',who:'с кем',min:'минуты',ex:'упражнения',tp:'вид',ik:'интервал, км',im:'интервал, мес.',until:'срок',lk:'связь с фильмом',ser:'серия',num:'номер',fmt:'формат',runs:'переобувка',cats:'категории',pr:'ценник'};
+function what(e){
+  if(e.op==='imp')return esc(e.n);const n=esc(e.n);if(e.op==='add')return `Добавил: ${n}`;if(e.op==='del')return `Удалил: ${n}`;
+  const T=C[{films:'film',books:'book',places:'place'}[e.c]]?.tabs||{},A0=e.a||{},B0=e.b||{},o=[],s=(k,v)=>v==null||v===''?'нет':['date','d0','until'].includes(k)?fd(v):cut(typeof v==='number'?String(v).replace('.',','):v,40);
+  if('st'in A0)o.push(`«${T[B0.st]||B0.st||''}» → «${T[A0.st]||A0.st||''}»`);if('re'in A0)o.push(A0.re?`в «${T.re}»`:`убрал из «${T.re}»`);if('fav'in A0)o.push(A0.fav?'в избранное':'убрал из избранного');if('no'in A0)o.push(A0.no?'больше ни ногой':'дал ещё шанс');
+  for(const k in A0){if(['st','re','fav','no','e','kind','ord','pl','k'].includes(k)||(k==='date'&&'st'in A0))continue;const v=A0[k],w=B0[k];o.push(typeof v==='object'&&v||typeof w==='object'&&w||['my','q','url','b','lk','tp'].includes(k)?FL[k]||'карточка':`${FL[k]||k} ${s(k,w)} → ${s(k,v)}`)}
+  return `${n}: ${esc(uniq(o).join(', ')||'изменил карточку')}`}
+const entries=()=>[...Object.values(db.log),...(unlocked?Object.values(db.plog):[])].filter(e=>!e.del&&e.op&&+e.ts).sort((a,b)=>b.ts-a.ts);
+const news=()=>{const t=+ls.get(NS+'seen')||0,d=devName();return entries().filter(e=>e.ts>t&&e.dev!==d).length};
+const when=t=>new Date(t).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const row=e=>`<div class="lg"><div>${what(e)}<br><span class="dim">${when(e.ts)}, ${esc(e.dev||'')}</span></div>${e.op==='imp'?'':`<button class="btn" data-rev="${esc(e.id)}" data-f="${e.c==='weight'?'plog':'log'}">${e.op==='add'?'Отменить':'Вернуть'}</button>`}</div>`;
+let jN=60;
+function journal(n=60){const kd=mode0==='log'?val('j-d'):'',kc=mode0==='log'?val('j-c'):'';jN=n||60;const E0=entries(),L=E0.filter(e=>(!kd||e.dev===kd)&&(!kc||e.c===kc)),dv=uniq(E0.map(e=>e.dev).filter(Boolean));
+  show('Журнал изменений',`<div class="two"><label class="f" style="margin-top:0">Устройство<select id="j-d">${opt({'':'Все',...Object.fromEntries(dv.map(d=>[d,d]))},kd)}</select></label><label class="f" style="margin-top:0">Раздел<select id="j-c">${opt({'':'Все',...LOGGED},kc)}</select></label></div>${L.slice(0,jN).map(row).join('')||'<p class="dim">Тут пусто. Новые правки появятся сами.</p>'}${L.length>jN?`<div style="margin-top:12px"><button class="btn" data-lm="${jN+100}">Показать ещё</button></div>`:''}<p class="dim">Хранятся последние 500 изменений.${unlocked?'':' Правки веса видны, только когда раздел «Вес» открыт кодом.'}</p>`,'log');
+  ls.set(NS+'seen',String(Date.now()))}
+const hist=id=>{const L=VIEW?[]:entries().filter(e=>e.i===id||(e.c==='visits'&&(db.visits[e.i]?.pl===id||e.b?.pl===id))).slice(0,15);return L.length?`<details class="h"><summary>История изменений: ${L.length}</summary>${L.map(row).join('')}</details>`:''};
+function revert(id,f){
+  const e=db[f==='plog'?'plog':'log'][id];if(!e||!LOGGED[e.c])return;const L=R[e.c],i=L.findIndex(x=>x.id===e.i),x=L[i],was=mode0,op=open;
+  if(e.op==='add'){if(!x){toast('Этого уже нет');return}if(e.c==='places')R.visits=R.visits.filter(v=>v.pl!==x.id);L.splice(L.indexOf(x),1)}
+  else if(e.op==='del'){if(x){toast('Уже на месте');return}const n={...structuredClone(e.bi||{}),...structuredClone(e.b||{}),id:e.i};if(!tidy(e.c,n)){toast('Не получилось вернуть');return}L.push(n)}
+  else{if(!x){toast('Карточка удалена. Сначала верни её.');return}for(const k in e.a){if(e.b[k]==null)delete x[k];else x[k]=structuredClone(e.b[k])}tidy(e.c,x)}
+  save(true);join();draw();if(was==='log')journal(jN);else if(op&&find(op))detail(op,true);else dlg.close();toast(e.op==='add'?'Отменил':'Вернул')}
+
+/* ---------- мотивация ---------- */
+const HERO={th:['Крис Хемсворт','#e0b04a','#2a1606'],ev:['Крис Эванс','#3d6fb6','#fff'],vo:['Игорь Войтенко','#c4452f','#fff'],bk:['Цитаты','#fbf1d9','#2a1606'],my:['Моё','#3f8f5c','#fff']};
+// ролики лежат на YouTube у своих авторов, здесь только номера; e: на какой секунде остановить
+const VID=[['yCE4OMxVrIA','th','Как он готовился к роли Тора'],['3cBQ5QwsuvA','th','Работа с грушей'],['c4dHzEp27AA','th','Спринты'],['MDMaCxBsOXs','th','Тренировка Тора'],['dOFZq66cGBs','th','Нарезка перед четвёртым «Тором»',90],['8I9WVMRSvwc','th','Зал и ещё раз зал',90],
+ ['fD6eQARm01Q','ev','Как чуть не отказался от Капитана Америки'],['S0G5NCrxzvE','ev','От отказов до главной роли'],['7g_dUQZdUhI','ev','Про страх, который того стоил'],['eMlDIfwf31M','ev','Двенадцать раз сказал «нет»'],['YQ4u7QWi_a0','ev','Совет тем, кому тяжело',120],['vLbzKm3s374','ev','Как справляется с давлением',120],
+ ['RJQisT_dndc','vo','Жёсткая мотивация',90],['hOk0a2Fq-xA','vo','Сильные слова',90],['c_q5azOWiAw','vo','Про тех, кто подрывает веру в тебя',120],['ZA_Y3ec7imY','vo','Упади на самое дно',120],['qe_4YdGj3N0','vo','Мотивация на успех',120]].map(([v,h,t,e])=>({id:'y'+v.replace(/[^\w-]/g,''),kind:'vid',src:'yt',v,h,t,...(e?{e}:{})}));
+const SAY=[['Moving creates motivation','Крис Хемсворт. Движение создаёт мотивацию','th'],['Не потому мы не решаемся, что трудно, а потому трудно, что не решаемся','Сенека, «Письма к Луцилию», 104'],['Помеха делу сама становится делом, а преграда на пути становится путём','Марк Аврелий, «К самому себе», V.20'],['Сначала скажи себе, каким хочешь быть, а потом делай, что нужно','Эпиктет, «Беседы», III.23'],['Путь в тысячу ли начинается под ногами','Лао-цзы, «Дао дэ цзин», 64'],['Упорный труд победил всё','Вергилий, «Георгики», I'],['Смелым помогает судьба','Вергилий, «Энеида», X'],['Лупайте сю скалу!','Іван Франко, «Каменярі»'],['Без надії таки сподіватись','Леся Українка, «Contra spem spero!»']].map(([q,by,h],i)=>({id:'say'+i,kind:'say',q,by,h:h||'bk'}));
+const ACT=[['Прогулка 10 минут, без телефона в руках','Кардио',10],['20 отжиманий: от пола, от стола или от стены','Силовая',5],['3 подхода по 10 приседаний до стула','Силовая',5],['Планка 3 раза по 30 секунд','Силовая',5],['Растяжка: шея, спина, бёдра','Растяжка',7],['Пешком по лестнице, сколько получится за 5 минут','Кардио',5],['Две любимые песни на полную и двигайся как хочешь','Другое',7],['Круг: 10 приседаний, 10 отжиманий, 20 секунд планки. Три раза','Силовая',8]];
+const MINI=['Надень форму и выйди за дверь','Десять приседаний до стула','Дойди до конца улицы и обратно','Потянись: руки вверх, наклон, спина','Поставь одну песню и двигайся, пока играет','Пять отжиманий от стола'];
+const mrec=k=>R.motiv.filter(x=>x.kind===k), hiddenM=()=>new Set(mrec('hide').map(x=>x.id.slice(2)));
+const vids=()=>{const h=hiddenM();return [...VID,...mrec('vid')].filter(x=>!h.has(x.id))};
+const quotesM=()=>{const h=hiddenM();return [...SAY,...R.quotes.filter(q=>q.mo).map(q=>{const b=R.books.find(x=>x.id===q.b);return {id:q.id,kind:'say',q:q.q,by:[b?.a||q.by,b?.t].filter(Boolean).join(', '),h:'bk'}})].filter(x=>!h.has(x.id))};
+// самое большое снижение веса: пик и следующий за ним минимум
+const mine=()=>{if(!unlocked)return [];const L=R.weight.filter(x=>!x.e).sort((a,b)=>a.id<b.id?-1:1);let hi=null,b=null;for(const x of L){if(!hi||x.w>hi.w)hi=x;if(!b||hi.w-x.w>b.d)b={d:hi.w-x.w,a:hi,z:x}}return b&&b.d>=3?[{id:'me',kind:'me',h:'my',...b}]:[]};
+const pool=()=>[...vids(),...quotesM(),...mrec('pic'),...mine()];
+const rnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuf=(a,s)=>{const r=rnd(s),b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const daySeed=()=>days('2024-01-01',today())*7919;
+const mst=()=>{const s=parse(ls.get(NS+'mot')||'null');return s?.d===today()?s:{d:today(),k:0,a:0}},mset=o=>ls.set(NS+'mot',JSON.stringify({...mst(),...o}));
+// на день три заряда: видео, слова и что выпадет
+const charge=()=>{const s=daySeed(),v=shuf(vids(),s),w=shuf([...quotesM(),...mine(),...mrec('pic')],s+1),L=[v[0],w[0],shuf([...v.slice(1),...w.slice(1)],s+2)[0]].filter(Boolean);return shuf(L,s+3)};
+const actOf=()=>ACT[(shuf(ACT.map((_,i)=>i),daySeed()+5)[mst().a%ACT.length])];
+const ytUrl=x=>x.src==='tt'?`https://www.tiktok.com/@/video/${x.v}`:`https://www.youtube.com/watch?v=${x.v}${x.s?'&t='+x.s+'s':''}`;
+const embed=x=>x.src==='tt'?`https://www.tiktok.com/player/v1/${x.v}?autoplay=1&loop=1&rel=0`:`https://www.youtube-nocookie.com/embed/${x.v}?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${x.s?'&start='+x.s:''}${x.e?'&end='+x.e:`&loop=1&playlist=${x.v}`}`;
+const hero=h=>HERO[h]||[h||'Моё','#3f8f5c','#fff'];
+const slide=(x,feed)=>{const [n,bg,ink]=hero(x.h);
+  if(x.kind==='vid')return `<div class="mv" data-v="${esc(x.id)}" style="--hb:${esc(bg)};--hi:${esc(ink)}"><button class="play" data-play="${esc(x.id)}"><b>${esc(n)}</b><span>${esc(x.t||'Видео')}</span><i>Смотреть</i></button></div>`;
+  if(x.kind==='pic')return `<div class="mv pc" data-pic="${esc(x.id)}">${x.t?`<p>${esc(x.t)}</p>`:''}</div>`;
+  if(x.kind==='me')return `<div class="ms" style="--hb:#3f8f5c;--hi:#fff"><q class="n">Ты уже смог: с ${String(x.a.w).replace('.',',')} до ${String(x.z.w).replace('.',',')} кг</q><small>${fd(x.a.id)} – ${fd(x.z.id)}. Значит, умеешь.</small></div>`;
+  return `<div class="ms" style="--hb:${esc(bg)};--hi:${esc(ink)}"><q>${esc(x.q)}</q><small>${esc(x.by||'')}</small></div>`};
+function vMot(){
+  const m=mst(),C0=charge(),x=C0[Math.min(m.k,C0.length-1)],a=actOf(),pn=mrec('plan')[0],done=R.gym.some(g=>g.date===today()&&g.mo),wk=new Set(R.gym.filter(g=>g.mo&&g.date>=mon(today())).map(g=>g.date)).size;
+  $('#sub').textContent=wk?`На этой неделе погнал: ${pl(wk,'день','дня','дней')}`:'Посмотрел, встал, сделал';
+  view.innerHTML=`<div class="cols mot"><div class="p"><h2>Заряд дня</h2>${x?slide(x):'<p class="dim">Пусто. Добавь своё видео.</p>'}${m.k<C0.length-1?`<div style="margin-top:12px"><button class="btn" data-a="mnext">Другой, осталось ${C0.length-1-m.k}</button></div>`:'<p class="dim" style="margin-top:10px">На сегодня хватит смотреть. Новый будет завтра.</p>'}</div>
+   <div><div class="p"><h2>Погнали</h2><p class="act">${esc(a[0])}</p>${done?'<p class="dim">Сегодня уже сделал. Красавчик.</p>':''}<div class="row" style="margin-top:12px"><button class="btn pri" data-a="mdone">Сделал</button><button class="btn" data-a="mact">Другое</button></div></div>
+   <div class="p" style="margin-top:10px"><h2>Мой план</h2>${pn?`<p>Если ${esc(pn.i)}, то ${esc(pn.t)}.</p>`:'<p class="dim">Например: если пришёл с работы, то сразу переодеваюсь в форму.</p>'}<div style="margin-top:12px"><button class="btn" data-a="mplan">${pn?'Изменить':'Составить'}</button></div></div>
+   <button class="nope" data-a="mnope">Не хочу</button></div></div>
+   <h2 style="font-size:19px;margin:22px 0 10px">Лента</h2><button class="btn pri" data-feed="" style="width:100%;min-height:54px">Листать всё подряд</button><div class="mg" style="margin-top:10px">${[...Object.keys(HERO),...uniq(mrec('vid').map(v=>v.h)).filter(h=>!HERO[h])].map(h=>[h,pool().filter(z=>(HERO[z.h]?z.h:z.h||'my')===h||(h==='my'&&z.kind==='pic')).length]).filter(z=>z[1]).map(([h,n])=>`<button data-feed="${esc(h)}" style="background:${esc(hero(h)[1])};color:${esc(hero(h)[2])}">${esc(hero(h)[0])}<small>${n}</small></button>`).join('')}</div>
+   <div class="row" style="margin-top:14px"><button class="btn" data-a="mpick">Подобрать цитаты из моих книг</button>${mrec('hide').length?`<button class="btn" data-a="munhide">Вернуть скрытые: ${mrec('hide').length}</button>`:''}</div>`;
+  pics(view)}
+/* плеер грузится только по нажатию или когда ролик на экране ленты */
+const byId=id=>pool().find(x=>x.id===id);
+function play(el){const x=byId(el.dataset.v);if(!x||el.querySelector('iframe'))return;const f=document.createElement('iframe');f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title=x.t||'Видео';f.src=embed(x);f.onload=()=>f.contentWindow?.postMessage(JSON.stringify({event:'listening',id:x.id}),'*');el.append(f)}
+const stop=el=>{el.querySelector('iframe')?.remove();el.querySelector('.err')?.remove()};
+addEventListener('message',e=>{if(!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin))return;const j=typeof e.data==='string'?parse(e.data):e.data;if(j?.event!=='onError')return;
+  for(const f of document.querySelectorAll('.mv iframe'))if(f.contentWindow===e.source){const el=f.closest('.mv'),x=byId(el.dataset.v);f.remove();if(x)el.insertAdjacentHTML('beforeend',`<div class="err"><p>Автор не разрешает показывать это видео здесь.</p><a class="btn pri" target="_blank" rel="noopener" href="${esc(ytUrl(x))}">Открыть на YouTube</a><button class="btn" data-mhide="${esc(x.id)}">Убрать из ленты</button></div>`)}});
+let io=null;
+function feed(h){
+  const s=Date.now()&0xfffff,P=pool().filter(x=>!h||(h==='my'?x.h==='my'||x.kind==='pic':x.h===h)),V=shuf(P.filter(x=>x.kind==='vid'),s),O=shuf(P.filter(x=>x.kind!=='vid'),s+1),L=[];
+  while(L.length<8&&(V.length||O.length)){for(let i=0;i<3&&V.length&&L.length<8;i++)L.push(V.pop());if(O.length&&L.length<8)L.push(O.pop())}
+  const a=actOf();show(h?hero(h)[0]:'Лента',`<div class="fd" id="fd">${L.map((x,i)=>`<section>${slide(x,true)}<div class="fb"><div>${x.kind==='vid'?`<b>${esc(hero(x.h)[0])}</b><br>${esc(x.t||'')}`:''}</div><button class="btn" data-mhide="${esc(x.id)}">Убрать</button><button class="btn pri" data-a="fnext">Дальше</button></div></section>`).join('')}<section><div class="ms" style="--hb:#f2a81d;--hi:#2a1606"><q class="n">Хватит листать. ${esc(a[0])}</q><small>Займёт минут ${a[2]}</small></div><div class="fb"><div></div><button class="btn" data-a="close">Потом</button><button class="btn pri" data-a="mdone">Сделал</button></div></section></div>`,'feed');
+  io?.disconnect();io=new IntersectionObserver(E=>E.forEach(e=>{const v=e.target.querySelector('.mv[data-v]');if(v)e.isIntersecting?play(v):stop(v)}),{root:$('#fd'),threshold:.6});$('#fd').querySelectorAll('section').forEach(z=>io.observe(z));pics(body)}
+dlg.addEventListener('close',()=>{io?.disconnect();io=null;clearInterval(tmr);body.querySelectorAll('iframe').forEach(f=>f.remove())});
+function doneAct(t,tp,min){dlg.open&&dlg.close();add('gym',{id:nid('g'),date:today(),tp,min,km:null,ex:[],my:t,mo:1},'Записал в тренировки. Красавчик!')}
+let tmr=0,mini='';
+function nope(){const v=shuf(vids(),Date.now()&0xfffff)[0];mini=MINI[Math.floor(Math.random()*MINI.length)];show('Не хочу',`<p style="margin-top:0">Бывает. Договоримся на две минуты, потом можно с чистой совестью бросить.</p>${v?slide(v):''}<h3>Две минуты</h3><p class="act">${esc(mini)}</p><p class="big2" id="tm" style="text-align:center;font-size:46px;margin:14px 0">2:00</p><div class="row"><button class="btn pri" data-a="mtime" style="flex:1">Старт</button><button class="btn" data-a="mmini">Сделал</button></div>`,'nope')}
+function timer(b){clearInterval(tmr);const end=Date.now()+12e4;b.textContent='Заново';const f=()=>{const el=$('#tm');if(!el){clearInterval(tmr);return}const s=Math.max(0,Math.ceil((end-Date.now())/1000));el.textContent=Math.floor(s/60)+':'+p2(s%60);if(!s){clearInterval(tmr);el.textContent='Готово!';navigator.vibrate?.(300)}};f();tmr=setInterval(f,250)}
+/* свои видео и картинки */
+function parseVid(u){let m;try{const z=new URL(u.trim()),h=z.hostname.replace(/^(www|m)\./,'');
+  if(h==='youtu.be')m=z.pathname.slice(1,12);else if(h==='youtube.com')m=z.searchParams.get('v')||/^\/(?:shorts|embed|live)\/([\w-]{11})/.exec(z.pathname)?.[1];
+  if(m&&/^[\w-]{11}$/.test(m))return {src:'yt',v:m,s:parseInt(z.searchParams.get('t'))||undefined};
+  if(h.endsWith('tiktok.com')){m=/\/video\/(\d{8,25})/.exec(z.pathname);return m?{src:'tt',v:m[1]}:{short:1}}}catch{}return null}
+function mAdd(){show('Добавить в мотивацию',`<h3 style="margin-top:0">Видео</h3>${fld('Ссылка','mv-u','','type="url" placeholder="YouTube, Shorts или TikTok"')}<label class="f">Кто это<input id="mv-h" list="hl" placeholder="Моё"></label><datalist id="hl">${uniq([...Object.entries(HERO).filter(([k])=>k!=='bk'&&k!=='my').map(([,v])=>v[0]),...mrec('vid').map(v=>hero(v.h)[0])]).map(n=>`<option value="${esc(n)}">`).join('')}</datalist>${fld('Подпись','mv-t')}
+   <div class="two">${fld('С какой секунды','mv-s','','inputmode="numeric" placeholder="0"')}${fld('До какой','mv-e','','inputmode="numeric" placeholder="до конца"')}</div><p class="dim">Из длинного ролика можно взять только нужный кусок. Работает для YouTube.</p><button class="btn pri" data-a="mvsave">Добавить видео</button>
+   <h3>Картинка</h3>${gh?.p?`${fld('Подпись','mp-t')}<label class="f">Файл с устройства<input type="file" id="mp-f" accept="image/*"></label><p class="dim">Ляжет в личное хранилище, видишь только ты.</p>`:'<p class="dim">Картинки хранятся в личном хранилище. Включи его в настройках, и тут появится кнопка.</p>'}
+   ${mrec('vid').length||mrec('pic').length?`<h3>Добавлено тобой</h3>${[...mrec('vid'),...mrec('pic')].map(x=>`<div class="lg"><div>${esc(x.t||(x.kind==='pic'?'Картинка':'Видео'))}<br><span class="dim">${esc(x.kind==='pic'?'Картинка':hero(x.h)[0])}</span></div><button class="btn red" data-mdel="${esc(x.id)}">Удалить</button></div>`).join('')}`:''}`,'form')}
+function mvSave(){const z=parseVid(val('mv-u'));if(!z){toast('Не узнал ссылку');return}if(z.short){toast('Это короткая ссылка. Открой её в браузере и скопируй полный адрес');return}
+  const s=num(val('mv-s'))||z.s,e=num(val('mv-e'));if(e&&e<=(s||0)){toast('Конец раньше начала');return}const n=val('mv-h'),h=Object.keys(HERO).find(k=>norm(HERO[k][0])===norm(n))||n.slice(0,40)||'my';
+  if([...VID,...mrec('vid')].some(x=>x.v===z.v&&(x.s||0)===(s||0))){toast('Такое уже есть');return}dlg.close();add('motiv',{id:nid('m'),kind:'vid',src:z.src,v:z.v,h,t:val('mv-t'),...(s?{s}:{}),...(e?{e}:{})},'Добавил в ленту')}
+const PC='beerloga-pics', pkey=id=>'https://pics.invalid/'+id;
+async function mpSave(file){try{toast('Загружаю…');const bm=await createImageBitmap(file),k=Math.min(1,1280/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+    const bl=await new Promise(z=>c.toBlob(z,'image/jpeg',.8)),id=nid('i'),b=new Uint8Array(await bl.arrayBuffer());let o='';for(let i=0;i<b.length;i+=32768)o+=String.fromCharCode(...b.subarray(i,i+32768));
+    const r=await api('/repos/'+gh.p+'/contents/pic-'+id+'.jpg',{method:'PUT',body:JSON.stringify({message:'Beerloga',content:btoa(o)})});if(!r.ok)throw new Bad('GitHub не принял картинку.');
+    try{await(await caches.open(PC)).put(pkey(id),new Response(bl))}catch{}const t=val('mp-t');dlg.close();add('motiv',{id,kind:'pic',h:'my',t,sh:(await r.json()).content.sha},'Добавил картинку')}
+  catch(e){toast(e instanceof Bad?e.message:'Не получилось открыть этот файл')}}
+async function picBlob(id){let c=null;try{c=await caches.open(PC);const r=await c.match(pkey(id));if(r)return r.blob()}catch{}
+  if(!gh?.p)return null;const r=await api('/repos/'+gh.p+'/contents/pic-'+id+'.jpg',{headers:{Accept:'application/vnd.github.raw+json'}});if(!r.ok)return null;const b=await r.blob();try{await c?.put(pkey(id),new Response(b))}catch{}return b}
+function pics(root){root.querySelectorAll('[data-pic]').forEach(async el=>{try{const b=await picBlob(el.dataset.pic);if(!b||!el.isConnected)return;const i=new Image(),u=URL.createObjectURL(new Blob([b],{type:'image/jpeg'}));i.onload=()=>URL.revokeObjectURL(u);i.alt='';i.src=u;el.prepend(i)}catch{el.insertAdjacentHTML('beforeend','<p>Картинка загрузится, когда будет сеть.</p>')}})}
+async function mDel(id){const x=R.motiv.find(z=>z.id===id);if(!x)return;R.motiv=R.motiv.filter(z=>z!==x);save(true);draw();mAdd();toast('Удалил');
+  if(x.kind==='pic'){try{(await caches.open(PC)).delete(pkey(id))}catch{}if(gh?.p&&x.sh)api('/repos/'+gh.p+'/contents/pic-'+id+'.jpg',{method:'DELETE',body:JSON.stringify({message:'Beerloga',sha:x.sh})}).catch(()=>{})}}
+const mHide=(id,b)=>{if(!mrec('hide').some(x=>x.id==='h-'+id)){R.motiv.push({id:'h-'+id,kind:'hide',at:Date.now()});save(true)}const s=b.closest('section');if(s){(s.nextElementSibling||s.previousElementSibling)?.scrollIntoView();setTimeout(()=>s.remove(),350)}draw();toast('Больше не покажу')};
+const plan=()=>{const p=mrec('plan')[0];show('Мой план',`<p style="margin-top:0">Чем конкретнее, тем лучше: привяжи действие к тому, что и так происходит каждый день.</p>${area('Если…','mp-i',p?.i,'пришёл с работы')}${area('…то','mp-d',p?.t,'сразу переодеваюсь в форму')}<div class="row" style="margin-top:14px"><button class="btn pri" data-a="mpsave">Сохранить</button></div>`,'form')};
+const MW=/действ|начн|начин|сделай|делай|делать|мотивац|побед|боль от усилий|привычк|неудач|перестать бояться|лучшее в мире|никогда не делал|усил|не сидите|трудн|дисциплин|энтузиазм|двига/i;
+function pickQ(){const L=R.quotes.filter(q=>q.mo||(MW.test(q.q)&&q.q.length<240)).sort((a,b)=>(b.mo||0)-(a.mo||0)),any=L.some(q=>q.mo);show('Цитаты для мотивации',L.length?`<p style="margin-top:0">Нашёл по смыслу слов, сними лишнее. Метку «Мотивирует» можно поставить и в самой цитате.</p>${L.map(q=>`<label class="ck" style="padding:8px 0;align-items:flex-start;border-bottom:1px solid var(--line)"><input type="checkbox" class="mq" value="${esc(q.id)}" ${q.mo||!any?'checked':''} style="flex:none">${esc(q.q)}</label>`).join('')}<div style="margin-top:14px;position:sticky;bottom:8px"><button class="btn pri" data-a="mqsave" style="width:100%">Сохранить</button></div>`:'<p>Подходящих цитат пока нет.</p>','form')}
 
 function stats(){
   const seen=R.films.filter(x=>x.st==='s'),rated=R.films.filter(x=>x.r!=null),avg=a=>a.reduce((s,x)=>s+x.r,0)/a.length;
@@ -663,32 +931,42 @@ function statsb(){
 function settings(){
   const k=keys(),H=hidden();
   if(VIEW){show('Просмотр',`<p>${syncErr?esc(syncErr):'Список обновляется сам.'}</p><div class="row"><button class="btn pri" data-a="syncnow">Обновить</button><button class="btn red" data-a="logout2">Закрыть доступ на этом устройстве</button></div><p class="dim">Свой собственный список: <a href="${esc(location.pathname)}">открыть отдельно</a>.</p>`,'settings');return}
-  show('Настройки',`<h3 style="margin-top:0">Синхронизация</h3>${gh?`<p>${syncing?'Синхронизирую…':syncErr?esc(syncErr):'Работает'}</p><p class="dim">Хранилище: ${esc(gh.r)}${syncAt?`. Последний раз: ${new Date(syncAt).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}`:''}</p><div class="row"><button class="btn pri" data-a="syncnow">Синхронизировать</button><button class="btn" data-a="invite">Ссылка с правом менять</button><button class="btn" data-a="share">Ссылка только смотреть</button><button class="btn red" data-a="logout">Выйти</button></div><p class="dim">Ссылка с правом менять даёт полный доступ ко всему, включая вес. Она для твоих устройств.</p>`:
+  show('Настройки',`<h3 style="margin-top:0">Синхронизация</h3>${gh?`<p>${syncing?'Синхронизирую…':syncErr?esc(syncErr):'Работает'}</p><p class="dim">Хранилище: ${esc(gh.r)}${syncAt?`. Последний раз: ${new Date(syncAt).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}`:''}</p><div class="row"><button class="btn pri" data-a="syncnow">Синхронизировать</button><button class="btn" data-a="invite">Ссылка с правом менять</button><button class="btn" data-a="share">Ссылка только смотреть</button><button class="btn red" data-a="logout">Выйти</button></div><p class="dim">Ссылка с правом менять даёт полный доступ ко всему, включая вес. Она для твоих устройств.</p>
+   <h3>Личное хранилище</h3>${gh.p?`<p>Включено: ${esc(gh.p)}</p><p class="dim">Вес, код и ключи лежат там. По ссылке «только смотреть» их не достать.</p>`:`<p class="dim">Отдельный приватный репозиторий для веса, кода и ключей. Создай его на GitHub и добавь в доступ своего ключа.</p>${fld('Репозиторий','h-p','beerloga-private','autocapitalize="off" autocomplete="off"')}<div style="margin-top:12px"><button class="btn pri" data-a="priv">Включить и перенести</button></div>`}`:
    `${fld('Ключ GitHub','h-k','','type="password" autocomplete="off"')}${fld('Репозиторий с данными','h-r','beerloga-data','autocapitalize="off" autocomplete="off"')}<div style="margin-top:12px"><button class="btn pri" data-a="connect">Подключить</button></div><p class="dim">Репозиторий должен быть приватным.</p>`}
+   <h3>Журнал</h3><div class="row"><button class="btn" data-a="log">Журнал изменений${news()?`, новых: ${news()}`:''}</button></div>${fld('Имя этого устройства','h-dev',devName(),'maxlength="30"')}
    <h3>Кино</h3>${fld('Ключ TMDB: постеры и описания','k-t',k.t,'type="password" autocomplete="off"')}<p class="dim" style="margin:6px 0">Взять: <a target="_blank" rel="noopener" href="https://www.themoviedb.org/settings/api">themoviedb.org/settings/api</a></p>${fld('Ключ OMDb: рейтинг IMDb','k-o',k.o,'type="password" autocomplete="off"')}<p class="dim" style="margin:6px 0">Взять: <a target="_blank" rel="noopener" href="https://www.omdbapi.com/apikey.aspx">omdbapi.com/apikey.aspx</a></p><div class="row"><button class="btn" data-a="keys">Сохранить и загрузить</button>${k.o&&R.films.some(x=>x.im!=null)?'<button class="btn" data-a="rerate">Обновить рейтинги</button>':''}</div><p class="dim">Эти ключи синхронизируются вместе с данными, на втором устройстве вводить их не нужно.</p>
    <h3>Какие разделы показывать</h3>${Object.keys(SEC).slice(1).map(s=>`<label class="ck"><input type="checkbox" data-sec="${s}" ${H.includes(s)?'':'checked'}>${HEAD[s]}</label>`).join('')}
+   <h3>Закрепить внизу</h3><div class="two" style="grid-template-columns:repeat(3,1fr)">${[0,1,2].map(i=>`<label class="f" style="margin-top:0">${i+1}<select data-pin="${i}">${opt(Object.fromEntries(Object.keys(SEC).slice(1).filter(s=>!H.includes(s)).map(s=>[s,SEC[s]])),pins()[i])}</select></label>`).join('')}</div>
    <h3>Перенос и копия</h3><label class="f" style="margin-top:0">Загрузить файл: старый сайтик, копию или машину<input type="file" id="i-f" accept=".html,.json,.txt,text/html,application/json"></label><div style="margin-top:10px"><button class="btn" data-a="export">Скачать копию</button></div><p class="dim">Загрузка дополняет данные, ничего не стирая. В копию не попадают ключи${unlocked||!R.weight.length?'':', а вес попадёт, только если раздел открыт кодом'}.</p>
    <p class="dim" style="margin-top:22px">This product uses the TMDB API but is not endorsed or certified by TMDB. Рейтинги: OMDb. Книги: Google Books, Open Library.</p>`,'settings')}
-function exportAll(){commit();const o=structuredClone(db);delete o.conf.keys;delete o.conf.pin;if(!unlocked){o.weight={};delete o.conf.wgoal}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({v:2,db:o})],{type:'application/json'}));a.download=`beerloga-${today()}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+function exportAll(){commit();const o=structuredClone(db);delete o.secret.keys;delete o.secret.pin;delete o.conf.priv;delete o.log;delete o.plog;if(!unlocked){o.weight={};delete o.secret.wgoal}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({v:2,db:o})],{type:'application/json'}));a.download=`beerloga-${today()}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 function restore(s){
   const m=/<script type="application\/json" id="seed">([\s\S]*?)<\/script>/.exec(s),j=parse(m?m[1]:s);commit();let n=0;
-  if(j?.db){const c=cleanDb(j.db);for(const f of FILES){n+=Object.values(c[f]).filter(r=>!r.del&&!f.endsWith('_info')&&f!=='conf').length;merge(f,c[f])}}
+  if(j?.db){const c=cleanDb(j.db);for(const f of FILES){n+=Object.values(c[f]).filter(r=>!r.del&&!f.endsWith('_info')&&!['conf','secret','log','plog'].includes(f)).length;merge(f,c[f])}}
   else if(Array.isArray(j?.items)&&j.items.length){const u=+j.at||1,c={films:{},films_info:{}};j.items.forEach((x,i)=>{if(!x||!okId(x.id))return;const a={at:i+1,u,id:x.id},b={u,id:x.id};for(const k in x)if(k!=='u')(INFO.films.includes(k)?b:a)[k]=x[k];c.films[x.id]=a;c.films_info[x.id]=b;n++});for(const f in c)merge(f,c[f])}
   if(!n){toast('Не узнал этот файл');return}
+  settle();{const id=nid('l'),ts=Date.now();db.log[id]={id,ts,u:ts,dev:devName(),op:'imp',n:'Загрузил файл, записей: '+n}}
   join();ls.set(NS+'db',JSON.stringify(db));later();dlg.close();draw();toast('Загрузил записей: '+n);sync()}
-function share(){show('Ссылка только смотреть',`<p>Нужен отдельный ключ GitHub для этого же репозитория, где в Contents выбрано <b>Read-only</b>.</p>${fld('Ключ только для чтения','v-k','','type="password" autocomplete="off"')}<h3>Что показывать</h3>${Object.keys(VF).map(s=>`<label class="ck"><input type="checkbox" class="v-s" value="${s}" ${s==='film'||s==='book'?'checked':''}>${HEAD[s]}</label>`).join('')}<div style="margin-top:14px"><button class="btn pri" data-a="share2">Скопировать ссылку</button></div><p class="dim">Остальные разделы не показываются и не скачиваются. Но ключ открывает на чтение всё хранилище, и технически подкованный человек сможет достать и вес. Давай ссылку тем, кому доверяешь. Отозвать её можно, удалив ключ на GitHub.</p>`,'form')}
+function share(){show('Ссылка только смотреть',`<p>Нужен отдельный ключ GitHub для этого же репозитория, где в Contents выбрано <b>Read-only</b>.</p>${fld('Ключ только для чтения','v-k','','type="password" autocomplete="off"')}<h3>Что показывать</h3>${Object.keys(VF).map(s=>`<label class="ck"><input type="checkbox" class="v-s" value="${s}" ${['film','book','place'].includes(s)?'checked':''}>${HEAD[s]}</label>`).join('')}<div style="margin-top:14px"><button class="btn pri" data-a="share2">Скопировать ссылку</button></div><p class="dim">Остальные разделы не показываются, но ключ открывает на чтение всё общее хранилище, то есть технически можно достать и машину с тренировками. ${gh.p?'Вес лежит отдельно, по этой ссылке его не достать.':'<b>Вес пока тоже лежит там.</b> Сначала включи личное хранилище в настройках.'} Отозвать ссылку можно, удалив ключ на GitHub.</p>`,'form')}
 async function share2(b){const k=val('v-k'),s=[...body.querySelectorAll('.v-s:checked')].map(z=>z.value);if(!k||!s.length){toast(k?'Выбери хотя бы один раздел':'Вставь ключ');return}b.disabled=true;
   try{const r=await api('/repos/'+gh.r+'/contents/',{},{k});if(!r.ok)throw new Bad('Ключ не видит это хранилище.');
     // пробный объект ни к чему не привязан; если он создался, ключ умеет писать
     const w=await api('/repos/'+gh.r+'/git/blobs',{method:'POST',body:JSON.stringify({content:'',encoding:'utf-8'})},{k});if(w.ok)throw new Bad('Этот ключ умеет менять данные. Создай ключ с Contents: Read-only.');if(w.status!==403&&w.status!==404)throw new Bad('Не смог проверить ключ, попробуй ещё раз.');
+    if(gh.p&&(await api('/repos/'+gh.p,{},{k})).ok)throw new Bad('Этот ключ видит и личное хранилище. Оставь в нём только '+gh.r.split('/')[1]+'.');
     copy(location.origin+location.pathname+'?view#in='+btoa(JSON.stringify({k,r:gh.r,s})).replace(/=+$/,''),'Ссылка для просмотра скопирована')}
   catch(e){toast(e instanceof Bad?e.message:'Не получилось')}b.disabled=false}
-const invite=()=>location.origin+location.pathname+'#in='+btoa(JSON.stringify(gh)).replace(/=+$/,'');
+const invite=()=>location.origin+location.pathname+'#in='+btoa(JSON.stringify({k:gh.k,r:gh.r,p:gh.p})).replace(/=+$/,'');
 function copy(t,msg){navigator.clipboard?.writeText(t).then(()=>toast(msg)).catch(()=>toast('Не вышло скопировать'))||toast('Не вышло скопировать')}
 
 /* ---------- события ---------- */
 const A={close:()=>dlg.close(),settings,stats,statsb,random:()=>random(false),randomb:()=>random(true),sync,syncnow:()=>{syncGit();if(mode0==='settings')settings()},export:exportAll,
-  covers,fab:()=>({film:()=>search(),book:()=>sub==='quotes'?qForm():search(),gym:()=>gForm(),weight:()=>wForm(),car:()=>recForm()})[sec]?.(),
+  mnext:()=>{mset({k:mst().k+1});draw()},mact:()=>{mset({a:mst().a+1});draw()},mdone:()=>{const a=actOf();doneAct(...a)},mmini:()=>doneAct(mini,'Другое',2),mtime:timer,mnope:nope,mplan:plan,mpick:pickQ,mvsave:mvSave,fnext:b=>b.closest('section').nextElementSibling?.scrollIntoView({behavior:'smooth'}),
+  mpsave:()=>{const i=val('mp-i').replace(/^если\s+/i,''),t=val('mp-d').replace(/^то\s+/i,'').replace(/\.$/,'');if(!i||!t){toast('Заполни оба поля');return}const p=mrec('plan')[0];dlg.close();if(p){p.i=i;p.t=t;save(true);draw()}else add('motiv',{id:'plan',kind:'plan',i,t})},
+  mqsave:()=>{const on=new Set([...body.querySelectorAll('.mq:checked')].map(z=>z.value));body.querySelectorAll('.mq').forEach(z=>{const q=R.quotes.find(x=>x.id===z.value);if(q)on.has(q.id)?q.mo=1:delete q.mo});save(true);dlg.close();draw();toast('В ленте цитат из книг: '+on.size)},munhide:()=>{R.motiv=R.motiv.filter(x=>x.kind!=='hide');save(true);draw()},
+  more,where,tops,log:()=>journal(),pnew:()=>placeForm(),pedit:()=>placeForm(open),psave,pdel,pno:()=>{const x=find(open);change(x,()=>{x.no?delete x.no:x.no=1},x.no?'Вернул место в список':'Больше ни ногой');detail(x.id,true)},vnew:()=>visitForm(null,open),vsave,vdel:()=>remove('visits',mode),dadd:()=>$('#v-x').insertAdjacentHTML('beforeend',dishRow()),
+  priv:async b=>{b.disabled=true;b.textContent='Переношу…';try{await enablePriv(val('h-p'));settings();toast(syncErr||'Готово, вес теперь в личном хранилище')}catch(e){b.disabled=false;b.textContent='Включить и перенести';toast(e instanceof Bad?e.message:'Не получилось')}},
+  covers,fab:()=>({mot:()=>mAdd(),place:()=>visitForm(),film:()=>search(),book:()=>sub==='quotes'?qForm():search(),gym:()=>gForm(),weight:()=>wForm(),car:()=>recForm()})[sec]?.(),
   manual:()=>manual(mode),msave,match:()=>search(open),edit:()=>manual(open),link:()=>link(open),
   ok:()=>{const x=find(open);change(x,()=>{delete x.chk;delete x.note});detail(x.id,true)},
   del:()=>{const x=find(open);remove(secOf(x)==='book'?'books':'films',x.id,'Удалил: '+x.t)},
@@ -710,9 +988,12 @@ const A={close:()=>dlg.close(),settings,stats,statsb,random:()=>random(false),ra
   logout2:()=>{gh=null;for(const k of[NS+'gh',NS+'db',NS+'sync'])ls.del(k);location.replace(location.pathname+location.search)}};
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.closest('#toast'))return;const d=b.dataset,f=F[sec];
-  if(VIEW&&(['st','r','pick','link','w','gd','type','rec','tyre','g','q'].some(k=>k in d)||(d.a&&!['close','settings','stats','statsb','random','randomb','syncnow','logout2'].includes(d.a))))return;
+  if(VIEW&&(['st','r','vis','vr','rev','pick','link','w','gd','type','rec','tyre','g','q'].some(k=>k in d)||(d.a&&!['close','settings','stats','statsb','random','randomb','syncnow','logout2','more','where','tops'].includes(d.a))))return;
   if(d.a)A[d.a]?.(b);
-  else if(d.go)go(d.go);else if(d.id)detail(d.id);else if(d.q)qForm(d.q);
+  else if(d.go){if(dlg.open)dlg.close();go(d.go)}
+  else if(d.play)play(b.closest('.mv'));else if(d.feed!=null)feed(d.feed);else if(d.mhide)mHide(d.mhide,b);else if(d.mdel)mDel(d.mdel);
+  else if(d.vis)visitForm(d.vis);else if(d.cat!=null){f.cat=f.cat===d.cat?'':d.cat;draw()}else if(d.wc!=null){W0.cat=W0.cat===d.wc?'':d.wc;where()}else if(d.wp){W0.pr=W0.pr===+d.wp?0:+d.wp;where()}else if('wn'in d){W0.neu=!W0.neu;where()}else if(d.tc)tops(d.tc);else if(d.vr!=null){vRate=vRate===+d.vr?null:+d.vr;body.querySelectorAll('[data-vr]').forEach(z=>z.setAttribute('aria-pressed',+z.dataset.vr===vRate))}else if(d.rev)revert(d.rev,d.f);else if(d.lm)journal(+d.lm);
+  else if(d.id)detail(d.id);else if(d.q)qForm(d.q);
   else if(d.sub){sub=d.sub;$('#q').value='';qq='';F.book.q='';draw()}
   else if(d.tab){f.tab=d.tab;f.q=$('#q').value='';draw();scrollTo(0,Math.min(scrollY,$('.bar').offsetTop))}
   else if(d.kind){f.kind=f.kind===d.kind?'':d.kind;draw()}
@@ -726,23 +1007,27 @@ document.addEventListener('click',e=>{
   else if('link'in d){const x=find(linkId);if(d.link)x.lk=d.link;else delete x.lk;save(true);detail(x.id)}
   else if(d.rk){RR.kind=RR.kind===d.rk?'':d.rk;random(false)}else if('rs'in d){RR.short=!RR.short;random(mode0==='randomb')}
   else if(d.wo){wOff=Math.min(0,wOff+ +d.wo);draw()}else if(d.w)wForm(d.w);else if(d.wr){wR=d.wr;draw()}else if(d.wdel)remove('weight',d.wdel);
+  else if(d.gp){gP=d.gp;gN=0;gB='';draw()}else if(d.gn){gN=Math.min(0,gN+ +d.gn);gB='';draw()}else if(d.gb){gB=d.gb;draw()}
   else if(d.go2){gOff=Math.min(0,gOff+ +d.go2);draw()}else if(d.g)gForm(d.g);else if(d.gd){const t=gyms().find(x=>x.date===d.gd);t?gForm(t.id):gForm(null,{d:d.gd})}
   else if(d.type)carType(d.type);else if(d.rec)recForm(d.rec);else if(d.tyre)tyre(d.tyre);
 });
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='fg'){F[sec].genre=t.value;draw()}else if(t.id==='fs'){F[sec].sort=t.value;draw()}else if(t.id==='r-g'){RR.genre=t.value;random(mode0==='randomb')}else if(t.id==='g-ex'){gEx=t.value;draw()}else if(t.id==='i-f'&&t.files[0])t.files[0].text().then(restore);
+  else if(t.dataset.pin){const p=pins(),i=+t.dataset.pin,was=p.indexOf(t.value);if(was>=0)p[was]=p[i];p[i]=t.value;conf('ui').pins=p;save(true);draw();body.querySelectorAll('[data-pin]').forEach(z=>z.value=p[+z.dataset.pin])}
+  else if(t.id==='mp-f'&&t.files[0])mpSave(t.files[0]);
+  else if(t.id==='h-dev'){ls.set(NS+'dev',t.value.trim().slice(0,30));toast('Запомнил имя')}else if(t.id==='v-p')vPick();else if(t.id==='j-d'||t.id==='j-c')journal(0,true);
   else if(t.dataset.sec){const c=conf('ui');c.hide=t.checked?(c.hide||[]).filter(s=>s!==t.dataset.sec):uniq([...(c.hide||[]),t.dataset.sec]);save(true);if(hidden().includes(sec))go('home');else draw()}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&/^p-[12]$/.test(e.target.id))pinGo()});
 let qT;$('#q').addEventListener('input',e=>{clearTimeout(qT);qT=setTimeout(()=>{if(sec==='book'&&sub==='quotes')qq=e.target.value;else F[sec].q=e.target.value;draw()},150)});
-let rzW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rzW){rzW=innerWidth;if(sec==='weight'&&unlocked||sec==='gym')draw()}});
+let rzW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rzW){rzW=innerWidth;draw()}});
 
 /* ---------- запуск ---------- */
-join();
+join();if(!VIEW)ls.set(NS+'db',JSON.stringify(db));
 const enter=/^#in=([\w+/-]+)$/.exec(location.hash);
 if(enter){history.replaceState(null,'',location.pathname+location.search);const j=parse((()=>{try{return atob(enter[1])}catch{return ''}})());
   // чужая ссылка не должна молча слить данные этого устройства в другое хранилище
   if(j?.k&&j?.r){if(VIEW){if(Array.isArray(j.s)){if(gh&&gh.r!==j.r){db=cleanDb({});ls.del(NS+'db');join()}connect(String(j.k),String(j.r),j.s.map(String).filter(z=>VF[z])).then(()=>go('home',false)).catch(e=>toast(e.message))}}
     else if(j.s)toast('Ссылка неполная. Попроси прислать её ещё раз.');
-    else if(gh?.r===j.r||(!gh&&!R.films.length&&!R.books.length&&!R.car.length&&!R.gym.length&&!R.weight.length&&!R.quotes.length))connect(String(j.k),String(j.r)).then(ok=>{draw();toast(ok?'Вход выполнен':syncErr);sync()}).catch(e=>toast(e.message));
+    else if(gh?.r===j.r||(!gh&&!R.films.length&&!R.books.length&&!R.car.length&&!R.gym.length&&!R.places.length&&!R.weight.length&&!R.quotes.length))connect(String(j.k),String(j.r),null,j.p&&String(j.p)).then(ok=>{draw();toast(ok?'Вход выполнен':syncErr);sync()}).catch(e=>toast(e.message));
     else setTimeout(()=>toast('Тут уже есть данные. Сначала выйди в настройках, потом открой ссылку.'),300)}}
 go(location.hash.slice(1)||'home',false);sync();later(0);
 try{navigator.storage?.persist?.()?.catch?.(()=>{})}catch{}
